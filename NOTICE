@@ -1,0 +1,28 @@
+# Notice
+
+This file states which license applies to which part of the repository. It does not replace the license texts it cites.
+
+## Source code and original content
+
+The source code, configuration, documentation, and original educational content in this repository are licensed under the MIT License in [LICENSE](./LICENSE).
+
+[LICENSE](./LICENSE) is kept as the unmodified MIT text so license detectors can identify it. The MIT grant covers the software and the project-authored learning material. It does not relicense third-party assets that this repository redistributes.
+
+The `license` field in [package.json](./package.json) refers to that MIT-licensed source code.
+
+## Pre-generated audio
+
+The MP3 files under `public/audio/` were generated with [VOICEVOX](https://voicevox.hiroshiba.jp/) using the voice **四国めたん**. Those audio files are **not** licensed under MIT.
+
+Anyone who redistributes or reuses those audio files, including in a fork, must comply with both:
+
+- the VOICEVOX software terms: <https://voicevox.hiroshiba.jp/term/>
+- the 四国めたん voice terms: <https://zunko.jp/con_ongen_kiyaku.html>
+
+Those terms require the credit **「VOICEVOX:四国めたん」**. The VOICEVOX terms also require that, when you permit someone else to use the generated audio, you obligate that person to follow each voice library's terms and to pass that same obligation on.
+
+The current inventory is 662 MP3 files. See [ASSET-LICENSE.md](./ASSET-LICENSE.md).
+
+## Other third-party material
+
+Libraries, icons, and webfonts are listed in [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md) and [ASSET-LICENSE.md](./ASSET-LICENSE.md).

@@ -1,6 +1,6 @@
 # 日语五十音速成 (Japanese Kana Learning)
 
-[繁體中文](README.md) · [简体中文](README.zh-CN.md) · [English](README.en.md) · [한국어](README.md#한국어) · [Español](README.md#español) · [Português (Brasil)](README.md#português-brasil)
+[繁體中文](README.md#繁體中文) · [简体中文](README.zh-CN.md) · [English](README.en.md) · [한국어](README.md#한국어) · [Español](README.md#español) · [Português (Brasil)](README.md#português-brasil)
 
 以「**认读 → 听音 → 书写 → 辨析 → 口语 → 测验 → 弱点 → SRS**」为核心的日语学习 Web App。纯静态、无后端、支持离线使用。
 
@@ -23,11 +23,11 @@
 
 多数五十音工具仅覆盖基础 46 音，但浊音与拗音才是实际阅读和听力中最容易卡壳的部分。
 
-### 2. 真人级日语发音，不依赖浏览器 TTS
+### 2. 预先生成的日语发音
 
-全部 208 个假名、203 个例词、205 句例句、18 句跟读句（正常 + 慢速）与特殊音页的例字均采用 **VOICEVOX** 预生成音频（约 660 个 mp3 文件，共约 6.4MB）。
+全部 208 个假名、203 个例词、205 句例句、18 句跟读句（正常 + 慢速）与特殊音页的例字均采用 **VOICEVOX** 预生成音频（共 662 个 mp3 文件，约 6.4MB）。浏览器语音合成只作为后备：对话教室的自由输入，以及音档缺失或播放失败时，才会用到。
 
-浏览器内置语音合成朗读单个假名时稳定性差——不同引擎常读成字母代码，拗音与促音容易失真，而这恰恰是初学者最需要精准分辨的声音。改用预渲染静态音频后，发音统一。
+浏览器内置语音合成朗读单个假名时稳定性差——不同引擎常读成字母名称，拗音与促音容易失真，而这恰恰是初学者最需要精准分辨的声音。改用预渲染静态音频后，发音统一。
 
 例词与例句同样全量预生成，避免不同章节在本地 TTS 与预生成音频之间频繁切换音色。全站固定同一声线，保持听觉一致性。
 
@@ -87,7 +87,7 @@
 
 ### 10. 无强制解锁门槛
 
-假名与 JLPT 两条路径**完全开放**。许多学习者可能已掌握五十音或直接备考 N4/N3，强制要求通关假名测试再学后续内容是反人性的设计假设。
+假名与 JLPT 两条路径**完全开放**。许多学习者可能已掌握五十音，或直接备考 N4/N3。强制要求先通过假名测验再学后续内容，是不合理的假设。
 
 ### 11. 界面支持 6 种语言
 
@@ -147,7 +147,7 @@ npm run preview
 
 ```bash
 node scripts/gen-kana-audio.mjs     # 208 个假名音频
-node scripts/gen-content-audio.mjs  # 约 417 个例词、例句与特殊音音频
+node scripts/gen-content-audio.mjs  # 418 个例词、例句、词汇与特殊音音频
 node scripts/gen-audio.mjs          # 18 句跟读音频（正常语速 + 慢速版，共 36 个）
 ```
 
@@ -162,27 +162,27 @@ npm run validate:data   # 假名与教学数据一致性校验
 
 ## 开源协议与授权
 
-### 源代码
+### 源代码与原创内容
 
-本项目源码遵循 **MIT License**，详见 [LICENSE](./LICENSE)。
+本项目的源代码与原创教学内容以 **MIT License** 发布，详见 [LICENSE](./LICENSE)。MIT 协议**不包含**预先生成的音频文件。授权范围见 [NOTICE](./NOTICE)。[LICENSE](./LICENSE) 本身保持 MIT 原文，以便被识别为 MIT。
 
 ### 音频素材
 
-音频由 **VOICEVOX:四国めたん** 生成。根据 VOICEVOX 使用许可，允许商用与非商用场景，并允许打包嵌入应用程序中分发，但**必须保留 VOICEVOX 署名与角色名称**——本项目已在全站页脚及相关文档完整标注。
+本仓库的 662 个 MP3 由 **VOICEVOX** 以 **四国めたん** 的声音生成，**不属于 MIT 协议**。商用、非商用，以及随应用程序一并分发，都必须遵守 VOICEVOX 使用规约与四国めたん音源利用规约。必须标注 **「VOICEVOX:四国めたん」**。
 
-- VOICEVOX 官网：<https://voicevox.hiroshiba.jp/>
-- 四国めたん 使用规约：<https://zunko.jp/con_ongen_kiyaku.html>
+- VOICEVOX 利用规约：<https://voicevox.hiroshiba.jp/term/>
+- 四国めたん 音源利用规约：<https://zunko.jp/con_ongen_kiyaku.html>
 
-⚠️ 如 fork 本项目并保留现有音频，**必须继续保留上述署名**。若替换为其他角色，需调整为相应角色的署名并遵循其专属使用规约（VOICEVOX 各角色条款独立）。
+如 fork 本项目并保留这些音频，必须继续保留上述署名，并遵守上述两份规约。VOICEVOX 规约还要求：若你允许他人使用这些音频，必须要求对方同样遵守，并把这项义务继续传递下去。若改用其他角色，请改成该角色要求的署名，并遵守该角色的规约。
 
-### 第三方依赖
+### 第三方素材
 
-详见 [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md)。UI 图标来自 Lucide Icons（ISC License）。
+详见 [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md) 与 [ASSET-LICENSE.md](./ASSET-LICENSE.md)。界面图标来自 Lucide（ISC License）。网页字体从 Google Fonts 加载，授权为 SIL Open Font License 1.1，字体文件未收录在本仓库。
 
 ### 教学内容说明
 
 1. 假名字符与标准罗马字属于公共语言规范。
 2. 例词、例句、语法解析、翻译文本、JLPT 练习题、跟读句子、笔顺指引**均为本项目原创内容**。
 3. JLPT 题目均声明 `license: 'own'` 与 `origin: 'own'`，**未收录任何历年官方真题或第三方辅导教材内容**。
-4. 本项目严禁抓取或搬运第三方受版权保护的收费课程或出版物素材。
-5. 未来若引入第三方开源或授权教材，将独立声明来源与授权。
+4. 本项目没有收录第三方受版权保护的收费课程或出版物素材。
+5. 未来若引入第三方开源或授权教材，将单独声明来源与授权。

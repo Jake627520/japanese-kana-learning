@@ -1,6 +1,6 @@
 # Japanese Kana Learning
 
-[繁體中文](README.md) · [简体中文](README.zh-CN.md) · [English](README.en.md) · [한국어](README.md#한국어) · [Español](README.md#español) · [Português (Brasil)](README.md#português-brasil)
+[繁體中文](README.md#繁體中文) · [简体中文](README.zh-CN.md) · [English](README.en.md) · [한국어](README.md#한국어) · [Español](README.md#español) · [Português (Brasil)](README.md#português-brasil)
 
 A static, zero-backend, offline-capable Japanese learning web app built around the core loop:
 **Recognition → Audio Discrimination → Writing → Minimal Pairs → Speaking → Quizzing → Weakness Diagnostics → Spaced Repetition (SRS)**.
@@ -24,9 +24,9 @@ A static, zero-backend, offline-capable Japanese learning web app built around t
 
 Most starter apps stop at the basic 46 characters. In real-world reading and listening, voiced sounds and contractions (dakuon/yoon) are where learners actually get stuck.
 
-### 2. Pre-rendered Native Voice Audio (No Web Speech Synthesis)
+### 2. Pre-rendered Native Voice Audio
 
-All 208 kana, 203 example words, 205 example sentences, 18 shadowing sentences (normal and slow), and the Special Sounds examples use static audio pre-generated via **VOICEVOX** (about 660 MP3 files, about 6.4 MB total).
+All 208 kana, 203 example words, 205 example sentences, 18 shadowing sentences (normal and slow), and the Special Sounds examples use static audio pre-generated with **VOICEVOX** (662 MP3 files, about 6.4 MB). Browser speech synthesis remains only as a fallback, for free input in Chat Tutor and when a clip is missing or fails to play.
 
 Browser-native Web Speech Synthesis is inconsistent across devices and operating systems: some speech engines read isolated characters as raw alphabet labels, and contracted (yoon) or choked (sokuon) sounds frequently distort. Pre-rendering the entire audio catalog ensures consistent pronunciation.
 
@@ -147,7 +147,7 @@ To re-synthesize audio assets, install and start the [VOICEVOX](https://voicevox
 
 ```bash
 node scripts/gen-kana-audio.mjs     # 208 kana clips
-node scripts/gen-content-audio.mjs  # ~417 word, sentence, and special-sound clips
+node scripts/gen-content-audio.mjs  # 418 word, sentence, vocabulary, and special-sound clips
 node scripts/gen-audio.mjs          # 18 shadowing sentences, regular and time-stretched slow (36 clips)
 ```
 
@@ -162,26 +162,26 @@ npm run validate:data   # Consistency check for kana and question datasets
 
 ## Licensing & Attribution
 
-### Source Code
+### Source code and original content
 
-Released under the **MIT License**. See [LICENSE](./LICENSE).
+Source code and original educational content are released under the **MIT License**. See [LICENSE](./LICENSE). The MIT license does **not** cover the pre-generated audio files. [NOTICE](./NOTICE) states that scope. [LICENSE](./LICENSE) itself stays as the unmodified MIT text.
 
-### Audio Attribution
+### Audio attribution
 
-Audio assets were synthesized using **VOICEVOX:四国めたん**. Under the VOICEVOX terms of service, commercial and non-commercial usage as well as embedded distribution within applications is permitted, provided attribution to VOICEVOX and the voice model character is maintained.
+The 662 MP3 files in this repository were synthesized with **VOICEVOX** using **四国めたん**. They are not under the MIT license. Commercial and non-commercial use, and redistribution inside an application, are permitted only under the VOICEVOX terms and the 四国めたん terms. The required credit is **「VOICEVOX:四国めたん」**.
 
-- VOICEVOX Official: <https://voicevox.hiroshiba.jp/>
-- Shikoku Metan Usage Terms: <https://zunko.jp/con_ongen_kiyaku.html>
+- VOICEVOX terms: <https://voicevox.hiroshiba.jp/term/>
+- 四国めたん terms: <https://zunko.jp/con_ongen_kiyaku.html>
 
-⚠️ If you fork this repository and retain these audio files, **you must maintain this attribution**. If switching to another voice character, you must update the attribution according to that character's individual terms of service.
+If you fork this repository and keep these audio files, you must keep that credit and comply with both sets of terms. The VOICEVOX terms also require you to pass those obligations on to anyone you permit to use the audio. If you switch to another voice character, update the credit and follow that character's own terms.
 
-### Third-Party Assets
+### Third-party assets
 
-See [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md). UI icons provided by Lucide Icons (ISC License).
+See [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md) and [ASSET-LICENSE.md](./ASSET-LICENSE.md). UI icons are from Lucide (ISC License). Webfonts are loaded from Google Fonts under the SIL Open Font License 1.1 and are not bundled in this repository.
 
-### Educational Content Notice
+### Educational content notice
 
-1. Kana characters and standard Hepburn romanization belong to public linguistic standards.
-2. All vocabulary selections, example sentences, explanations, translations, JLPT practice questions, shadowing passages, and stroke order notes are **original works created specifically for this project**.
-3. All JLPT questions are marked `license: 'own'` and `origin: 'own'`, and **contain no past exam questions or copyrighted textbook materials**.
-4. No proprietary textbook content, paid course materials, or third-party copyrighted curricula were copied or ingested.
+1. Kana characters and standard Hepburn romanization are public linguistic conventions.
+2. Vocabulary selections, example sentences, explanations, translations, JLPT practice questions, shadowing passages, and stroke-order notes are **original works created for this project**.
+3. JLPT questions are marked `license: 'own'` and `origin: 'own'`, and **contain no past official exam questions or copyrighted textbook material**.
+4. No proprietary textbook content, paid course material, or third-party copyrighted curriculum was copied into this project.
