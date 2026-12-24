@@ -606,10 +606,6 @@ export function ShadowingView() {
           </button>
         </div>
       </div>
-
-      <p className="text-[11px] text-[color:var(--ink-62)] text-center">
-        {t('footer.voicevoxPrefix')}{t('footer.voicevoxName')}
-      </p>
     </div>
   );
 }
