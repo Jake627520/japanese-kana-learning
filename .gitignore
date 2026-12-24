@@ -17,3 +17,9 @@ __pycache__/
 
 # antigravity 的工作流程設定（本機用，不進公開 repo）
 .agents/
+
+# Playwright
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
