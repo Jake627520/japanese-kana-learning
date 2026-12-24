@@ -19,6 +19,7 @@ export default defineConfig({
   },
   test: {
     include: ['src/**/*.test.ts'],
+    exclude: ['e2e/**', 'node_modules/**', 'dist/**'],
     environment: 'node',
     setupFiles: ['src/test/setup.ts'],
   },
