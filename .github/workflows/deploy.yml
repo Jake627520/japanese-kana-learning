@@ -3,15 +3,15 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: 'pages'
+  group: pages-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -47,6 +47,9 @@ jobs:
       - name: Validate shadowing data
         run: npm run validate:shadowing
 
+      - name: Validate JLPT question data
+        run: npm run validate:jlpt
+
       - name: Run SRS tests
         run: npm run test:srs
 
@@ -65,6 +68,11 @@ jobs:
           path: './dist'
 
   deploy:
+    if: github.event_name != 'pull_request'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
