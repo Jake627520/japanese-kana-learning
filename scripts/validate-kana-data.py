@@ -168,6 +168,15 @@ def main():
     print()
     print(f"Errors: {len(errors)}")
     print(f"Warnings: {len(warnings)}")
+    if warnings:
+        for warn in warnings:
+            print("WARNING:")
+            print(f"  file:   {warn['file']}")
+            print(f"  id:     {warn['id']}")
+            print(f"  field:  {warn['field']}")
+            print(f"  value:  {warn['value']}")
+            print(f"  reason: {warn['reason']}")
+            print()
     print()
 
     if errors:
