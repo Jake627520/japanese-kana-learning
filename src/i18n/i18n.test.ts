@@ -23,6 +23,8 @@ describe('getInitialLanguage：瀏覽器語言偵測', () => {
     ['en-US', 'en'],
     ['zh-TW', 'zh-TW'],
     ['zh-CN', 'zh-CN'],
+    ['ja', 'ja'],
+    ['ja-JP', 'ja'],
   ])('%s -> %s', (browser, expected) => {
     stubBrowserLanguage(browser);
     expect(getInitialLanguage()).toBe(expected);
@@ -40,7 +42,7 @@ describe('getInitialLanguage：瀏覽器語言偵測', () => {
     expect(getInitialLanguage()).toBe('zh-TW');
   });
 
-  it.each<Language>(['ko', 'es', 'pt-BR'])('已儲存的 %s 優先於瀏覽器語言', (saved) => {
+  it.each<Language>(['ko', 'es', 'pt-BR', 'ja'])('已儲存的 %s 優先於瀏覽器語言', (saved) => {
     stubBrowserLanguage('en-US');
     localStorage.setItem(LANGUAGE_STORAGE_KEY, saved);
     expect(getInitialLanguage()).toBe(saved);
@@ -94,7 +96,7 @@ describe('loadBootMessages：字典載不到時改用其他語言開機', () => 
     vi.spyOn(console, 'warn').mockImplementation(() => {});
     const { tried, load } = loaderFailing(LANGUAGES);
     expect(await loadBootMessages('es', load)).toBeNull();
-    expect(tried).toEqual(['es', 'zh-TW', 'en', 'zh-CN', 'ko', 'pt-BR']);
+    expect(tried).toEqual(['es', 'zh-TW', 'en', 'zh-CN', 'ko', 'pt-BR', 'ja']);
   });
 
   it('不改寫已儲存的語言偏好', async () => {
@@ -124,6 +126,7 @@ describe('localize：缺少的語言退回英文', () => {
     expect(localize(partial, 'ko')).toBe('school');
     expect(localize(partial, 'es')).toBe('school');
     expect(localize(partial, 'zh-CN')).toBe('school');
+    expect(localize(partial, 'ja')).toBe('school');
   });
 
   it('空字串視為缺少', () => {
@@ -160,6 +163,7 @@ describe('數字＋單位的間距由各語系決定', () => {
     ['en', '5 days', '5 kana'],
     ['es', '5 días', '5 kana'],
     ['pt-BR', '5 dias', '5 kana'],
+    ['ja', '5日', '5字'],
   ])('%s', (lang, days, kana) => {
     expect(translate(messages(lang), 'header.streakDays', { count: 5 })).toBe(days);
     expect(translate(messages(lang), 'common.kanaCount', { count: 5 })).toBe(kana);
@@ -179,6 +183,7 @@ describe('translateAroundCount：數字前後的文字，讓數字能單獨放�
     ['en', 1, '', ' day'],
     ['es', 1, '', ' día'],
     ['pt-BR', 1, '', ' dia'],
+    ['ja', 5, '', '日'],
   ])('%s %i -> [%s, %s]', (lang, count, before, after) => {
     expect(translateAroundCount(messages(lang), 'header.streakDays', count)).toEqual([before, after]);
   });
@@ -217,6 +222,8 @@ describe('formatNextReviewText：下次複習時間依語言顯示', () => {
     ['es', 2 * 24 * 60 * minute, 'en 2 días'],
     ['pt-BR', 60 * minute, 'em 1 hora'],
     ['pt-BR', 2 * 24 * 60 * minute, 'em 2 dias'],
+    ['ja', 30 * minute, '30分後'],
+    ['ja', 60 * minute, '1時間後'],
   ])('%s +%ims -> %s', (lang, offset, expected) => {
     expect(fmt(lang, now + offset)).toBe(expected);
   });

@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { CHOUON_RULES, KATAKANA_CHOUON_EXAMPLES } from './SpecialSoundsView';
 import { CONTENT_AUDIO } from '../data/contentAudioMap';
-import { LANGUAGES } from '../i18n';
+import { CONTENT_LANGUAGES, localize } from '../i18n';
 
 describe('長音區：每條規則都有能聽的例詞', () => {
   it('平假名每一段規則都有平假名例詞', () => {
@@ -18,7 +18,8 @@ describe('長音區：每條規則都有能聽的例詞', () => {
 
   it('每個例詞都有各語言的意思，也有 VOICEVOX 音檔', () => {
     for (const e of [...CHOUON_RULES, ...KATAKANA_CHOUON_EXAMPLES]) {
-      for (const lang of LANGUAGES) expect(e.meaning[lang], `${e.word} ${lang}`).toBeTruthy();
+      for (const lang of CONTENT_LANGUAGES) expect(e.meaning[lang], `${e.word} ${lang}`).toBeTruthy();
+      expect(localize(e.meaning, 'ja'), `${e.word} ja`).toBe(e.meaning.en);
       const audioId = CONTENT_AUDIO[e.word];
       expect(audioId, e.word).toBeDefined();
       expect(existsSync(join('public', 'audio', 'content', `${audioId}.mp3`)), `${e.word} → ${audioId}`).toBe(true);

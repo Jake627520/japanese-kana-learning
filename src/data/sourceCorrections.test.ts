@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { getOwnJlptQuestions, ALL_N3_TOPICS_UI, ALL_N4_TOPICS_UI, ALL_N5_TOPICS_UI } from './jlpt';
 import { KATAKANA_DATA } from './kanaData';
 import { ALL_VOCABULARY } from './vocabulary';
-import { LANGUAGES, LocalizedText } from '../i18n';
+import { LANGUAGES, LocalizedText, CONTENT_LANGUAGES, localize } from '../i18n';
 import { JLPT_EXPLANATIONS } from '../test/jlptExplanations';
 
 const question = (id: string) => {
@@ -96,7 +96,8 @@ describe('內容勘誤（.audit/content-source-errors.md 接線時直接修）',
 
   it('詞彙 ひょう（表）不含「豹」的意思', () => {
     const hyou = ALL_VOCABULARY.find((v) => v.word === 'ひょう' && v.kanji === '表')!;
-    for (const lang of LANGUAGES) expect(hyou.meaning[lang], lang).not.toMatch(/豹|leopard|표범|leopardo/i);
+    for (const lang of CONTENT_LANGUAGES) expect(hyou.meaning[lang], lang).not.toMatch(/豹|leopard|표범|leopardo/i);
+    expect(localize(hyou.meaning, 'ja')).toBe(hyou.meaning.en);
   });
 });
 

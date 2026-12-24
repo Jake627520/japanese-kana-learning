@@ -1,6 +1,11 @@
-export type Language = 'zh-TW' | 'zh-CN' | 'en' | 'ko' | 'es' | 'pt-BR';
+export type Language = 'zh-TW' | 'zh-CN' | 'en' | 'ko' | 'es' | 'pt-BR' | 'ja';
 
-export type LocalizedText = Record<Language, string>;
+/** Languages that ship translated learning content. Japanese UI falls back to English. */
+export type ContentLanguage = Exclude<Language, 'ja'>;
+
+export const CONTENT_LANGUAGES: ContentLanguage[] = ['zh-TW', 'zh-CN', 'en', 'ko', 'es', 'pt-BR'];
+
+export type LocalizedText = Record<ContentLanguage, string> & { ja?: string };
 
 export interface TranslationSchema {
   nav: {

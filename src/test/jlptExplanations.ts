@@ -7,4 +7,4 @@ import { explanations as ko } from '../data/jlpt/explanations.ko';
 import { explanations as es } from '../data/jlpt/explanations.es';
 import { explanations as ptBR } from '../data/jlpt/explanations.pt-BR';
 
-export const JLPT_EXPLANATIONS: Record<Language, JlptExplanations> = { 'zh-TW': zhTW, 'zh-CN': zhCN, en, ko, es, 'pt-BR': ptBR };
+export const JLPT_EXPLANATIONS: Record<Language, JlptExplanations> = { 'zh-TW': zhTW, 'zh-CN': zhCN, en, ko, es, 'pt-BR': ptBR, ja: en };

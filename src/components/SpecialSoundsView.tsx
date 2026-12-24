@@ -1,7 +1,7 @@
 import React from 'react';
 import { Volume2, BookOpen, Lightbulb } from 'lucide-react';
 import { speakJapanese } from '../utils/speech';
-import { useI18n, LocalizedText } from '../i18n';
+import { useI18n, LocalizedText, localize } from '../i18n';
 
 const SOKUON_EXAMPLES: { word: string; romaji: string; meaning: LocalizedText; note: string }[] = [
   { word: 'がっこう', romaji: 'gakkou', meaning: { 'zh-TW': '學校', 'zh-CN': '学校', en: 'school', ko: '학교', es: 'escuela', 'pt-BR': 'escola' }, note: 'っ + こ → kk' },
@@ -78,7 +78,7 @@ export function SpecialSoundsView() {
                       <span className="text-xs font-bold text-[color:var(--moss-50)] uppercase">{item.romaji}</span>
                     </div>
                     <div className="text-xs text-[color:var(--ink-50)] mt-0.5">
-                      {item.meaning[language]} · {item.note}
+                      {localize(item.meaning, language)} · {item.note}
                     </div>
                   </div>
                   <button
@@ -131,7 +131,7 @@ export function SpecialSoundsView() {
                       <td className="p-2.5 border border-[color:var(--paper-85)]">
                         <div className="flex items-center justify-between gap-2">
                           <span>
-                            <span className="font-bold text-[color:var(--ink-24)]">{rule.word}</span> ({rule.romaji}) · {rule.meaning[language]}
+                            <span className="font-bold text-[color:var(--ink-24)]">{rule.word}</span> ({rule.romaji}) · {localize(rule.meaning, language)}
                           </span>
                           <button
                             onClick={() => handlePlay(rule.word)}
@@ -163,7 +163,7 @@ export function SpecialSoundsView() {
                       <span className="text-xs font-bold text-[color:var(--moss-50)] uppercase">{item.romaji}</span>
                     </div>
                     <div className="text-xs text-[color:var(--ink-50)] mt-0.5">
-                      {item.meaning[language]} · {item.note}
+                      {localize(item.meaning, language)} · {item.note}
                     </div>
                   </div>
                   <button

@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useEffect, ReactNode, useMemo, useState, useSyncExternalStore } from 'react';
-import { Language, TranslationSchema } from './types';
+import { Language, TranslationSchema, ContentLanguage } from './types';
 import { createLanguageSwitcher } from './languageSwitch';
-export type { Language, TranslationSchema };
+export type { Language, TranslationSchema, ContentLanguage };
 
 export * from './types';
 export { localize } from './localize';
@@ -14,6 +14,7 @@ const dictionaryLoaders: Record<Language, () => Promise<TranslationSchema>> = {
   ko: () => import('./ko').then((m) => m.ko),
   es: () => import('./es').then((m) => m.es),
   'pt-BR': () => import('./pt-BR').then((m) => m.ptBR),
+  ja: () => import('./ja').then((m) => m.ja),
 };
 
 export const LANGUAGES = Object.keys(dictionaryLoaders) as Language[];
@@ -87,6 +88,9 @@ export function getInitialLanguage(): Language {
     // Brazilian Portuguese is the only Portuguese we ship, so pt-PT and bare pt use it too.
     if (primary === 'pt') {
       return 'pt-BR';
+    }
+    if (primary === 'ja') {
+      return 'ja';
     }
   } catch (e) {
     console.warn('Failed to detect browser language:', e);
