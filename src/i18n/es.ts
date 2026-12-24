@@ -48,7 +48,7 @@ export const es: TranslationSchema = {
   },
   footer: {
     voicevoxPrefix: 'Audio: ',
-    voicevoxName: 'VOICEVOX:Shikoku Metan',
+    voicevoxName: 'VOICEVOX:四国めたん',
     browserSpeechNote: 'Algunos audios usan la síntesis de voz integrada del navegador',
     noInstallNeeded: 'Todos los audios nativos están pregrabados y se cargan con la app. ',
     noInstallNeededBold: 'No necesitas instalar nada más',

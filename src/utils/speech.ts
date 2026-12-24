@@ -14,7 +14,7 @@ import { CONTENT_AUDIO } from '../data/contentAudioMap';
 // Web Speech 仍然保留當 fallback：對話教室的自由輸入無法預先生成，
 // 音檔缺失或解碼失敗時也要有東西能發聲。
 //
-// ⚠ 音檔為 VOICEVOX:四国めたん 產生，使用時必須標示（授權要求，見跟讀頁面）。
+// ⚠ 音檔為 VOICEVOX:四国めたん 產生，使用時必須標示（授權要求，見全站頁尾與跟讀頁面）。
 
 let jaVoice: SpeechSynthesisVoice | null = null;
 

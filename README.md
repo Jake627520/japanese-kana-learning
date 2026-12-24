@@ -1,12 +1,12 @@
 # 日語五十音速成 / Japanese Kana Learning
 
 <p align="center">
-  <b><a href="#english">English</a></b> · 
-  <b><a href="#繁體中文">繁體中文</a></b> · 
-  <b><a href="#简体中文">简体中文</a></b> · 
-  <b><a href="#한국어">한국어</a></b> · 
-  <b><a href="#español">Español</a></b> · 
-  <b><a href="#português-brasil">Português (Brasil)</a></b>
+  <b><a href="README.md#繁體中文">繁體中文</a></b> ·
+  <b><a href="README.zh-CN.md">简体中文</a></b> ·
+  <b><a href="README.en.md">English</a></b> ·
+  <b><a href="README.md#한국어">한국어</a></b> ·
+  <b><a href="README.md#español">Español</a></b> ·
+  <b><a href="README.md#português-brasil">Português (Brasil)</a></b>
 </p>
 
 <p align="center">
@@ -35,11 +35,13 @@ A static, zero-backend, offline-capable Japanese learning web app built around t
 
 Most starter apps stop at the basic 46 characters. In real-world reading and listening, voiced sounds and contractions (dakuon/yoon) are where learners actually get stuck.
 
-#### 2. Pre-rendered Native Voice Audio (No Web Speech Synthesis)
+#### 2. Pre-rendered Native Voice Audio
 
-All 208 kana, 203 example words, 205 example sentences, 18 shadowing sentences (normal and slow), and the Special Sounds examples use static audio pre-generated via **VOICEVOX** (about 660 MP3 files, about 6.4 MB total).
+All 208 kana, 203 example words, 205 example sentences, 18 shadowing sentences (normal and slow), and the Special Sounds examples use static audio pre-generated with **VOICEVOX** (662 MP3 files, about 6.4 MB). Browser speech synthesis remains only as a fallback, for free input in Chat Tutor and when a clip is missing or fails to play.
 
-Browser-native Web Speech Synthesis is inconsistent across devices and operating systems: engines frequently read isolated characters as raw alphabet names, while contracted (yoon) and choked (sokuon) sounds distort. Pre-rendering the entire audio catalog ensures consistent pronunciation.
+Browser-native Web Speech Synthesis is inconsistent across devices and operating systems: some speech engines read isolated characters as raw alphabet labels, and contracted (yoon) or choked (sokuon) sounds frequently distort. Pre-rendering the entire audio catalog ensures consistent pronunciation.
+
+Vocabulary and full sentences share the exact same voice persona across all modules, eliminating jarring timbre shifts between units.
 
 #### 3. Writing Practice with Intentional Self-Evaluation
 
@@ -139,6 +141,21 @@ npm run build
 npm run preview
 ```
 
+#### Licensing & Attribution
+
+Source code and original educational content are released under the **MIT License**. See [LICENSE](./LICENSE). The MIT license does **not** cover the pre-generated audio files. [NOTICE](./NOTICE) states that scope.
+
+The 662 MP3 files were synthesized with **VOICEVOX** using **四国めたん**. They are not under the MIT license. Commercial and non-commercial use, and redistribution inside an application, are permitted only under the VOICEVOX terms and the 四国めたん terms. The required credit is **「VOICEVOX:四国めたん」**.
+
+- VOICEVOX terms: <https://voicevox.hiroshiba.jp/term/>
+- 四国めたん terms: <https://zunko.jp/con_ongen_kiyaku.html>
+
+If you fork this repository and keep these audio files, you must keep that credit and comply with both sets of terms. The VOICEVOX terms also require you to pass those obligations on to anyone you permit to use the audio. If you switch to another voice character, update the credit and follow that character's own terms.
+
+See [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md) and [ASSET-LICENSE.md](./ASSET-LICENSE.md). UI icons are from Lucide (ISC License). Webfonts are loaded from Google Fonts under the SIL Open Font License 1.1 and are not bundled in this repository.
+
+Kana characters and standard romanization are public linguistic conventions. Vocabulary, example sentences, explanations, translations, JLPT questions, shadowing passages, and stroke-order notes are original works created for this project. JLPT questions are marked `license: 'own'` and contain no past official exam questions or copyrighted textbook material.
+
 ---
 
 ## 繁體中文
@@ -160,9 +177,9 @@ npm run preview
 
 多數五十音工具停在基本 46 音，但濁音、拗音才是實際閱讀時的常見障礙。
 
-#### 2. 真人級日語發音，不用瀏覽器 TTS
+#### 2. 預先生成的日語發音
 
-全部 208 個假名、203 個例詞、205 句例句、18 句跟讀句（正常＋慢速）與特殊音頁的例字都使用 **VOICEVOX** 預先生成音檔（約 660 個 mp3，共約 6.4MB）。
+全部 208 個假名、203 個例詞、205 句例句、18 句跟讀句（正常＋慢速）與特殊音頁的例字都使用 **VOICEVOX** 預先生成音檔（共 662 個 mp3，約 6.4MB）。瀏覽器語音合成只作為備援：對話教室的自由輸入，以及音檔缺失或播放失敗時，才會用到。
 
 瀏覽器內建語音合成唸單一假名時品質不穩定——有些引擎會唸成字母名稱，拗音與促音也常糊掉，而這正是初學者最需要聽清楚的部分。改用預生成音檔後發音穩定。
 
@@ -267,6 +284,21 @@ npm run build
 npm run preview
 ```
 
+#### 授權與聲明
+
+本專案的原始碼與原創教學內容以 **MIT License** 釋出，詳見 [LICENSE](./LICENSE)。MIT 授權**不包含**預先生成的音檔。授權範圍見 [NOTICE](./NOTICE)。
+
+本倉庫的 662 個 MP3 由 **VOICEVOX** 以 **四国めたん** 的聲音生成，**不屬於 MIT 授權**。商用、非商用，以及隨應用程式一併散布，都必須遵守 VOICEVOX 使用規約與四国めたん音源利用規約。必須標示 **「VOICEVOX:四国めたん」**。
+
+- VOICEVOX 利用規約：<https://voicevox.hiroshiba.jp/term/>
+- 四国めたん 音源利用規約：<https://zunko.jp/con_ongen_kiyaku.html>
+
+若 fork 本專案並保留這些音檔，必須繼續標示上述署名，並遵守上述兩份規約。VOICEVOX 規約也要求：若你允許他人使用這些音檔，必須要求對方同樣遵守，並把這項義務再傳遞下去。若改用其他角色，請改成該角色要求的署名，並遵守該角色的規約。
+
+詳見 [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md) 與 [ASSET-LICENSE.md](./ASSET-LICENSE.md)。介面圖示來自 Lucide（ISC License）。網頁字型從 Google Fonts 載入，授權為 SIL Open Font License 1.1，字型檔沒有收錄在本倉庫。
+
+假名字形與標準羅馬字屬於公共語言規範。例詞、例句、解說、翻譯、JLPT 練習題、跟讀句與筆順說明，都是本專案原創內容。JLPT 題目標示 `license: 'own'`，未收錄官方歷屆試題或受著作權保護的教材。
+
 ---
 
 ## 简体中文
@@ -288,11 +320,11 @@ npm run preview
 
 多数五十音工具仅覆盖基础 46 音，但浊音与拗音才是实际阅读和听力中最容易卡壳的部分。
 
-#### 2. 真人级日语发音，不依赖浏览器 TTS
+#### 2. 预先生成的日语发音
 
-全部 208 个假名、203 个例词、205 句例句、18 句跟读句（正常 + 慢速）与特殊音页的例字均采用 **VOICEVOX** 预生成音频（约 660 个 mp3 文件，共约 6.4MB）。
+全部 208 个假名、203 个例词、205 句例句、18 句跟读句（正常 + 慢速）与特殊音页的例字均采用 **VOICEVOX** 预生成音频（共 662 个 mp3 文件，约 6.4MB）。浏览器语音合成只作为后备：对话教室的自由输入，以及音档缺失或播放失败时，才会用到。
 
-浏览器内置语音合成朗读单个假名时稳定性差——不同引擎常读成字母代码，拗音与促音容易失真，而这恰恰是初学者最需要精准分辨的声音。改用预渲染静态音频后，发音统一。
+浏览器内置语音合成朗读单个假名时稳定性差——不同引擎常读成字母名称，拗音与促音容易失真，而这恰恰是初学者最需要精准分辨的声音。改用预渲染静态音频后，发音统一。
 
 例词与例句同样全量预生成，避免不同章节在本地 TTS 与预生成音频之间频繁切换音色。全站固定同一声线，保持听觉一致性。
 
@@ -352,7 +384,7 @@ npm run preview
 
 #### 10. 无强制解锁门槛
 
-假名与 JLPT 两条路径**完全开放**。许多学习者可能已掌握五十音或直接备考 N4/N3，强制要求通关假名测试再学后续内容是反人性的设计假设。
+假名与 JLPT 两条路径**完全开放**。许多学习者可能已掌握五十音，或直接备考 N4/N3。强制要求先通过假名测验再学后续内容，是不合理的假设。
 
 #### 11. 界面支持 6 种语言
 
@@ -395,6 +427,21 @@ npm run build
 npm run preview
 ```
 
+#### 开源协议与授权
+
+本项目的源代码与原创教学内容以 **MIT License** 发布，详见 [LICENSE](./LICENSE)。MIT 协议**不包含**预先生成的音频文件。授权范围见 [NOTICE](./NOTICE)。
+
+本仓库的 662 个 MP3 由 **VOICEVOX** 以 **四国めたん** 的声音生成，**不属于 MIT 协议**。商用、非商用，以及随应用程序一并分发，都必须遵守 VOICEVOX 使用规约与四国めたん音源利用规约。必须标注 **「VOICEVOX:四国めたん」**。
+
+- VOICEVOX 利用规约：<https://voicevox.hiroshiba.jp/term/>
+- 四国めたん 音源利用规约：<https://zunko.jp/con_ongen_kiyaku.html>
+
+如 fork 本项目并保留这些音频，必须继续保留上述署名，并遵守上述两份规约。VOICEVOX 规约还要求：若你允许他人使用这些音频，必须要求对方同样遵守，并把这项义务继续传递下去。若改用其他角色，请改成该角色要求的署名，并遵守该角色的规约。
+
+详见 [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md) 与 [ASSET-LICENSE.md](./ASSET-LICENSE.md)。界面图标来自 Lucide（ISC License）。网页字体从 Google Fonts 加载，授权为 SIL Open Font License 1.1，字体文件未收录在本仓库。
+
+假名字符与标准罗马字属于公共语言规范。例词、例句、语法解析、翻译、JLPT 练习题、跟读句子与笔顺指引，均为本项目原创内容。JLPT 题目标明 `license: 'own'`，未收录官方历年真题或受版权保护的教材。
+
 ---
 
 ## 한국어
@@ -417,9 +464,9 @@ npm run preview
 
 입문 앱 대부분은 기본 46자에서 멈춥니다. 하지만 실제로 읽고 들을 때 학습자가 막히는 곳은 탁음과 요음입니다.
 
-#### 2. 미리 생성한 음성 파일 (브라우저 음성 합성 미사용)
+#### 2. 미리 생성한 음성 파일
 
-가나 208자, 예시 단어 203개, 예문 205개, 섀도잉 문장 18개(보통 속도·느린 속도), 특수음 예시까지 모두 **VOICEVOX**로 미리 만든 정적 음성 파일을 사용합니다(MP3 약 660개, 약 6.4MB).
+가나 208자, 예시 단어 203개, 예문 205개, 섀도잉 문장 18개(보통 속도·느린 속도), 특수음 예시까지 모두 **VOICEVOX**로 미리 만든 정적 음성 파일을 사용합니다(MP3 662개, 약 6.4MB). 브라우저 음성 합성은 채팅 수업의 자유 입력, 그리고 음원이 없거나 재생에 실패했을 때만 예비로 사용합니다.
 
 브라우저 내장 음성 합성은 기기와 운영체제마다 결과가 다릅니다. 글자 하나만 읽힐 때 알파벳 이름으로 읽어 버리는 엔진이 많고, 요음과 촉음은 자주 뭉개집니다. 전부 미리 생성해 두면 발음이 일정하게 유지됩니다.
 
@@ -521,6 +568,21 @@ npm run build
 npm run preview
 ```
 
+#### 라이선스와 출처 표시
+
+소스 코드와 직접 작성한 학습 콘텐츠는 **MIT License**로 공개합니다. [LICENSE](./LICENSE)를 보세요. MIT 라이선스는 미리 생성한 음성 파일에는 **적용되지 않습니다**. 적용 범위는 [NOTICE](./NOTICE)에 적어 두었습니다.
+
+이 저장소의 MP3 662개는 **VOICEVOX**의 **四国めたん** 음성으로 만들었습니다. 이 파일은 MIT 라이선스가 아닙니다. 상업적·비상업적 이용과 애플리케이션에 넣어 배포하는 것은 VOICEVOX 이용 규약과 四国めたん 음원 이용 규약을 지킬 때만 허용됩니다. 필수 표기는 **「VOICEVOX:四国めたん」**입니다.
+
+- VOICEVOX 이용 규약: <https://voicevox.hiroshiba.jp/term/>
+- 四国めたん 음원 이용 규약: <https://zunko.jp/con_ongen_kiyaku.html>
+
+이 저장소를 fork하고 음성 파일을 그대로 둔다면 위 표기를 유지하고 두 규약을 모두 지켜야 합니다. VOICEVOX 규약은 다른 사람에게 음원 이용을 허락할 때, 그 사람도 같은 조건을 지키고 그 의무를 다시 넘기도록 요구합니다. 다른 캐릭터로 바꾸면 그 캐릭터가 요구하는 표기로 바꾸고 해당 규약을 따르세요.
+
+자세한 내용은 [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md)와 [ASSET-LICENSE.md](./ASSET-LICENSE.md)를 보세요. UI 아이콘은 Lucide(ISC License)입니다. 웹 글꼴은 Google Fonts에서 불러오며 SIL Open Font License 1.1을 따르고, 글꼴 파일은 이 저장소에 들어 있지 않습니다.
+
+가나 글자와 표준 로마자는 공공의 언어 규범입니다. 예시 단어, 예문, 해설, 번역, JLPT 문제, 섀도잉 문장, 획순 안내는 이 프로젝트를 위해 직접 작성했습니다. JLPT 문제는 `license: 'own'`으로 표시되어 있으며, 공식 기출문제나 저작권이 있는 교재는 들어 있지 않습니다.
+
 ---
 
 ## Español
@@ -543,9 +605,9 @@ Aplicación web estática para aprender japonés: sin backend y utilizable sin c
 
 La mayoría de las aplicaciones para principiantes se detienen en los 46 caracteres básicos. Al leer y escuchar de verdad, donde el estudiante se atasca es en las sonoras y las contraídas.
 
-#### 2. Audio pregrabado (sin síntesis de voz del navegador)
+#### 2. Audio pregrabado
 
-Los 208 kana, 203 palabras de ejemplo, 205 oraciones de ejemplo, 18 frases de shadowing (velocidad normal y lenta) y los ejemplos de sonidos especiales usan archivos estáticos generados de antemano con **VOICEVOX** (unos 660 MP3, alrededor de 6,4 MB).
+Los 208 kana, 203 palabras de ejemplo, 205 oraciones de ejemplo, 18 frases de shadowing (velocidad normal y lenta) y los ejemplos de sonidos especiales usan archivos estáticos generados de antemano con **VOICEVOX** (662 MP3, unos 6,4 MB). La síntesis de voz del navegador queda solo como respaldo: para la entrada libre del tutor de chat y cuando falta un clip o no se puede reproducir.
 
 La síntesis de voz del navegador no es consistente entre dispositivos ni sistemas operativos: muchos motores leen un carácter aislado como el nombre de una letra, y las contraídas y las geminadas suelen distorsionarse. Generar todo el audio por adelantado mantiene la pronunciación estable.
 
@@ -647,6 +709,23 @@ npm run build
 npm run preview
 ```
 
+#### Licencia y atribución
+
+El código fuente y el contenido didáctico original se publican bajo la **licencia MIT**. Véase [LICENSE](./LICENSE). La licencia MIT **no** cubre los archivos de audio pregenerados. El alcance está en [NOTICE](./NOTICE).
+
+Los 662 MP3 de este repositorio se sintetizaron con **VOICEVOX** usando la voz **四国めたん**. No están bajo la licencia MIT. El uso comercial y no comercial, y la redistribución dentro de una aplicación, solo están permitidos si se cumplen los términos de VOICEVOX y los de 四国めたん. El crédito obligatorio es **「VOICEVOX:四国めたん」**.
+
+- Términos de VOICEVOX: <https://voicevox.hiroshiba.jp/term/>
+- Términos de 四国めたん: <https://zunko.jp/con_ongen_kiyaku.html>
+
+Si haces un fork y conservas estos audios, debes mantener ese crédito y cumplir ambos conjuntos de términos. Los términos de VOICEVOX también exigen que, si permites a otra persona usar el audio, le obligues a cumplir esas mismas condiciones y a transmitir esa obligación. Si cambias a otro personaje, actualiza el crédito y sigue los términos de ese personaje.
+
+Véase [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md) y [ASSET-LICENSE.md](./ASSET-LICENSE.md). Los iconos de la interfaz son de Lucide (licencia ISC). Las fuentes web se cargan desde Google Fonts bajo la SIL Open Font License 1.1 y no están incluidas en este repositorio.
+
+Los kana y la romanización estándar son convenciones lingüísticas públicas. El vocabulario, las oraciones de ejemplo, las explicaciones, las traducciones, las preguntas JLPT, los textos de shadowing y las notas del orden de trazos son obras originales creadas para este proyecto. Las preguntas JLPT están marcadas `license: 'own'` y no incluyen preguntas oficiales de exámenes anteriores ni material de libros con derechos de autor.
+
+---
+
 ## Português (Brasil)
 
 Aplicativo web estático para aprender japonês: sem backend e utilizável offline. O ciclo central é:
@@ -667,9 +746,9 @@ Aplicativo web estático para aprender japonês: sem backend e utilizável offli
 
 A maioria dos aplicativos para iniciantes para nos 46 caracteres básicos. Na leitura e na escuta reais, o estudante trava justamente nos sonoros e nos contraídos.
 
-#### 2. Áudio pré-gerado (sem síntese de voz do navegador)
+#### 2. Áudio pré-gerado
 
-Os 208 kana, 203 palavras de exemplo, 205 frases de exemplo, 18 frases de shadowing (velocidade normal e lenta) e os exemplos de sons especiais usam arquivos estáticos gerados com antecedência pelo **VOICEVOX** (cerca de 660 MP3, uns 6,4 MB).
+Os 208 kana, 203 palavras de exemplo, 205 frases de exemplo, 18 frases de shadowing (velocidade normal e lenta) e os exemplos de sons especiais usam arquivos estáticos gerados com antecedência pelo **VOICEVOX** (662 MP3, uns 6,4 MB). A síntese de voz do navegador fica só como reserva: para a entrada livre nas Aulas em chat e quando um áudio falta ou não toca.
 
 A síntese de voz do navegador não é consistente entre dispositivos e sistemas operacionais: muitos motores leem um caractere isolado como o nome de uma letra, e os yoon e a consoante dobrada (sokuon) costumam sair distorcidos. Gerar todo o áudio com antecedência mantém a pronúncia estável.
 
@@ -771,20 +850,17 @@ npm run build
 npm run preview
 ```
 
----
+#### Licença e atribuição
 
-## 授權與聲明 / License & Attribution
+O código-fonte e o conteúdo didático original são publicados sob a **licença MIT**. Veja [LICENSE](./LICENSE). A licença MIT **não** cobre os arquivos de áudio pré-gerados. O alcance está em [NOTICE](./NOTICE).
 
-### Source Code
-MIT License. See [LICENSE](./LICENSE).
+Os 662 MP3 deste repositório foram sintetizados com o **VOICEVOX** usando a voz **四国めたん**. Eles não estão sob a licença MIT. O uso comercial e não comercial, e a redistribuição dentro de um aplicativo, só são permitidos se os termos do VOICEVOX e os de 四国めたん forem cumpridos. O crédito obrigatório é **「VOICEVOX:四国めたん」**.
 
-### Audio Attribution
-VOICEVOX:四国めたん. Under VOICEVOX terms, commercial and non-commercial usage as well as embedded distribution within applications is permitted, provided attribution is maintained.
-- VOICEVOX: <https://voicevox.hiroshiba.jp/>
-- 四国めたん 規約: <https://zunko.jp/con_ongen_kiyaku.html>
+- Termos do VOICEVOX: <https://voicevox.hiroshiba.jp/term/>
+- Termos de 四国めたん: <https://zunko.jp/con_ongen_kiyaku.html>
 
-### Third-Party Notices
-See [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md). Icons by Lucide Icons (ISC License).
+Se você fizer um fork e mantiver esses áudios, precisa manter esse crédito e cumprir os dois conjuntos de termos. Os termos do VOICEVOX também exigem que, se você permitir que outra pessoa use o áudio, obrigue essa pessoa a cumprir as mesmas condições e a repassar essa obrigação. Se trocar para outro personagem, atualize o crédito e siga os termos desse personagem.
 
-### Content Disclaimer
-All sample sentences, explanations, JLPT items, and audio scripts are original creations for this project. No past official exam questions or third-party proprietary textbook materials were ingested.
+Veja [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md) e [ASSET-LICENSE.md](./ASSET-LICENSE.md). Os ícones da interface são da Lucide (licença ISC). As fontes da web são carregadas do Google Fonts sob a SIL Open Font License 1.1 e não estão incluídas neste repositório.
+
+Os kana e a romanização padrão são convenções linguísticas públicas. O vocabulário, as frases de exemplo, as explicações, as traduções, as questões JLPT, os textos de shadowing e as notas da ordem dos traços são obras originais criadas para este projeto. As questões JLPT estão marcadas `license: 'own'` e não incluem questões oficiais de provas anteriores nem material de livros protegidos por direitos autorais.
