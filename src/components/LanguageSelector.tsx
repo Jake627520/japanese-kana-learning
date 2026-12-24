@@ -13,6 +13,7 @@ const LANGUAGES: { code: Language; label: string; flag: string }[] = [
   { code: 'ko', label: '한국어', flag: '🇰🇷' },
   { code: 'es', label: 'Español', flag: '🇪🇸' },
   { code: 'pt-BR', label: 'Português (Brasil)', flag: '🇧🇷' },
+  { code: 'ja', label: '日本語', flag: '🇯🇵' },
 ];
 
 export function LanguageSelector({ variant = 'header' }: LanguageSelectorProps) {

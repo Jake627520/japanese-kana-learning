@@ -5,7 +5,7 @@ import { LANGUAGES } from '../i18n';
 import { DICTIONARIES } from '../test/dictionaries';
 
 describe('跟讀慢速標示', () => {
-  it('五種語言標示的速度等於慢速音檔生成時的速度', () => {
+  it('各語言標示的速度等於慢速音檔生成時的速度', () => {
     const script = readFileSync(join(process.cwd(), 'scripts/gen-audio.mjs'), 'utf8');
     const tempo = script.match(/const SLOW_TEMPO = ([\d.]+);/)?.[1];
     expect(tempo).toBeDefined();

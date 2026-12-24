@@ -4,23 +4,24 @@ import { SHADOWING_SENTENCES, getShadowingText } from './shadowing';
 import { HIRAGANA_DATA, KATAKANA_DATA, DAKUTEN_DATA, HANDAKUTEN_DATA, YOUON_DATA } from './kanaData';
 import { CONFUSABLE_GROUPS } from './confusableData';
 import { ALL_N5_TOPICS_UI, ALL_N4_TOPICS_UI, ALL_N3_TOPICS_UI, getOwnJlptQuestions } from './jlpt';
-import { LANGUAGES, Language, LocalizedText } from '../i18n';
+import { LANGUAGES, Language, LocalizedText, CONTENT_LANGUAGES, localize } from '../i18n';
 import { loadJlptExplanations } from './jlpt/explanations';
 import { JLPT_EXPLANATIONS } from '../test/jlptExplanations';
 
 
 describe('詞彙與跟讀內容：每個語言都有非空字串', () => {
-  it('涵蓋六個語言', () => {
-    expect([...LANGUAGES].sort()).toEqual(['en', 'es', 'ko', 'pt-BR', 'zh-CN', 'zh-TW']);
+  it('涵蓋七個語言', () => {
+    expect([...LANGUAGES].sort()).toEqual(['en', 'es', 'ja', 'ko', 'pt-BR', 'zh-CN', 'zh-TW']);
   });
 
   it('每個詞彙的 meaning', () => {
     expect(ALL_VOCABULARY).toHaveLength(208);
     for (const item of ALL_VOCABULARY) {
-      for (const lang of LANGUAGES) {
+      for (const lang of CONTENT_LANGUAGES) {
         const text = item.meaning[lang];
         expect(typeof text === 'string' && text.trim() !== '', `${item.id} 缺 ${lang}`).toBe(true);
       }
+      expect(localize(item.meaning, 'ja'), `${item.id} ja 應退回英文`).toBe(item.meaning.en);
     }
   });
 
@@ -30,10 +31,11 @@ describe('詞彙與跟讀內容：每個語言都有非空字串', () => {
       for (const field of ['meaning', 'focus', 'tip'] as const) {
         const value = sentence[field];
         expect(typeof value, `${sentence.id}.${field}`).toBe('object');
-        for (const lang of LANGUAGES) {
+        for (const lang of CONTENT_LANGUAGES) {
           const text = getShadowingText(value, lang);
           expect(text.trim() !== '', `${sentence.id}.${field} 缺 ${lang}`).toBe(true);
         }
+        expect(getShadowingText(value, 'ja'), `${sentence.id}.${field} ja 應退回英文`).toBe(getShadowingText(value, 'en'));
       }
     }
   });
@@ -41,10 +43,11 @@ describe('詞彙與跟讀內容：每個語言都有非空字串', () => {
 
 describe('假名例詞、易混辨析、JLPT 內容：每個語言都有非空字串', () => {
   const expectComplete = (value: LocalizedText, where: string) => {
-    for (const lang of LANGUAGES) {
+    for (const lang of CONTENT_LANGUAGES) {
       const text = value[lang];
       expect(typeof text === 'string' && text.trim() !== '', `${where} 缺 ${lang}`).toBe(true);
     }
+    expect(localize(value, 'ja'), `${where} ja 應退回英文`).toBe(value.en);
   };
 
   it('每個假名例詞的 meaning、sentenceMeaning', () => {
@@ -88,6 +91,11 @@ describe('假名例詞、易混辨析、JLPT 內容：每個語言都有非空�
   it.each(LANGUAGES)('loadJlptExplanations(%s) 載入該語言的解說模組', async (lang) => {
     expect(await loadJlptExplanations(lang)).toBe(JLPT_EXPLANATIONS[lang]);
   });
+
+  it('ja 的 JLPT 解說退回英文模組', async () => {
+    expect(JLPT_EXPLANATIONS.ja).toBe(JLPT_EXPLANATIONS.en);
+    expect(await loadJlptExplanations('ja')).toBe(JLPT_EXPLANATIONS.en);
+  });
 });
 
 describe('getShadowingText：缺語言時退回英文', () => {
@@ -95,6 +103,10 @@ describe('getShadowingText：缺語言時退回英文', () => {
 
   it('缺 ko 時顯示英文', () => {
     expect(getShadowingText(partial, 'ko')).toBe('hello');
+  });
+
+  it('缺 ja 時顯示英文', () => {
+    expect(getShadowingText(partial, 'ja')).toBe('hello');
   });
 
   it('純字串原樣回傳，undefined 回傳空字串', () => {
