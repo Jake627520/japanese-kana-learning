@@ -12,17 +12,14 @@ export const THEMES: { id: ThemeId; label: string; swatch: [string, string] }[] 
 
 const STORAGE_KEY = 'kana-theme';
 
-const THEME_FONTS: Partial<Record<ThemeId, string>> = {
-  sakura: 'https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap',
-};
-
 function isThemeId(value: unknown): value is ThemeId {
   return THEMES.some((theme) => theme.id === value);
 }
 
 export function getInitialTheme(): ThemeId {
   // ?theme=aizome 方便直接分享某個主題的預覽連結
-  const fromUrl = new URLSearchParams(window.location.search).get('theme');
+  const search = typeof window !== 'undefined' ? window.location?.search ?? '' : '';
+  const fromUrl = new URLSearchParams(search).get('theme');
   if (isThemeId(fromUrl)) return fromUrl;
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
@@ -38,12 +35,8 @@ export function applyTheme(theme: ThemeId) {
   if (theme === 'original') root.removeAttribute('data-theme');
   else root.setAttribute('data-theme', theme);
 
-  const fontHref = THEME_FONTS[theme];
-  if (fontHref && !document.querySelector(`link[href="${fontHref}"]`)) {
-    const link = document.createElement('link');
-    link.rel = 'stylesheet';
-    link.href = fontHref;
-    document.head.appendChild(link);
+  if (theme === 'sakura') {
+    void import('./assets/fonts/sakuraFonts.css');
   }
 
   try {

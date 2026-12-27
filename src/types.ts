@@ -42,7 +42,33 @@ export interface UserProgress {
   reviewStates?: Record<string, KanaReviewState>;
 }
 
-export type NavigationTab = 'home' | 'grid' | 'study' | 'quiz' | 'review' | 'special' | 'jlpt' | 'shadowing' | 'chat' | 'writing' | 'confusable';
+export type NavigationTab =
+  | 'home'
+  | 'grid'
+  | 'study'
+  | 'quiz'
+  | 'review'
+  | 'special'
+  | 'jlpt'
+  | 'shadowing'
+  | 'chat'
+  | 'writing'
+  | 'confusable'
+  | 'curriculum'
+  | 'knowledge'
+  | 'practice'
+  | 'progress'
+  | 'settings';
+
+export interface PracticeContext {
+  sourceLessonId: string;
+  activityType: NavigationTab;
+  kanaIds?: string[];
+  initialKanaId?: string;
+  initialGroupId?: string;
+  returnRoute?: string;
+  lessonTitle?: string;
+}
 
 export interface QuizQuestion {
   type: 'kana-to-romaji' | 'audio-to-kana' | 'input-romaji' | 'kana-to-kana';

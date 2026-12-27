@@ -1,0 +1,391 @@
+import { CurriculumLesson } from '../types';
+
+export const PILOT_VOWELS_LESSON: CurriculumLesson = {
+  id: 'lesson-pilot-vowels',
+  displayCode: 'F02',
+  curriculumOrder: 2,
+  legacyIds: ['f02-vowels-five-sounds', 'f02', 'lesson-f02-vowels-five-sounds'],
+  courseId: 'course-academy-foundations',
+  slug: 'five-basic-vowels',
+  title: {
+    'zh-TW': '第 2 課：五大基礎母音：あ、い、う、え、お 發音入門',
+    'zh-CN': '第 2 课：五大基础元音：あ、い、う、え、お 发音入门',
+    en: 'Lesson 2: Five Core Vowels: Pronunciation Basics (a, i, u, e, o)',
+    ja: '第2課：5つの基本母音：発音入門（あ・い・う・え・お）',
+  },
+  subtitle: {
+    'zh-TW': '掌握日語發音基石：口型張弛與扁唇壓縮原則',
+    'zh-CN': '掌握日语发音基石：口型张弛与扁唇压缩原则',
+    en: 'Master the Building Blocks: Mouth Postures and the Compressed Lip Principle',
+    ja: '日本語発音の土台：口の開きと非突出圧縮の原則',
+  },
+  level: 'FOUNDATION',
+  estimatedMinutes: 20,
+  canDoObjectives: [
+    {
+      'zh-TW': '能以正確口型清晰發出五大日語純單母音，且在單字中保持口型穩定不滑音。',
+      'zh-CN': '能以正确口型清晰发出五大日语纯单元音，且在单字中保持口型稳定不滑音。',
+      en: 'Accurately articulate the five pure Japanese vowels without diphthongal gliding.',
+    },
+    {
+      'zh-TW': '能在聽辨中精準掌握日語扁唇壓縮「う」[ɯᵝ] 之生理口型，克制過度向前噘唇的習慣。',
+      'zh-CN': '能在听辨中精准掌握日语扁唇压缩「う」[ɯᵝ] 之生理口型，克制过度向前噘唇的习惯。',
+      en: 'Master the exolabial compressed posture of Japanese [ɯᵝ], refraining from lip protrusion.',
+    },
+  ],
+  knowledgePointIds: [
+    'kp-fnd-vowels-system',
+    'kp-fnd-vowel-a',
+    'kp-fnd-vowel-i',
+    'kp-fnd-vowel-u',
+    'kp-fnd-vowel-e',
+    'kp-fnd-vowel-o',
+  ],
+  kanaIds: [
+    'h_a', 'h_i', 'h_u', 'h_e', 'h_o',
+    'k_a', 'k_i', 'k_u', 'k_e', 'k_o',
+  ],
+  teachingSections: [
+    {
+      id: 'sec-vowel-architecture',
+      title: {
+        'zh-TW': '1. 日語母音空間分佈：五點純淨體系',
+        'zh-CN': '1. 日语元音空间分布：五点纯净体系',
+        en: '1. The Japanese Vowel Triangle: A Pure Five-Point System',
+      },
+      content: {
+        'zh-TW': '日語母音只有 5 個，其核心特質在於「純淨單母音」。發音時，下顎與舌位就位後即固定，絕不可像英語部分雙母音般產生離位滑音（例如把 e 念成 ei，或把 o 念成 ou）。あ（開口度最大、下顎放鬆）、い（展唇高舌）、う（後高扁唇壓縮）、え（半開微笑）、お（半閉微圓）。',
+        'zh-CN': '日语元音只有 5 个，其核心特质在于「纯净单元音」。发音时，下颚与舌位就位后即固定，绝不可像英语部分双元音般产生离位滑音（例如把 e 念成 ei，或把 o 念成 ou）。あ（开口度最大、下颚放松）、い（展唇高舌）、う（后高扁唇压缩）、え（半开微笑）、お（半闭微圆）。',
+        en: 'Japanese vowel phonology comprises strictly five pure monophthongs. Once tongue and jaw positions are set, they remain completely stationary, avoiding the glide common in English diphthongs.',
+      },
+      diagramConcept: 'Vowel Triangle showing a at base, i/u at top corners, and e/o at mid heights.',
+      pedagogicalRole: 'CONCEPT',
+      tier: 'CORE',
+    },
+    {
+      id: 'sec-vowel-u-focus',
+      title: {
+        'zh-TW': '2. 關鍵辨析：日語「う」的扁唇壓縮特性',
+        'zh-CN': '2. 关键辨析：日语「う」的扁唇压缩特性',
+        en: '2. Critical Distinction: The Compressed Posture of Japanese /u/',
+      },
+      content: {
+        'zh-TW': '標準日語的「う」是後高扁唇壓縮音 [ɯᵝ]（Exolabial compression）。發音時雙唇自然貼近牙齒，不向前突出形成圓筒狀噘唇（Endolabial protrusion）。此特徵與中文「烏」[u] 或英語 boot [uː] 的強烈向外噘唇動作不同（注意：英語亦包含 book [ʊ] 等不同後母音，日語 /u/ 的核心在於不向前主動嘟嘴）。發音要領：面部肌肉放鬆，嘴角微平收斂，雙唇自然微張微扁即可。',
+        'zh-CN': '标准日语的「う」是后高扁唇压缩音 [ɯᵝ]（Exolabial compression）。发音时双唇自然贴近牙齿，不向前突出形成圆筒状噘唇（Endolabial protrusion）。此特征与中文「烏」[u] 或英语 boot [uː] 的强烈向外噘唇动作不同（注意：英语亦包含 book [ʊ] 等不同后元音，日语 /u/ 的核心在于不向前主动嘟嘴）。发音要领：面部肌肉放松，嘴角微平收敛，双唇自然微张微扁即可。',
+        en: 'Japanese /u/ is an exolabial compressed vowel [ɯᵝ]. Keep lips naturally neutral and close to front teeth without protruding forward into a cylinder shape.',
+      },
+      pedagogicalRole: 'ARTICULATION',
+      tier: 'CORE',
+    },
+    {
+      id: 'sec-vowel-visual-guide',
+      title: {
+        'zh-TW': '3. 筆順動態與造型幾何特徵',
+        'zh-CN': '3. 笔顺动态与造型几何特征',
+        en: '3. Stroke Order Dynamics and Character Geometry',
+      },
+      content: {
+        'zh-TW': '平假名源自草書，筆勢圓潤連貫；片假名取自楷書偏旁，稜角分明。書寫「あ」時注意第三筆之大圓弧弧度；「ア」則由短撇與橫折折劃構成俐落幾何。以「起筆穩定、轉折順暢」為原則練習。',
+        'zh-CN': '平假名源自草书，笔势圆润连贯；片假名取自楷书偏旁，棱角分明。书写「あ」时注意第三笔之大圆弧弧度；「ア」则由短撇与横折折划构成俐落几何。以「起笔稳定、转折顺畅」为原则练习。',
+        en: 'Hiragana derives from cursive grass scripts with flowing curves; Katakana derives from isolated radical strokes of regular script. Focus on fluid kinetic stroke transitions.',
+      },
+      pedagogicalRole: 'ORTHOGRAPHY',
+      tier: 'EXTENDED',
+    },
+  ],
+  originalExamples: [
+    {
+      id: 'ex-vowel-01',
+      japanese: 'あさ',
+      reading: 'asa',
+      romaji: 'asa',
+      meaning: {
+        'zh-TW': '早晨、清晨',
+        'zh-CN': '早晨、清晨',
+        en: 'morning',
+      },
+      sentence: 'あさ です。',
+      sentenceReading: 'あさ です。',
+      sentenceRomaji: 'asa desu.',
+      sentenceMeaning: {
+        'zh-TW': '是早晨。',
+        'zh-CN': '是早晨。',
+        en: "It's morning.",
+      },
+      exampleType: 'VOCABULARY',
+      usageNote: {
+        'zh-TW': '代表例詞與生活例句展示：兩個音節皆為 [a]，下顎連續自然張開。',
+        'zh-CN': '代表例词与生活例句展示：两个音节皆为 [a]，下颚连续自然张开。',
+        en: 'Both morae utilize open vowel [a]. Contextual sentence illustrates standard usage.',
+      },
+      isOriginal: true,
+    },
+    {
+      id: 'ex-vowel-02',
+      japanese: 'いえ',
+      reading: 'ie',
+      romaji: 'ie',
+      meaning: {
+        'zh-TW': '房子、家',
+        'zh-CN': '房子、家',
+        en: 'house, home',
+      },
+      sentence: 'いえ に かえります。',
+      sentenceReading: 'いえ に かえります。',
+      sentenceRomaji: 'ie ni kaerimasu.',
+      sentenceMeaning: {
+        'zh-TW': '回家。',
+        'zh-CN': '回家。',
+        en: 'I go home.',
+      },
+      exampleType: 'VOCABULARY',
+      usageNote: {
+        'zh-TW': '由 [i] 平滑切換至 [e]，不可濃縮為英文 yeah，必須發滿兩拍。',
+        'zh-CN': '由 [i] 平滑切换至 [e]，不可浓缩为英文 yeah，必须发满两拍。',
+        en: 'Transitions smoothly from [i] to [e]; occupies two distinct morae.',
+      },
+      isOriginal: true,
+    },
+    {
+      id: 'ex-vowel-03',
+      japanese: 'うみ',
+      reading: 'umi',
+      romaji: 'umi',
+      meaning: {
+        'zh-TW': '大海、海洋',
+        'zh-CN': '大海、海洋',
+        en: 'sea, ocean',
+      },
+      sentence: 'うみ に いきます。',
+      sentenceReading: 'うみ に いきます。',
+      sentenceRomaji: 'umi ni ikimasu.',
+      sentenceMeaning: {
+        'zh-TW': '去海邊。',
+        'zh-CN': '去海边。',
+        en: 'I go to the sea.',
+      },
+      exampleType: 'VOCABULARY',
+      usageNote: {
+        'zh-TW': '首音「う」注意放鬆扁唇不噘嘴，次音「み」為鼻唇音。',
+        'zh-CN': '首音「う」注意放松扁唇不噘嘴，次音「み」为鼻唇音。',
+        en: 'First mora [u] remains unrounded; second mora is a nasal release.',
+      },
+      isOriginal: true,
+    },
+    {
+      id: 'ex-vowel-04',
+      japanese: 'えき',
+      reading: 'eki',
+      romaji: 'eki',
+      meaning: {
+        'zh-TW': '車站、火車站',
+        'zh-CN': '车站、火车站',
+        en: 'station, train station',
+      },
+      sentence: 'えき で まちます。',
+      sentenceReading: 'えき で まちます。',
+      sentenceRomaji: 'eki de machimasu.',
+      sentenceMeaning: {
+        'zh-TW': '在車站等候。',
+        'zh-CN': '在车站等候。',
+        en: 'I wait at the station.',
+      },
+      exampleType: 'VOCABULARY',
+      usageNote: {
+        'zh-TW': '旅行必備單字，[e] 保持半開微笑唇型，不可滑向 [i]。',
+        'zh-CN': '旅行必备单字，[e] 保持半开微笑唇型，不可滑向 [i]。',
+        en: 'Essential transit vocabulary; maintain flat spread lip posture.',
+      },
+      isOriginal: true,
+    },
+    {
+      id: 'ex-vowel-05',
+      japanese: 'おと',
+      reading: 'oto',
+      romaji: 'oto',
+      meaning: {
+        'zh-TW': '聲音、聲響',
+        'zh-CN': '声音、声响',
+        en: 'sound, noise',
+      },
+      sentence: 'おと が きこえます。',
+      sentenceReading: 'おと が きこえます。',
+      sentenceRomaji: 'oto ga kikoemasu.',
+      sentenceMeaning: {
+        'zh-TW': '聽得見聲音。',
+        'zh-CN': '听得见声音。',
+        en: 'A sound is heard.',
+      },
+      exampleType: 'VOCABULARY',
+      usageNote: {
+        'zh-TW': '[o] 音雙唇自然微圓但不突出，兩拍節奏勻稱。',
+        'zh-CN': '[o] 音双唇自然微圆但不突出，两拍节奏匀称。',
+        en: 'Slightly rounded mid vowel; retain balanced duration across both beats.',
+      },
+      isOriginal: true,
+    },
+  ],
+  commonMistakes: [
+    {
+      id: 'err-vowel-u-overrounding',
+      incorrect: {
+        'zh-TW': '發「う」時雙唇強烈向前突出噘起成圓筒狀',
+        'zh-CN': '发「う」时双唇强烈向前突出噘起成圆筒状',
+        en: 'Protruding and tightly rounding the lips into a tube when pronouncing "う".',
+      },
+      correct: {
+        'zh-TW': '雙唇放鬆維持自然扁平，雙唇貼近牙齒發出扁唇壓縮音 [ɯᵝ]',
+        'zh-CN': '双唇放松维持自然扁平，双唇贴近牙齿发出扁唇压缩音 [ɯᵝ]',
+        en: 'Keep the lips relaxed, flat, and close to the teeth to produce the compressed vowel [ɯᵝ].',
+      },
+      explanation: {
+        'zh-TW': '外語學習者常將母語的強烈噘唇習慣遷移至日語，造成聽感沉重不自然。',
+        'zh-CN': '外语学习者常将母语的强烈噘唇习惯迁移至日语，造成听感沉重不自然。',
+        en: 'Language transfer often causes learners to over-protrude lips unnaturally.',
+      },
+      remedyTip: {
+        'zh-TW': '發音時用手指輕觸雙唇邊緣，確認唇部未向前推擠突出。',
+        'zh-CN': '发音时用手指轻触双唇边缘，确认唇部未向前推挤突出。',
+        en: 'Lightly place a finger before lips to ensure no forward protrusion occurs.',
+      },
+    },
+    {
+      id: 'err-vowel-diphthong-glide',
+      incorrect: {
+        'zh-TW': '發「え」時尾音滑入 [i]（念成 ei），發「お」時滑入 [u]（念成 ou）',
+        'zh-CN': '发「え」时尾音滑入 [i]（念成 ei），发「お」时滑入 [u]（念成 ou）',
+        en: 'Letting "え" glide into [i] ("ei") or "お" glide into [u] ("ou") as English diphthongs.',
+      },
+      correct: {
+        'zh-TW': '發音全程唇形與舌位完全靜止，保持純粹單母音',
+        'zh-CN': '发音全程唇形与舌位完全静止，保持纯粹单元音',
+        en: 'Keep lip shape and tongue position completely steady throughout to maintain pure monophthongs.',
+      },
+      explanation: {
+        'zh-TW': '英語與漢語母語者習慣在音節結尾加入離位滑音，但日語的長度控制依賴拍數而非滑音。',
+        'zh-CN': '英语与汉语母语者习惯在音节结尾加入离位滑音，但日语的长度控制依赖拍数而非滑音。',
+        en: 'English speakers instinctively add off-glides; Japanese relies on steady monophthongal beats.',
+      },
+      remedyTip: {
+        'zh-TW': '對著鏡子練習，確認發音結束前口型完全不變形。',
+        'zh-CN': '对着镜子练习，确认发音结束前口型完全不变形。',
+        en: 'Practice before a mirror ensuring jaw geometry freezes until sound terminates.',
+      },
+    },
+  ],
+  practiceActivities: [
+    '五母音鏡前口型定格挑戰（每個母音持續發聲 3 秒確認無滑音）',
+    '單字拍數拍打練習（あさ、いえ、うみ、えき、おと）',
+  ],
+  assessmentItems: [
+    {
+      id: 'quiz-vowel-01',
+      question: {
+        'zh-TW': '關於日語母音「う」的發音生理特徵，下列哪一項敘述最為準確？',
+        'zh-CN': '关于日语元音「う」的发音生理特征，下列哪一项叙述最为准确？',
+        en: 'Which statement accurately describes the physiological articulation of Japanese vowel /u/?',
+      },
+      type: 'SINGLE_CHOICE',
+      relatedKnowledgePointId: 'kp-fnd-vowel-u',
+      options: [
+        {
+          id: 'opt-v-01-correct',
+          text: '雙唇自然放鬆微扁、不向前突出噘起（後高扁唇壓縮音 [ɯᵝ]）',
+          isCorrect: true,
+          explanation: {
+            'zh-TW': '正確！日語「う」是後高壓縮扁唇音，雙唇不向前突出噘起。',
+            'zh-CN': '正确！日语「う」是后高压缩扁唇音，双唇不向前突出噘起。',
+            en: 'Correct! Japanese /u/ is an exolabial compressed vowel with unrounded lips.',
+          },
+        },
+        {
+          id: 'opt-v-01-distractor-1',
+          text: '雙唇用力縮圓向前突出成圓筒狀，如同吹口哨口型',
+          isCorrect: false,
+          explanation: {
+            'zh-TW': '錯誤。這是典型的母語遷移誤區，日語「う」嚴禁向前過度噘唇。',
+            'zh-CN': '错误。这是典型的母语迁移误区，日语「う」严禁向前过度噘唇。',
+            en: 'Incorrect. Over-rounding and protruding lips is an incorrect mother-tongue transfer.',
+          },
+        },
+        {
+          id: 'opt-v-01-distractor-2',
+          text: '舌位壓至口腔最底層，下顎大幅下垂如同「あ」',
+          isCorrect: false,
+          explanation: {
+            'zh-TW': '錯誤。「う」是高母音，舌後部向上抬起，下顎不應大幅下垂。',
+            'zh-CN': '错误。「う」是高元音，舌后部向上抬起，下颚不应大幅下垂。',
+            en: 'Incorrect. /u/ is a high vowel with raised tongue body; jaw drop belongs to /a/.',
+          },
+        },
+        {
+          id: 'opt-v-01-distractor-3',
+          text: '必須在音節結尾產生明顯向 [w] 滑動的雙母音滑音',
+          isCorrect: false,
+          explanation: {
+            'zh-TW': '錯誤。日語五大母音皆為純正單母音，嚴禁產生離位滑音。',
+            'zh-CN': '错误。日语五大元音皆为纯正单元音，严禁产生离位滑音。',
+            en: 'Incorrect. Japanese vowels are pure monophthongs and must never glide.',
+          },
+        },
+      ],
+    },
+    {
+      id: 'quiz-vowel-02',
+      question: {
+        'zh-TW': '在標準日語發音中，單字「いえ (ie)」應如何正確掌握節奏與音節？',
+        'zh-CN': '在标准日语发音中，单字「いえ (ie)」应如何正确掌握节奏与音节？',
+        en: 'How should the rhythm and morae of the word "いえ (ie)" be articulated in standard Japanese?',
+      },
+      type: 'SINGLE_CHOICE',
+      relatedKnowledgePointId: 'kp-fnd-vowel-i',
+      options: [
+        {
+          id: 'opt-v-02-correct',
+          text: '由 [i] 平滑過渡至 [e]，且兩假名各佔等長的一拍（共兩拍）',
+          isCorrect: true,
+          explanation: {
+            'zh-TW': '正確！日語是以「拍（mora）」為節奏基準，兩個假名必須各自保持獨立且等長的時間長度。',
+            'zh-CN': '正确！日语是以「拍（mora）」为节奏基准，两个假名必须各自保持独立且等长的时间长度。',
+            en: 'Correct! Each vowel constitutes an independent mora of equal duration.',
+          },
+        },
+        {
+          id: 'opt-v-02-distractor-1',
+          text: '濃縮為英語 yeah 的單一快速滑音音節（僅佔一拍）',
+          isCorrect: false,
+          explanation: {
+            'zh-TW': '錯誤。將「いえ」濃縮為單一音節會破壞日語的拍數節奏，使母語者難以辨識語意。',
+            'zh-CN': '错误。将「いえ」浓缩为单一音节会破坏日语的拍数节奏，使母语者难以辨识语义。',
+            en: 'Incorrect. Compressing into a single syllable destroys the moraic rhythm.',
+          },
+        },
+        {
+          id: 'opt-v-02-distractor-2',
+          text: '第一個音必須大幅提高音量加重重音，第二個音急速弱化消失',
+          isCorrect: false,
+          explanation: {
+            'zh-TW': '錯誤。日語是音調高低系統而非強弱重音，不可靠放大音量來發音。',
+            'zh-CN': '错误。日语是音调高低系统而非强弱重音，不可靠放大音量来发音。',
+            en: 'Incorrect. Japanese is pitch-based, not stress-volume based.',
+          },
+        },
+        {
+          id: 'opt-v-02-distractor-3',
+          text: '尾部母音 [e] 必須鼻音化發出「en」的聲音',
+          isCorrect: false,
+          explanation: {
+            'zh-TW': '錯誤。此單字無撥音（ん），母音 [e] 應維持純淨口腔發音，不可鼻音化。',
+            'zh-CN': '错误。此单字无拨音（ん），元音 [e] 应维持纯净口腔发音，不可鼻音化。',
+            en: 'Incorrect. There is no moraic nasal; vowel /e/ must remain an oral vowel.',
+          },
+        },
+      ],
+    },
+  ],
+  origin: 'ORIGINAL',
+  license: 'VERIFIED',
+  reviewStatus: 'PENDING_REVIEW',
+  publishStatus: 'PENDING_REVIEW',
+  provenanceIds: ['ext-fnd-vowel-a-001', 'ext-fnd-vowel-u-001'],
+};

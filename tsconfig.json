@@ -18,6 +18,21 @@
     "paths": {
       "@/*": [
         "./*"
+      ],
+      "@curriculum-data": [
+        "./src/data/curriculum/localCurriculum.ts"
+      ],
+      "@course-provenance-data": [
+        "./src/data/provenance/publicProvenance.ts"
+      ],
+      "@practical-assessment-data": [
+        "./src/data/curriculum/foundation/practicalAssessmentData.ts"
+      ],
+      "@knowledge-data": [
+        "./src/data/knowledge/registry.ts"
+      ],
+      "@foundation-blueprint": [
+        "./src/data/curriculum/foundationBlueprint.ts"
       ]
     },
     "allowImportingTsExtensions": true,

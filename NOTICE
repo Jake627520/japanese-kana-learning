@@ -4,9 +4,9 @@ This file states which license applies to which part of the repository. It does 
 
 ## Source code and original content
 
-The source code, configuration, documentation, and original educational content in this repository are licensed under the MIT License in [LICENSE](./LICENSE).
+The source code, configuration, documentation, original educational content, the original 24-lesson Foundation curriculum, and original JLPT N5–N3 practice items in this repository are licensed under the MIT License in [LICENSE](./LICENSE).
 
-[LICENSE](./LICENSE) is kept as the unmodified MIT text so license detectors can identify it. The MIT grant covers the software and the project-authored learning material. It does not relicense third-party assets that this repository redistributes.
+The MIT grant covers the software and the project-authored learning material. It does not relicense third-party assets that this repository redistributes.
 
 The `license` field in [package.json](./package.json) refers to that MIT-licensed source code.
 
@@ -23,6 +23,14 @@ Those terms require the credit **「VOICEVOX:四国めたん」**. The VOICEVOX 
 
 The current inventory is 662 MP3 files. See [ASSET-LICENSE.md](./ASSET-LICENSE.md).
 
+## Stroke-order assets
+
+KanjiVG kana stroke files and derived path data are licensed under CC BY-SA 3.0. See `public/assets/strokes/kanjivg/` and [ASSET-LICENSE.md](./ASSET-LICENSE.md).
+
+## Local fonts
+
+Subsetted Japanese teaching fonts under `src/assets/fonts/` are licensed under the SIL Open Font License 1.1. Full texts are in `src/assets/fonts/licenses/`.
+
 ## Other third-party material
 
-Libraries, icons, and webfonts are listed in [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md) and [ASSET-LICENSE.md](./ASSET-LICENSE.md).
+Libraries, icons, fonts, and audio are listed in [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md), [ASSET-LICENSE.md](./ASSET-LICENSE.md), and [LICENSING.md](./LICENSING.md).

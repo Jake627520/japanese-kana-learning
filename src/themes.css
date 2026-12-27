@@ -17,6 +17,7 @@
   --fuji-91: #E2DDEC;
   --ink-24: #221F18;
   --ink-33: #3A3529;
+  --ink-40: #4C4638;
   --ink-43: #55503F;
   --ink-50: #6B6252;
   --ink-62: #8F8674;
@@ -37,6 +38,8 @@
   --moss-95: #EEF0E3;
   --paper-81: #CABFA6;
   --paper-85: #D9CDB2;
+  --paper-88: #E2D8C0;
+  --paper-90: #E7DEC7;
   --paper-91: #E9E1CF;
   --paper-92: #ECE4D0;
   --paper-92a: #EFE3C9;
@@ -70,6 +73,7 @@ html[data-theme="aizome"] {
   --fuji-91: #E2DDEC;
   --ink-24: #1C2024;
   --ink-33: #31363D;
+  --ink-40: #434A51;
   --ink-43: #4A5159;
   --ink-50: #5D646D;
   --ink-62: #808891;
@@ -90,6 +94,8 @@ html[data-theme="aizome"] {
   --moss-95: #E1EBFD;
   --paper-81: #B7C1CD;
   --paper-85: #C5CFDC;
+  --paper-88: #D0DAE6;
+  --paper-90: #D6DFEA;
   --paper-91: #DBE2EC;
   --paper-92: #DDE5F0;
   --paper-92a: #DBE5F2;
@@ -128,6 +134,7 @@ html[data-theme="sakura"] {
   --fuji-91: #E2DDEC;
   --ink-24: #251D1E;
   --ink-33: #3E3233;
+  --ink-40: #514445;
   --ink-43: #5A4C4D;
   --ink-50: #6E5F60;
   --ink-62: #938284;
@@ -148,6 +155,8 @@ html[data-theme="sakura"] {
   --moss-95: #FFE7F0;
   --paper-81: #CFBABC;
   --paper-85: #DEC8CA;
+  --paper-88: #E6D3D5;
+  --paper-90: #EBD8DA;
   --paper-91: #EEDDDE;
   --paper-92: #F2DFE1;
   --paper-92a: #F4DEE0;
@@ -188,6 +197,7 @@ html[data-theme="yagaku"] {
   --fuji-91: #1D1A21;
   --ink-24: #E1E8F6;
   --ink-33: #CAD3E3;
+  --ink-40: #BAC4D6;
   --ink-43: #B1BCCE;
   --ink-50: #A2ACBE;
   --ink-62: #8791A3;
@@ -208,6 +218,8 @@ html[data-theme="yagaku"] {
   --moss-95: #181207;
   --paper-81: #273041;
   --paper-85: #1D2738;
+  --paper-88: #182130;
+  --paper-90: #161E2C;
   --paper-91: #141B27;
   --paper-92: #121926;
   --paper-92a: #101929;

@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-This project uses third-party software and remotely loaded fonts. Pre-generated VOICEVOX audio is **not** covered by the MIT license; see [NOTICE](./NOTICE) and [ASSET-LICENSE.md](./ASSET-LICENSE.md).
+This project uses third-party software, locally bundled fonts, KanjiVG stroke data, and pre-generated VOICEVOX audio. Those third-party assets are **not** covered by the MIT license; see [NOTICE](./NOTICE), [ASSET-LICENSE.md](./ASSET-LICENSE.md), and [LICENSING.md](./LICENSING.md).
 
 ## Runtime libraries
 
@@ -42,16 +42,20 @@ These packages are used to develop, type-check, test, or build the app. They are
 - **Repository**: https://github.com/lovell/sharp
 - Used only by `npm run gen:icons` to render PWA icons. The production build does not need it.
 
-## Webfonts (loaded from Google Fonts, not bundled)
+## KanjiVG kana stroke assets (CC BY-SA 3.0)
 
-These families are requested from Google Fonts at runtime. Their font files are not stored in this repository. Each is published under the SIL Open Font License 1.1.
+- **Project**: KanjiVG (<http://kanjivg.tagaini.net>, <https://github.com/KanjiVG/kanjivg>)
+- **Copyright**: `(c) 2009-2026 Ulrich Apel`
+- **License**: Creative Commons Attribution-ShareAlike 3.0 Unported
+- **Included assets**: 92 mirrored SVGs under `public/assets/strokes/kanjivg/svgs/` and derived path entries in `src/data/strokes/strokeAssetRegistry.ts`
 
-- Shippori Mincho
-- Zen Kaku Gothic New
-- Noto Serif TC, Noto Serif SC
-- Noto Sans KR, Noto Serif KR
-- Carlito, Tinos
-- M PLUS Rounded 1c (桜餅 theme)
+## Local web fonts (SIL Open Font License 1.1)
+
+The app self-hosts subsetted WOFF2 files. Font files are not requested from Google Fonts at runtime.
+
+- Shippori Mincho — `src/assets/fonts/licenses/ShipporiMincho-OFL.txt`
+- Zen Kaku Gothic New — `src/assets/fonts/licenses/ZenKakuGothicNew-OFL.txt`
+- M PLUS Rounded 1c (桜餅 theme) — `src/assets/fonts/licenses/MPLUSRounded1c-OFL.txt`
 
 ## Audio
 

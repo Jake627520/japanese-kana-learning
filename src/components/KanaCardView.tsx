@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { KanaItem } from '../types';
 import { speakJapanese } from '../utils/speech';
 import { toggleKanaMastered } from '../utils/storage';
@@ -45,6 +45,24 @@ export function KanaCardView({
     toggleKanaMastered(currentKana.id);
     onProgressChange();
   };
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) {
+        return;
+      }
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        handlePrev();
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        handleNext();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [currentIndex, allKana, currentKana.id]);
 
   return (
     <div className="max-w-2xl mx-auto space-y-6">

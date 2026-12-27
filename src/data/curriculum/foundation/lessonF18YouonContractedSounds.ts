@@ -1,0 +1,500 @@
+import { CurriculumLesson } from '../types';
+
+export const LESSON_F18_YOUON_CONTRACTED_SOUNDS: CurriculumLesson = {
+  id: 'lesson-f18-youon-contracted-sounds',
+  displayCode: 'F18',
+  curriculumOrder: 18,
+  legacyIds: ['f18-youon-contracted-sounds', 'f18'],
+  courseId: 'course-academy-foundations',
+  slug: 'youon-contracted-sounds',
+  title: {
+    'zh-TW': '第 18 課：拗音體系：小寫假名組合與 1 拍律動',
+    'zh-CN': '第 18 课：拗音体系：小写假名组合与 1 拍律动',
+    en: 'Lesson 18: Youon (Contracted Sounds): Small Kana Digraphs & 1-Mora Cadence',
+    ja: '第18課：拗音体系：小書き仮名表記と1モーラ律動',
+  },
+  subtitle: {
+    'zh-TW': '掌握開拗音構造、小寫 ゃ/ゅ/ょ 與 ャ/ュ/ョ 之幾何大小辨別與 1 拍等時長',
+    'zh-CN': '掌握开拗音构造、小写 ゃ/ゅ/ょ 与 ャ/ュ/ョ 之几何大小辨别与 1 拍等时长',
+    en: 'Master palatalized syllable combinations, small script size ratios, and strict 1-mora isochronous timing',
+    ja: '開拗音の構造・小書き仮名（ゃゅょ/ャュョ）の幾何学的弁別と自立1拍リズム',
+  },
+  level: 'FOUNDATION',
+  estimatedMinutes: 25,
+  canDoObjectives: [
+    {
+      'zh-TW': '能正確認讀與書寫 36 組日語開拗音（平假名與片假名），掌握小寫 ゃ/ゅ/ょ 與 ャ/ュ/ョ 的幾何大小比例（約占大假名的四分之一）。',
+      'zh-CN': '能正确认读与书写 36 组日语开拗音（平假名与片假名），掌握小写 ゃ/ゅ/ょ 与 ャ/ュ/ョ 的几何大小比例（约占大假名的四分之一）。',
+      en: 'Accurately read and write all 36 Japanese contracted sound pairs, maintaining correct proportional scaling for small script glyphs.',
+    },
+    {
+      'zh-TW': '能牢固掌握「拗音整體僅占 1 拍（1 Mora）」之節奏鐵律，精確對辨「きや（2 拍）」與「きゃ（1 拍）」之音韻本質差異。',
+      'zh-CN': '能牢固掌握「拗音整体仅占 1 拍（1 Mora）」之节奏铁律，精确对辨「きや（2 拍）」与「きゃ（1 拍）」之音韵本质差异。',
+      en: 'Internalize the golden rule that contracted sounds occupy exactly 1 mora, contrasting 2-mora hiatus (ki-ya) against 1-mora yōon (kya).',
+    },
+    {
+      'zh-TW': '能在生活情境中自然拼讀與辨識常用拗音詞彙（如 きゃく 客、しゅみ 趣味、きょう 今日、シャツ 襯衫、ジュース 果汁）。',
+      'zh-CN': '能在生活情境中自然拼读与辨识常用拗音词汇（如 きゃく 客、しゅみ 趣味、きょう 今日、シャツ 衬衫、ジュース 果汁）。',
+      en: 'Fluently read authentic vocabulary containing contracted sounds in daily contexts.',
+    },
+  ],
+  knowledgePointIds: [
+    'kp-fnd-youon-concept',
+    'kp-fnd-youon-kya-gya',
+    'kp-fnd-youon-sha-ja',
+    'kp-fnd-youon-cha-ja2',
+    'kp-fnd-youon-nya-hya-bya-pya',
+    'kp-fnd-youon-mya-rya',
+  ],
+  kanaIds: [
+    'hy_kya', 'hy_kyu', 'hy_kyo',
+    'hy_sha', 'hy_shu', 'hy_sho',
+    'hy_cha', 'hy_chu', 'hy_cho',
+    'hy_ja', 'hy_ju', 'hy_jo',
+    'ky_kya', 'ky_kyu', 'ky_kyo',
+    'ky_sha', 'ky_shu', 'ky_sho',
+  ],
+  teachingSections: [
+    {
+      id: 'sec-f18-youon-structure',
+      title: {
+        'zh-TW': '1. 拗音構造：い段假名＋小寫 ゃ/ゅ/ょ（1 拍律動）',
+        'zh-CN': '1. 拗音构造：い段假名＋小写 ゃ/ゅ/ょ（1 拍律动）',
+        en: '1. Youon Structure: I-Row Kana + Small Ya/Yu/Yo (1-Mora Cadence)',
+      },
+      pedagogicalRole: 'ORTHOGRAPHY',
+      tier: 'CORE',
+      content: {
+        'zh-TW': '拗音（ようおん）是日語在古代吸收漢語借詞時發展出的「子音顎化複合音」：\n\n【三大書寫與發音法則】\n1. 基礎構成：由「い段假名（除い本身外）」加上縮小為 1/4 大小的「ゃ、ゅ、ょ」或片假名「ャ、ュ、ョ」拼合而成。\n   • き + ゃ → きゃ (kya)\n   • し + ゅ → しゅ (shu)\n   • ち + ょ → ちょ (cho)\n2. 拍數鐵律：整個拗音組合「只占 1 拍（1 Mora）」！\n   • 雖然是兩個文字寫在一起，但發音時子音直接帶著硬顎滑音過渡到母音，時間長度與一般單個假名完全相同！\n3. 大小幾何比例：\n   • 小寫假名高度與寬度僅約為正常假名的二分之一（面積約 1/4），橫排時靠右下方或置中，直排時靠右上方。',
+        'zh-CN': '拗音（ようおん）是日语在古代吸收汉语借词时发展出的「辅音颚化复合音」：\n\n【三大书写与发音法则】\n1. 基础构成：由「い段假名（除い本身外）」加上缩小为 1/4 大小的「ゃ、ゅ、ょ」或片假名「ャ、ュ、ョ」拼合而成。\n   • き + ゃ → きゃ (kya)\n   • し + ゅ → しゅ (shu)\n   • ち + ょ → ちょ (cho)\n2. 拍数铁律：整个拗音组合「只占 1 拍（1 Mora）」！\n   • 虽然是两个文字写在一起，但发音时辅音直接带着硬腭滑音过渡到元音，时间长度与一般单个假名完全相同！\n3. 大小几何比例：\n   • 小写假名高度与宽度仅约为正常假名的二分之一（面积约 1/4），横排时靠右下方或置中，直排时靠右上方。',
+        en: 'Contracted sounds (Youon) are palatalized consonant+glide syllables formed historically when Japanese integrated Sino-Japanese loanwords:\n1. Structure: an I-row kana (excluding い itself) combined with small ゃ, ゅ, ょ (or Katakana ャ, ュ, ョ) scaled to about 1/4 area (half width/height): き+ゃ → きゃ (kya), し+ゅ → しゅ (shu), ち+ょ → ちょ (cho).\n2. Strict 1-Mora Rule: the entire digraph counts as exactly 1 unified mora, matching the timing of a single ordinary kana.\n3. Proportional Scaling: small kana occupy ~1/4 area, aligned bottom-right in horizontal text and top-right in vertical text.',
+      },
+    },
+    {
+      id: 'sec-f18-contrast-kiya-vs-kya',
+      title: {
+        'zh-TW': '2. 核心對比：きや (2 拍) vs きゃ (1 拍)',
+        'zh-CN': '2. 核心对比：きや (2 拍) vs きゃ (1 拍)',
+        en: '2. Core Distinction: 2-Mora "Kiya" vs 1-Mora "Kya"',
+      },
+      pedagogicalRole: 'ARTICULATION',
+      tier: 'CORE',
+      content: {
+        'zh-TW': '初學者最常犯的重大錯誤，是把拗音當成兩個分開的獨立假名來讀：\n\n【對照試驗】\n• きや (大寫 + 大寫)：2 拍！先發「き (ki)」，再發「や (ya)」，中間嘴型有明顯斷開與兩拍節拍感（ki・ya）。\n• きゃ (大寫 + 小寫)：1 拍！舌面直接貼近硬顎，一口氣發出 [kja]，整體只占 1 拍！\n\n【片假名對照同樣適用】\n• キヤ (2 拍) vs キャ (1 拍)\n• シユ (2 拍) vs シュ (1 拍)\n• キヨ (2 拍) vs キョ (1 拍)\n\n【非詞彙拼音標記】\n在假名拼讀訓練中，若單獨出現「きゃ、きゅ、きょ」等非獨立名詞形式，屬於純粹字音組合練習，必須與「きゃく（客）」等真實日語單詞明確區分。',
+        'zh-CN': '初学者最常犯的重大错误，是把拗音当成两个分开的独立假名来读：\n\n【对照试验】\n• きや (大写 + 大写)：2 拍！先发「き (ki)」，再发「や (ya)」，中间口型有明显断开与两拍节拍感（ki・ya）。\n• きゃ (大写 + 小写)：1 拍！舌面直接贴近硬腭，一口气发出 [kja]，整体只占 1 拍！\n\n【片假名对照同样适用】\n• キヤ (2 拍) vs キャ (1 拍)\n• シユ (2 拍) vs シュ (1 拍)\n• キヨ (2 拍) vs キョ (1 拍)\n\n【非词汇拼音标记】\n在假名拼读训练中，若单独出现「きゃ、きゅ、きょ」等非独立名词形式，属于纯粹字音组合练习，必须与「きゃく（客）」等真实日语单词明确区分。',
+        en: 'Contrastive drills demonstrate that Kiya (きや) is a 2-mora hiatus, while Kya (きゃ) is a single 1-mora palatalized syllable. Never separate yōon into two beats.',
+      },
+    },
+    {
+      id: 'sec-f18-palatalization-phonology',
+      title: {
+        'zh-TW': '3. 拗音之硬顎化音韻學與外來語特殊小假名（選讀進階）',
+        'zh-CN': '3. 拗音之硬腭化音韵学与外来语特殊小假名（选读进阶）',
+        en: '3. Palatalization Phonology & Foreign Extended Digraphs (Extended Reading)',
+      },
+      pedagogicalRole: 'CONCEPT',
+      tier: 'EXTENDED',
+      content: {
+        'zh-TW': '【語音學生理機理】\n拗音在語音學上稱為「硬顎化（Palatalization）」，發音時舌面大面積向硬顎抬起拱起（形成 [ʲ] 記號）：\n• /k/ + /j/ + /a/ → [kʲa] (きゃ)\n• /s/ + /j/ + /a/ → [ɕa] (しゃ，子音直接顎化為齒齦硬顎擦音 [ɕ])\n• /t/ + /j/ + /a/ → [tɕa] (ちゃ，子音直接顎化為破擦音 [tɕ])\n\n【36 組傳統表列組合 vs 現代語音合流與本課 33 組核心庫存】\n• 依五十音圖 7 個清音行（k, s, t, n, h, m, r）加 5 個濁/半濁音行（g, z, d, b, p）乘以 3（ゃ/ゅ/ょ），可得 36 組書寫／列表格子。\n• 其中「ぢゃ・ぢゅ・ぢょ」在現代東京標準音上與「じゃ・じゅ・じょ」同音合流（皆為 [dʑa, dʑɯ, dʑo]），但「ぢゃ」行字形在現代日語正寫法中仍用於特定複合或連濁詞（例如「茶飲み茶碗」類連濁或字源拼寫）。\n• 因此：36 指傳統圖表總組合數，東京語音實質對立較少；而本課程將核心高頻練習庫存聚焦在優先必學的 33 組，避免初學者把三組同音字誤算為必須額外記憶的新音位。\n\n【外來語特殊小假名不是傳統拗音】\n在現代外來語中，除了 ゃ/ゅ/ょ 外，還出現了小寫母音「ぁ、ぃ、ぅ、ぇ、ぉ」（如 ティ、ファ、ウェ）。在傳統日語音韻學中，「拗音」嚴格特指以 ゃ/ゅ/ょ 構成的傳統開拗音；外來語小假名則歸類為「現代特殊拡張音」，初學者應具備此分類意識。',
+        'zh-CN': '【语音学生理机理】\n拗音在语音学上称为「硬腭化（Palatalization）」，发音时舌面大面积向硬腭抬起拱起（形成 [ʲ] 记号）：\n• /k/ + /j/ + /a/ → [kʲa] (きゃ)\n• /s/ + /j/ + /a/ → [ɕa] (しゃ，辅音直接颚化为齿龈硬腭擦音 [ɕ])\n• /t/ + /j/ + /a/ → [tɕa] (ちゃ，辅音直接颚化为破擦音 [tɕ])\n\n【36 组传统表列组合 vs 现代语音合流与本课 33 组核心库存】\n• 依五十音图 7 个清音行（k, s, t, n, h, m, r）加 5 个浊/半浊音行（g, z, d, b, p）乘以 3（ゃ/ゅ/ょ），可得 36 组书写／列表格子。\n• 其中「ぢゃ・ぢゅ・ぢょ」在现代东京标准音上与「じゃ・じゅ・じょ」同音合流（皆为 [dʑa, dʑɯ, dʑo]），但「ぢゃ」行字形在现代日语正写法中仍用于特定复合或连浊词（例如字源拼写）。\n• 因此：36 指传统图表总组合数，东京语音实质对立较少；而本课程将核心高频练习库存聚焦在优先必学的 33 组，避免初学者把三组同音字误算为必须额外记忆的新音位。\n\n【外来语特殊小假名不是传统拗音】\n在现代外来语中，除了 ゃ/ゅ/ょ 外，还出现了小写元音「ぁ、ぃ、ぅ、ぇ、ぉ」（如 ティ、ファ、ウェ）。在传统日语音韵学中，「拗音」严格特指以 ゃ/ゅ/ょ 构成的传统开拗音；外来语小假名则归类为「现代特殊拡张音」，初学者应具备此分类意识。',
+        en: 'Linguistic phonology: Traditional charts list 36 orthographic digraph slots (12 rows x 3). In modern Tokyo pronunciation, dya/dyu/dyo (ぢゃ/ぢゅ/ぢょ) merge in sound with ja/ju/jo (じゃ/じゅ/じょ), though ぢゃ-row spellings still appear in specific compound/rendaku orthography. This lesson prioritizes the 33 core active pairs. Loanword digraphs (Ti, Fa, We) are categorized separately as extended morae.',
+      },
+    },
+  ],
+  originalExamples: [
+    {
+      id: 'ex-f18-01',
+      japanese: 'きゃく',
+      reading: 'きゃく',
+      romaji: 'kyaku',
+      meaning: {
+        'zh-TW': '客人 / 賓客',
+        'zh-CN': '客人 / 宾客',
+        en: 'guest / customer',
+      },
+      usageNote: {
+        'zh-TW': 'きゃ (1拍) + く (1拍) ＝ 2 拍，標準 2 拍單詞。',
+        'zh-CN': 'きゃ (1拍) + く (1拍) ＝ 2 拍，标准 2 拍单词。',
+        en: '2-mora noun for customer.',
+      },
+      sentence: 'おきゃくさんがきます。',
+      sentenceReading: 'おきゃくさんがきます。',
+      sentenceRomaji: 'Okyakusan ga kimasu.',
+      sentenceMeaning: {
+        'zh-TW': '客人來了。',
+        'zh-CN': '客人来了。',
+        en: 'The customer is arriving.',
+      },
+      exampleType: 'VOCABULARY',
+      isOriginal: true,
+    },
+    {
+      id: 'ex-f18-02',
+      japanese: 'しゅみ',
+      reading: 'しゅみ',
+      romaji: 'shumi',
+      meaning: {
+        'zh-TW': '趣味 / 興趣',
+        'zh-CN': '趣味 / 兴趣',
+        en: 'hobby / pastime',
+      },
+      usageNote: {
+        'zh-TW': 'しゅ (1拍) + み (1拍) ＝ 2 拍。',
+        'zh-CN': 'しゅ (1拍) + み (1拍) ＝ 2 拍。',
+        en: '2-mora noun for hobby.',
+      },
+      sentence: 'わたしのしゅみはおんがくです。',
+      sentenceReading: 'わたしのしゅみはおんがくです。',
+      sentenceRomaji: 'Watashi no shumi wa ongaku desu.',
+      sentenceMeaning: {
+        'zh-TW': '我的興趣是音樂。',
+        'zh-CN': '我的兴趣是音乐。',
+        en: 'My hobby is music.',
+      },
+      exampleType: 'VOCABULARY',
+      isOriginal: true,
+    },
+    {
+      id: 'ex-f18-03',
+      japanese: 'きょう',
+      reading: 'きょう',
+      romaji: 'kyou',
+      meaning: {
+        'zh-TW': '今日 / 今天',
+        'zh-CN': '今日 / 今天',
+        en: 'today',
+      },
+      usageNote: {
+        'zh-TW': 'きょ (1拍) + う (1拍長音) ＝ 2 拍，結合拗音與長音。',
+        'zh-CN': 'きょ (1拍) + う (1拍长音) ＝ 2 拍，结合拗音与长音。',
+        en: 'Essential 2-mora time noun combining yōon and long vowel.',
+      },
+      sentence: 'きょうはいいてんきです。',
+      sentenceReading: 'きょうはいいてんきです。',
+      sentenceRomaji: 'Kyou wa ii tenki desu.',
+      sentenceMeaning: {
+        'zh-TW': '今天天氣很好。',
+        'zh-CN': '今天天气很好。',
+        en: 'The weather is nice today.',
+      },
+      exampleType: 'VOCABULARY',
+      isOriginal: true,
+    },
+    {
+      id: 'ex-f18-04',
+      japanese: 'シャツ',
+      reading: 'シャツ',
+      romaji: 'shatsu',
+      meaning: {
+        'zh-TW': '襯衫',
+        'zh-CN': '衬衫',
+        en: 'shirt',
+      },
+      usageNote: {
+        'zh-TW': 'シャ (1拍) + ツ (1拍) ＝ 2 拍，片假名拗音詞彙。',
+        'zh-CN': 'シャ (1拍) + ツ (1拍) ＝ 2 拍，片假名拗音词汇。',
+        en: '2-mora Katakana yōon loanword.',
+      },
+      sentence: 'しろいシャツをきます。',
+      sentenceReading: 'しろいシャツをきます。',
+      sentenceRomaji: 'Shiroi shatsu o kimasu.',
+      sentenceMeaning: {
+        'zh-TW': '穿著白襯衫。',
+        'zh-CN': '穿着白衬衫。',
+        en: 'Wearing a white shirt.',
+      },
+      exampleType: 'VOCABULARY',
+      isOriginal: true,
+    },
+    {
+      id: 'ex-f18-05',
+      japanese: 'ジュース',
+      reading: 'ジュース',
+      romaji: 'juusu',
+      meaning: {
+        'zh-TW': '果汁',
+        'zh-CN': '果汁',
+        en: 'juice',
+      },
+      usageNote: {
+        'zh-TW': 'ジュ(1拍) + ー(1拍長音) + ス(1拍) ＝ 3 拍，濁音拗音加長音。',
+        'zh-CN': 'ジュ(1拍) + ー(1拍长音) + ス(1拍) ＝ 3 拍，浊音拗音加长音。',
+        en: '3-mora Katakana loanword combining voiced yōon and long vowel.',
+      },
+      sentence: 'りんごジュースをのみます。',
+      sentenceReading: 'りんごジュースをのみます。',
+      sentenceRomaji: 'Ringo juusu o nomimasu.',
+      sentenceMeaning: {
+        'zh-TW': '喝蘋果汁。',
+        'zh-CN': '喝苹果汁。',
+        en: 'Drinking apple juice.',
+      },
+      exampleType: 'VOCABULARY',
+      isOriginal: true,
+    },
+  ],
+  commonMistakes: [
+    {
+      id: 'err-f18-01',
+      incorrect: {
+        'zh-TW': '把小寫「ゃ、ゅ、ょ」寫得與前一個假名一樣大（如把「きゃ」寫成「きや」）',
+        'zh-CN': '把小写「ゃ、ゅ、ょ」写得与前一个假名一样大（如把「きゃ」写成「きや」）',
+        en: 'Writing small "ゃ、ゅ、ょ" full-sized like the preceding kana (turning "きゃ" into "きや").',
+      },
+      correct: {
+        'zh-TW': '小假名高度與寬度必須只有大假名的一半（約 1/4 面積），緊靠右下方',
+        'zh-CN': '小假名高度与宽度必须只有大假名的一半（约 1/4 面积），紧靠右下方',
+        en: 'Write small yōon kana at roughly half the height/width (about 1/4 area), positioned at the lower right.',
+      },
+      explanation: {
+        'zh-TW': '若寫成相同大小，詞義與讀音會由 1 拍拗音 [kja] 徹底變更為 2 拍的「き・や」，意思完全不同。',
+        'zh-CN': '若写成相同大小，词义与读音会由 1 拍拗音 [kja] 彻底变更为 2 拍的「き・や」，意思完全不同。',
+        en: 'Writing small kana at standard size changes 1-mora yōon into a 2-mora hiatus, creating spelling errors.',
+      },
+      remedyTip: {
+        'zh-TW': '在手寫格線中，大假名占滿全格，小假名僅占右下四分之一小方格。',
+        'zh-CN': '在手写格线中，大假名占满全格，小假名仅占右下四分之一小方格。',
+        en: 'In square grid writing, the large kana fills the square, small kana occupies only the lower-right quadrant.',
+      },
+    },
+    {
+      id: 'err-f18-02',
+      incorrect: {
+        'zh-TW': '把拗音拆成兩拍念（如把「きょう」念成「き・よ・う」三拍）',
+        'zh-CN': '把拗音拆成两拍念（如把「きょう」念成「き・よ・う」三拍）',
+        en: 'Splitting a contracted sound into two beats (e.g., reading "きょう" as 3 beats "き・よ・う").',
+      },
+      correct: {
+        'zh-TW': '拗音本身嚴格占據 1 拍，子音直接滑入母音一口氣發出',
+        'zh-CN': '拗音本身严格占据 1 拍，辅音直接滑入元音一口气发出',
+        en: 'A yōon combination strictly occupies 1 mora, blending the palatalized consonant smoothly into the vowel.',
+      },
+      explanation: {
+        'zh-TW': '「きょう」為 2 拍詞彙（きょ + う），若念成 3 拍會破壞日語等時節拍。',
+        'zh-CN': '「きょう」为 2 拍词汇（きょ + う），若念成 3 拍会破坏日语等时节拍。',
+        en: 'Yōon forms a single acoustic syllable occupying exactly 1 mora. Do not insert a hiatus beat.',
+      },
+      remedyTip: {
+        'zh-TW': '配合節拍器一拍念出「きょ」，體會單一節拍的純粹性。',
+        'zh-CN': '配合节拍器一拍念出「きょ」，体会单一节拍的纯粹性。',
+        en: 'Practice with a metronome clicking once for the entire "kyo" unit.',
+      },
+    },
+  ],
+  practiceActivities: ['grid', 'shadowing', 'review'],
+  assessmentItems: [
+    {
+      id: 'q-f18-01',
+      question: {
+        'zh-TW': '關於日語拗音（如「きゃ」）在音韻拍數（Mora）上的計算，下列敘述何者正確？',
+        'zh-CN': '关于日语拗音（如「きゃ」）在音韵拍数（Mora）上的计算，下列叙述何者正确？',
+        en: 'Which description correctly explains the moraic value of a Japanese contracted sound (e.g. "きゃ")?',
+      },
+      type: 'SINGLE_CHOICE',
+      relatedKnowledgePointId: 'kp-fnd-youon-concept',
+      options: [
+        {
+          id: 'opt-q-f18-01-a',
+          text: '整個拗音組合（大假名＋小假名）嚴格只占據 1 拍（1 Mora）的時長',
+          isCorrect: true,
+          explanation: {
+            'zh-TW': '正確。拗音是由子音硬顎化滑入母音構成的單拍音節，整體時長等同於一般單個假名的 1 拍。',
+            'zh-CN': '正确。拗音是由辅音硬腭化滑入元音构成的单拍音节，整体时长等同于一般单个假名的 1 拍。',
+            en: 'Correct. The entire contracted sound digraph functions as exactly 1 unified mora.',
+          },
+        },
+        {
+          id: 'opt-q-f18-01-b',
+          text: '因為有兩個假名字元，所以必須強制占據 2 拍時長',
+          isCorrect: false,
+          explanation: {
+            'zh-TW': '拍數計算重大錯誤。拗音不是兩個分開的假名，整體只有 1 拍，不可算作 2 拍。',
+            'zh-CN': '拍数计算重大错误。拗音不是两个分开的假名，整体只有 1 拍，不可算作 2 拍。',
+            en: 'Incorrect mora count. Yōon is 1 mora, not 2.',
+          },
+        },
+        {
+          id: 'opt-q-f18-01-c',
+          text: '時長取決於大字假名，小字「ゃ」不發音純屬裝飾',
+          isCorrect: false,
+          explanation: {
+            'zh-TW': '音韻本質錯誤。小假名「ゃ」代表半母音滑入，促使前一子音產生硬顎化，並與大字融為 1 拍，非裝飾字符。',
+            'zh-CN': '音韵本质错误。小假名「ゃ」代表半元音滑入，促使前一辅音产生硬腭化，并与大字融为 1 拍，非装饰字符。',
+            en: 'Phonological error. Small ya alters the preceding consonant via palatalization in a single 1-mora syllable.',
+          },
+        },
+        {
+          id: 'opt-q-f18-01-d',
+          text: '拗音只能在片假名外來語中出現，平假名中嚴禁使用',
+          isCorrect: false,
+          explanation: {
+            'zh-TW': '正書法概念錯誤。拗音在和語與漢語詞彙中極其普遍（如 お茶 おちゃ、客 きゃく），大量使用平假名表記。',
+            'zh-CN': '正书法概念错误。拗音在和语与汉语词汇中极其普遍（如 お茶 おちゃ、客 きゃく），大量使用平假名表记。',
+            en: 'Orthographic error. Yōon is standard across native Japanese and Sino-Japanese vocabulary.',
+          },
+        },
+      ],
+    },
+    {
+      id: 'q-f18-02',
+      question: {
+        'zh-TW': '對比單詞「きや」與「きゃ」，兩者在日語語音韻律上的核心差別何在？',
+        'zh-CN': '对比单词「きや」与「きゃ」，两者在日语语音韵律上的核心差别何在？',
+        en: 'What is the core phonological difference between "きや" (kiya) and "きゃ" (kya)?',
+      },
+      type: 'SINGLE_CHOICE',
+      relatedKnowledgePointId: 'kp-fnd-youon-kya-gya',
+      options: [
+        {
+          id: 'opt-q-f18-02-a',
+          text: '「きや」是由兩個大字組成的 2 拍詞彙，而「きゃ」是單一拗音組合的 1 拍音節',
+          isCorrect: true,
+          explanation: {
+            'zh-TW': '正確。「きや」各占 1 拍共 2 拍；「きゃ」因後字為小寫 ゃ，整體合為 1 拍。',
+            'zh-CN': '正确。「きや」各占 1 拍共 2 拍；「きゃ」因后字为小写 ゃ，整体合为 1 拍。',
+            en: 'Correct. Kiya is a 2-mora sequence (ki-ya), whereas kya is a single 1-mora syllable.',
+          },
+        },
+        {
+          id: 'opt-q-f18-02-b',
+          text: '兩者讀音與拍數完全相同，沒有任何區別',
+          isCorrect: false,
+          explanation: {
+            'zh-TW': '嚴重混淆錯誤。兩者拍數與音位結構截然不同，不可視為相同。',
+            'zh-CN': '严重混淆错误。两者拍数与音位结构截然不同，不可视为相同。',
+            en: 'Incorrect claim. They differ fundamentally in both mora count and phoneme sequence.',
+          },
+        },
+        {
+          id: 'opt-q-f18-02-c',
+          text: '「きや」是標準語讀法，「きゃ」是古代關西方言讀法',
+          isCorrect: false,
+          explanation: {
+            'zh-TW': '方言認知錯誤。兩者是不同的詞彙與音韻結構，標準語與關西方言皆嚴格區分「きや」與「きゃ」。',
+            'zh-CN': '方言认知错误。两者是不同的词汇与音韵结构，标准语与关西方言皆严格区分「きや」与「きゃ」。',
+            en: 'Dialect fallacy. Standard and Kansai varieties both distinguish the 2-mora sequence from the 1-mora yōon.',
+          },
+        },
+        {
+          id: 'opt-q-f18-02-d',
+          text: '兩者發音完全相同，書寫時大小字可以任意混用',
+          isCorrect: false,
+          explanation: {
+            'zh-TW': '嚴重混淆。大字「や」為獨立 1 拍，小字「ゃ」為拗音附標，兩者不可混用。',
+            'zh-CN': '严重混淆。大字「や」为独立 1 拍，小字「ゃ」为拗音附标，两者不可混用。',
+            en: 'Severe confusion. Full-size ya forms an independent beat; small ya marks yōon.',
+          },
+        },
+      ],
+    },
+    {
+      id: 'q-f18-03',
+      question: {
+        'zh-TW': '在手寫假名時，關於小寫「ゃ、ゅ、ょ」的標準幾何大小與位置，下列敘述何者正確？',
+        'zh-CN': '在手写假名时，关于小写「ゃ、ゅ、ょ」的标准几何大小与位置，下列叙述何者正确？',
+        en: 'When writing small "ゃ, ゅ, ょ", which description correctly specifies their proportional size and placement?',
+      },
+      type: 'SINGLE_CHOICE',
+      relatedKnowledgePointId: 'kp-fnd-youon-concept',
+      options: [
+        {
+          id: 'opt-q-f18-03-a',
+          text: '小假名高度與寬度約為正常假名的二分之一（面積約 1/4），橫排時書寫在右下方',
+          isCorrect: true,
+          explanation: {
+            'zh-TW': '正確。正寫法規範小假名約占字格四分之一大小，橫書偏右下，與大假名形成鮮明大小對比。',
+            'zh-CN': '正确。正写法规范小假名约占字格四分之一大小，横书偏右下，与大假名形成鲜明大小对比。',
+            en: 'Correct. Small kana occupy approximately 1/4 of the bounding box area and align toward the bottom-right in horizontal layout.',
+          },
+        },
+        {
+          id: 'opt-q-f18-03-b',
+          text: '小假名與大假名尺寸完全一模一樣，僅靠書寫深淺區分',
+          isCorrect: false,
+          explanation: {
+            'zh-TW': '正書法錯誤。小假名必須明顯縮小為字格外框的約 1/4 大小，無法單靠顏色深淺區隔。',
+            'zh-CN': '正书法错误。小假名必须明显缩小为字格外框的约 1/4 大小，无法单靠颜色深浅区隔。',
+            en: 'Orthographic error. Small kana must be written roughly one-fourth the size of full kana.',
+          },
+        },
+        {
+          id: 'opt-q-f18-03-c',
+          text: '橫排時必須置於大假名的正上方，直排時置於正左方',
+          isCorrect: false,
+          explanation: {
+            'zh-TW': '排版定位顛倒。橫排時小假名置於右下方，直排時置於右上方（直書偏右）。',
+            'zh-CN': '排版定位颠倒。横排时小假名置于右下方，直排时置于右上方（直书偏右）。',
+            en: 'Typesetting error. Small kana sit bottom-right horizontally and top-right vertically.',
+          },
+        },
+        {
+          id: 'opt-q-f18-03-d',
+          text: '手寫時可以完全忽略小假名，只寫大字即可',
+          isCorrect: false,
+          explanation: {
+            'zh-TW': '漏字錯誤觀念。省略小假名會徹底改變詞義與讀音，萬萬不可省略。',
+            'zh-CN': '漏字错误观念。省略小假名会彻底改变词义与读音，万万不可省略。',
+            en: 'Incorrect omission error that completely alters words.',
+          },
+        },
+      ],
+    },
+    {
+      id: 'q-f18-04',
+      question: {
+        'zh-TW': '單詞「きょう（今日，今天）」由拗音「きょ」與長音母音「う」構成，全詞總拍數是多少？',
+        'zh-CN': '单词「きょう（今日，今天）」由拗音「きょ」与长音元音「う」构成，全词总拍数是多少？',
+        en: 'How many morae does "きょう" (kyou, today) count, consisting of yōon "kyo" plus long vowel "u"?',
+      },
+      type: 'SINGLE_CHOICE',
+      relatedKnowledgePointId: 'kp-fnd-youon-kya-gya',
+      options: [
+        {
+          id: 'opt-q-f18-04-a',
+          text: '2 拍（きょ 占 1 拍，長音「う」占 1 拍）',
+          isCorrect: true,
+          explanation: {
+            'zh-TW': '正確。拗音「きょ」為 1 拍，後接長音「う」延長 1 拍，全詞為整齊均勻的 2 拍。',
+            'zh-CN': '正确。拗音「きょ」为 1 拍，后接长音「う」延长 1 拍，全词为整齐均匀的 2 拍。',
+            en: 'Correct. Kyo (1 mora) + u (1 mora) = 2 morae.',
+          },
+        },
+        {
+          id: 'opt-q-f18-04-b',
+          text: '3 拍（き 1拍 + よ 1拍 + う 1拍）',
+          isCorrect: false,
+          explanation: {
+            'zh-TW': '拗音拆解錯誤。將小寫 ょ 當作獨立 1 拍大字拆解，導致拍數計算多出一拍。',
+            'zh-CN': '拗音拆解错误。将小写 ょ 当作独立 1 拍大字拆解，导致拍数计算多出一拍。',
+            en: 'Incorrect decomposition error treating small yo as an autonomous beat.',
+          },
+        },
+        {
+          id: 'opt-q-f18-04-c',
+          text: '1 拍（長音不占時間）',
+          isCorrect: false,
+          explanation: {
+            'zh-TW': '長音壓縮錯誤。日語長音占據完整 1 拍，不可省略為 1 拍。',
+            'zh-CN': '长音压缩错误。日语长音占据完整 1 拍，不可省略为 1 拍。',
+            en: 'Incorrect long vowel compression.',
+          },
+        },
+        {
+          id: 'opt-q-f18-04-d',
+          text: '4 拍（誤將拗音算 2 拍加上長音算 2 拍）',
+          isCorrect: false,
+          explanation: {
+            'zh-TW': '拍數計算錯誤。「きょう」由拗音きょ(1)加長音う(1)構成，共 2 拍，不可重複加算為 4 拍。',
+            'zh-CN': '拍数计算错误。「きょう」由拗音きょ(1)加长音う(1)构成，共 2 拍，不可重复加算为 4 拍。',
+            en: 'Calculation error. Kyou consists of exactly 2 beats (kyo + u).',
+          },
+        },
+      ],
+    },
+  ],
+  origin: 'REFERENCE_BASED',
+  license: 'VERIFIED',
+  reviewStatus: 'PENDING_REVIEW',
+  publishStatus: 'PENDING_REVIEW',
+  provenanceIds: ['ext-fnd-youon-contracted-001'],
+};

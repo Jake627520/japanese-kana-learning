@@ -19,3 +19,19 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+### License Scope & Third-Party Asset Exclusions
+
+This MIT License applies to first-party source code, tooling, original
+educational content, and the original 24-lesson Foundation curriculum authored
+for this repository (to the extent applicable rights are held), including
+original JLPT N5–N3 practice items written for this project. It does **not**
+relicense or cover:
+
+- **Pre-rendered Japanese audio (`public/audio/**/*.mp3`, 662 files)**: Governed by SSS LLC sound-source terms for **VOICEVOX:四国めたん** (<https://www.zunko.jp/con_ongen_kiyaku.html>); see `ASSET-LICENSE.md` and `THIRD-PARTY-NOTICES.md`.
+- **Kana stroke-order assets (`public/assets/strokes/kanjivg/` and derived data in `src/data/strokes/strokeAssetRegistry.ts`)**: Governed by **CC BY-SA 3.0** (`(c) 2009-2026 Ulrich Apel / KanjiVG`).
+- **Local subsetted web fonts (`src/assets/fonts/*.woff2`)**: Governed by **SIL Open Font License 1.1** (`src/assets/fonts/licenses/`).
+- **Third-party runtime dependencies**: Governed by their respective original licenses (`THIRD-PARTY-NOTICES.md`).
+- **Private internal development materials**: Excluded from public distribution.

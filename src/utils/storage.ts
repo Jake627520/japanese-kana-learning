@@ -1,4 +1,5 @@
 import { UserProgress, KanaReviewState, KanaItem } from '../types';
+import { normalizeUnitId } from '../data/unitContract';
 import {
   UserProgressV2,
   ReviewRating,
@@ -344,7 +345,51 @@ export function clearAllProgress(): void {
   try {
     localStorage.removeItem(STORAGE_KEY_V1);
     localStorage.removeItem(STORAGE_KEY_V2);
+    localStorage.removeItem(STORAGE_KEY_COMPLETED_UNITS);
   } catch (e) {
     console.error('Failed to clear progress:', e);
   }
+}
+
+export const STORAGE_KEY_COMPLETED_UNITS = 'ai_japanese_learning_completed_units_v1';
+
+export function getCompletedUnitIds(): string[] {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY_COMPLETED_UNITS);
+    if (!raw) return [];
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    const seen = new Set<string>();
+    const result: string[] = [];
+    for (const item of parsed) {
+      const normalized = normalizeUnitId(item);
+      if (normalized && !seen.has(normalized)) {
+        seen.add(normalized);
+        result.push(normalized);
+      }
+    }
+    return result;
+  } catch (e) {
+    console.error('Failed to read completed units:', e);
+    return [];
+  }
+}
+
+export function setUnitCompleted(unitId: string, completed: boolean): string[] {
+  const normId = normalizeUnitId(unitId);
+  if (!normId) {
+    return getCompletedUnitIds();
+  }
+  const current = getCompletedUnitIds();
+  const next = completed
+    ? current.includes(normId)
+      ? current
+      : [...current, normId]
+    : current.filter((id) => id !== normId);
+  try {
+    localStorage.setItem(STORAGE_KEY_COMPLETED_UNITS, JSON.stringify(next));
+  } catch (e) {
+    console.error('Failed to save completed units:', e);
+  }
+  return next;
 }

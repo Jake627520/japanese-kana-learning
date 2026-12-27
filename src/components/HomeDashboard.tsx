@@ -49,6 +49,7 @@ interface HomeDashboardProps {
   allKana: KanaItem[];
   onNavigate: (tab: NavigationTab) => void;
   onStartStudyKana: (kana: KanaItem) => void;
+  onStartCurriculumLesson?: (lessonId: string) => void;
   onPracticeWriting?: (kana: KanaItem) => void;
   onPracticeConfusionGroup?: (groupId: string) => void;
 }
@@ -58,6 +59,7 @@ export function HomeDashboard({
   allKana,
   onNavigate,
   onStartStudyKana,
+  onStartCurriculumLesson,
   onPracticeWriting,
   onPracticeConfusionGroup,
 }: HomeDashboardProps) {
@@ -127,6 +129,14 @@ export function HomeDashboard({
 
   // Find max activity count in 7-day trend for responsive SVG scaling
   const maxTrendCount = Math.max(...sevenDayTrend.map((d) => d.count), 5);
+  const hasAnyAnalyticsData =
+    learningEvents.length > 0 ||
+    progress.masteredKanaIds.length > 0 ||
+    progress.wrongKanaIds.length > 0;
+  const showRomajiPreview = progress.masteredKanaIds.length < 10;
+  const sevenDayAriaLabel = `${t('analytics.sevenDayTrend')}: ${sevenDayTrend
+    .map((d) => `${d.displayDate} ${d.count}`)
+    .join(', ')}`;
 
   return (
     <div className="space-y-7">
@@ -146,10 +156,10 @@ export function HomeDashboard({
             <Sparkles className="w-3.5 h-3.5 text-yellow-300" />
             {t('home.hero.tag')}
           </div>
-          <h2 className="text-2xl sm:text-3xl font-display font-bold tracking-tight">
+          <h2 className="text-[length:var(--text-h1)] font-display font-bold tracking-tight leading-tight">
             {t('home.hero.title')}
           </h2>
-          <p className="text-[color:var(--paper-95)]/80 text-xs sm:text-sm leading-relaxed">
+          <p className="text-[color:var(--paper-95)]/85 text-[length:var(--text-dashboard-desc)] leading-relaxed">
             {t('home.hero.desc')}
           </p>
         </div>
@@ -164,14 +174,14 @@ export function HomeDashboard({
           </div>
           {aiRecommendation.priority === 'high' && (
             <span className="text-[11px] font-bold text-[color:var(--kincha-47)] bg-[color:var(--paper-92a)] border border-[color:var(--kincha-86a)] px-2.5 py-0.5 rounded-full">
-              High Priority
+              {t('analytics.highPriority')}
             </span>
           )}
         </div>
 
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="space-y-1">
-            <h3 className="text-base sm:text-lg font-bold text-[color:var(--ink-24)] flex items-center gap-2">
+            <h3 className="text-[length:var(--text-card-title)] font-bold text-[color:var(--ink-24)] flex items-center gap-2">
               {aiRecommendation.recommendedAction === 'listening_confusion' && <Headphones className="w-5 h-5 text-[color:var(--kincha-51)]" />}
               {aiRecommendation.recommendedAction === 'writing' && <PenLine className="w-5 h-5 text-[color:var(--moss-50)]" />}
               {aiRecommendation.recommendedAction === 'review' && <BookOpen className="w-5 h-5 text-[color:var(--moss-50)]" />}
@@ -179,7 +189,7 @@ export function HomeDashboard({
               {aiRecommendation.recommendedAction === 'quiz' && <Target className="w-5 h-5 text-[color:var(--moss-50)]" />}
               {t(aiRecommendation.titleKey)}
             </h3>
-            <p className="text-xs text-[color:var(--ink-50)] leading-relaxed">
+            <p className="text-[length:var(--text-dashboard-desc)] text-[color:var(--ink-50)] leading-relaxed">
               {t(aiRecommendation.reasonKey, aiRecommendation.reasonParams)}
             </p>
           </div>
@@ -187,7 +197,7 @@ export function HomeDashboard({
           <button
             type="button"
             onClick={handleRecommendationAction}
-            className="w-full sm:w-auto px-5 py-3 bg-[color:var(--moss-50)] hover:bg-[color:var(--moss-43)] text-[color:var(--paper-95)] font-extrabold text-xs rounded-xl btn-lift elev-green cursor-pointer flex items-center justify-center gap-2 shrink-0"
+            className="w-full sm:w-auto px-5 py-3 bg-[color:var(--moss-50)] hover:bg-[color:var(--moss-43)] text-[color:var(--paper-95)] font-extrabold text-[length:var(--text-nav)] rounded-xl btn-lift elev-green cursor-pointer flex items-center justify-center gap-2 shrink-0"
           >
             <span>{t('analytics.startAction')}</span>
             <ArrowRight className="w-4 h-4" />
@@ -232,9 +242,33 @@ export function HomeDashboard({
       </div>
 
       {/* 今日學習 */}
-      <TodayPlanCard progress={progress} allKana={allKana} onNavigate={onNavigate} />
+      <TodayPlanCard
+        progress={progress}
+        allKana={allKana}
+        onNavigate={onNavigate}
+        onStartCurriculumLesson={onStartCurriculumLesson}
+      />
 
-      {/* 今日學習統計與 7 日趨勢 (Analytics Dashboard) */}
+      {/* 今日學習統計與 7 日趨勢 (Analytics Dashboard) - 零活動時漸進式收合 */}
+      {!hasAnyAnalyticsData ? (
+        <div
+          data-testid="home-analytics-empty-collapse"
+          className="bg-[color:var(--paper-bg)] p-5 rounded-3xl border border-[color:var(--paper-85)] shadow-xs flex items-center gap-3.5"
+        >
+          <div className="w-10 h-10 rounded-2xl bg-[color:var(--moss-93)] text-[color:var(--moss-50)] flex items-center justify-center shrink-0">
+            <Activity className="w-5 h-5" />
+          </div>
+          <div className="space-y-0.5">
+            <div className="text-[length:var(--text-card-title)] font-extrabold text-[color:var(--ink-24)]">
+              {t('analytics.emptyCollapseTitle')}
+            </div>
+            <p className="text-[length:var(--text-dashboard-desc)] text-[color:var(--ink-50)] leading-relaxed">
+              {t('analytics.emptyCollapseDesc')}
+            </p>
+          </div>
+        </div>
+      ) : (
+        <>
       <div className="space-y-3">
         <SectionHeading>{t('analytics.today')}</SectionHeading>
 
@@ -278,22 +312,22 @@ export function HomeDashboard({
                 <TrendingUp className="w-4 h-4 text-[color:var(--moss-50)]" />
                 {t('analytics.sevenDayTrend')}
               </span>
-              <span className="text-[11px] text-[color:var(--ink-62)]">Past 7 Days</span>
+              <span className="text-[11px] text-[color:var(--ink-62)]">{t('analytics.past7Days')}</span>
             </div>
 
-            {/* 原生 SVG 響應式柱狀圖 */}
+            {/* 原生 SVG 響應式柱狀圖 + 無障礙數值讀表 */}
             <div className="w-full pt-2">
               <div
                 className="grid grid-cols-7 gap-2 items-end h-28 px-2"
                 role="img"
-                aria-label={t('analytics.sevenDayTrend')}
+                aria-label={sevenDayAriaLabel}
               >
                 {sevenDayTrend.map((item, idx) => {
                   const heightPercent = Math.max(8, Math.round((item.count / maxTrendCount) * 100));
                   const isToday = idx === 6;
                   return (
                     <div key={item.date} className="flex flex-col items-center gap-1.5 h-full justify-end group">
-                      <span className="text-[10px] font-bold text-[color:var(--ink-50)] opacity-0 group-hover:opacity-100 transition-opacity">
+                      <span className="text-[10px] font-bold text-[color:var(--ink-50)]">
                         {item.count}
                       </span>
                       <div className="w-full bg-[color:var(--paper-92)] rounded-lg h-full max-h-20 flex items-end overflow-hidden">
@@ -302,7 +336,7 @@ export function HomeDashboard({
                             isToday ? 'bg-[color:var(--moss-50)]' : 'bg-[color:var(--moss-66)]/80 group-hover:bg-[color:var(--moss-50)]'
                           }`}
                           style={{ height: `${heightPercent}%` }}
-                          title={`${item.date}: ${item.count} actions`}
+                          title={t('analytics.actionsTooltip', { date: item.date, count: item.count })}
                         />
                       </div>
                       <span className={`text-[10px] font-bold ${isToday ? 'text-[color:var(--moss-50)]' : 'text-[color:var(--ink-62)]'}`}>
@@ -312,6 +346,23 @@ export function HomeDashboard({
                   );
                 })}
               </div>
+              <table className="sr-only" data-testid="trend-sr-table">
+                <caption>{t('analytics.sevenDayTrend')}</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Date</th>
+                    <th scope="col">{t('analytics.total')}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {sevenDayTrend.map((item) => (
+                    <tr key={item.date}>
+                      <td>{item.date}</td>
+                      <td>{item.count}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           </div>
         </div>
@@ -362,7 +413,7 @@ export function HomeDashboard({
                               #{idx + 1} {kanaObj?.romaji.toUpperCase()}
                             </div>
                             <div className="text-[10px] text-[color:var(--ink-50)]">
-                              Score {w.score}
+                              {t('analytics.scoreBadge', { score: w.score })}
                             </div>
                           </div>
                         </div>
@@ -425,7 +476,7 @@ export function HomeDashboard({
                         </div>
                       ) : (
                         <div className="text-[10px] text-[color:var(--ink-62)] italic px-1">
-                          General Listening Weakness
+                          {t('analytics.generalListeningWeakness')}
                         </div>
                       )}
 
@@ -664,6 +715,8 @@ export function HomeDashboard({
           )}
         </div>
       </div>
+        </>
+      )}
 
       {/* 今日概況 */}
       <div className="space-y-3">
@@ -711,7 +764,17 @@ export function HomeDashboard({
                     <span className={`font-extrabold ${isDone ? 'text-[color:var(--moss-50)]' : 'text-[color:var(--ink-50)]'}`}>
                       {isDone ? '✓' : '•'}
                     </span>
-                    <span className="truncate font-medium">{s.japanese}</span>
+                    <div className="min-w-0 flex-1">
+                      <span className="block truncate font-medium">{s.japanese}</span>
+                      {showRomajiPreview && s.romaji && (
+                        <span
+                          className="block text-[10px] font-mono text-[color:var(--ink-50)] truncate"
+                          data-testid="shadowing-preview-romaji"
+                        >
+                          {s.romaji}
+                        </span>
+                      )}
+                    </div>
                   </div>
                 );
               })}
@@ -720,7 +783,7 @@ export function HomeDashboard({
             <button
               type="button"
               onClick={handleStartTodayShadowing}
-              className="w-full py-3 bg-[color:var(--moss-50)] hover:bg-[color:var(--moss-43)] text-[color:var(--paper-95)] font-extrabold text-xs rounded-xl btn-lift elev-green cursor-pointer flex items-center justify-center gap-2"
+              className="w-full py-3 bg-[color:var(--moss-50)] hover:bg-[color:var(--moss-43)] text-[color:var(--paper-95)] font-extrabold text-[length:var(--text-nav)] rounded-xl btn-lift elev-green cursor-pointer flex items-center justify-center gap-2"
             >
               <Headphones className="w-4 h-4" />
               {t('home.shadowingCard.btnStart')}
@@ -750,13 +813,15 @@ export function HomeDashboard({
             {dueItems.length > 0 && (
               <div className="flex flex-wrap gap-2 my-1">
                 {dueItems.slice(0, 6).map((k) => (
-                  <span
+                  <button
+                    type="button"
                     key={k.id}
+                    data-testid={`home-due-chip-${k.id}`}
                     onClick={() => onStartStudyKana(k)}
                     className="w-10 h-10 bg-[color:var(--paper-bg)] border border-[color:var(--paper-85)] rounded-xl flex items-center justify-center font-extrabold text-base text-[color:var(--ink-24)] hover:border-[color:var(--moss-50)] cursor-pointer"
                   >
                     {k.kana}
-                  </span>
+                  </button>
                 ))}
               </div>
             )}
@@ -792,13 +857,15 @@ export function HomeDashboard({
             {wrongKanaList.length > 0 && (
               <div className="flex flex-wrap gap-2 my-1">
                 {wrongKanaList.slice(0, 6).map((k) => (
-                  <span
+                  <button
+                    type="button"
                     key={k.id}
+                    data-testid={`home-weak-chip-${k.id}`}
                     onClick={() => onStartStudyKana(k)}
                     className="w-10 h-10 bg-[color:var(--paper-bg)] border border-[color:var(--shu-81)] rounded-xl flex items-center justify-center font-extrabold text-base text-[color:var(--shu-52a)] hover:border-red-400 cursor-pointer"
                   >
                     {k.kana}
-                  </span>
+                  </button>
                 ))}
               </div>
             )}

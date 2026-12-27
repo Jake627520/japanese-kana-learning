@@ -10,11 +10,13 @@ import { LearningEvent } from '../types/learning';
 import { speakJapanese } from '../utils/speech';
 import { useI18n, localize } from '../i18n';
 import { QuizView } from './QuizView';
-import { Volume2, Check, X, RotateCcw, Layers, AlertTriangle, ArrowRight, Headphones, Sparkles, CheckCircle2 } from 'lucide-react';
+import { Volume2, Check, X, RotateCcw, Layers, AlertTriangle, ArrowRight, Headphones, Sparkles, CheckCircle2, ArrowLeft } from 'lucide-react';
 
 interface Props {
   initialGroupId?: string | null;
   onProgressChange?: () => void;
+  onBackToLesson?: () => void;
+  sourceLessonTitle?: string;
 }
 
 const ALL_KANA: KanaItem[] = [...HIRAGANA_DATA, ...KATAKANA_DATA];
@@ -57,7 +59,12 @@ function buildQuestions(
   return qs.sort(() => Math.random() - 0.5);
 }
 
-export function ConfusableView({ initialGroupId, onProgressChange }: Props) {
+export function ConfusableView({
+  initialGroupId,
+  onProgressChange,
+  onBackToLesson,
+  sourceLessonTitle,
+}: Props) {
   const { t, language } = useI18n();
   const [scriptFilter, setScriptFilter] = useState<'all' | 'hiragana' | 'katakana'>('all');
   const [modalityFilter, setModalityFilter] = useState<'all' | 'visual' | 'listening'>('all');
@@ -188,10 +195,10 @@ export function ConfusableView({ initialGroupId, onProgressChange }: Props) {
             </div>
 
             <div className="space-y-1">
-              <h2 className="text-xl sm:text-2xl font-display font-bold text-[color:var(--ink-24)]">
+              <h2 className="text-[length:var(--text-h2)] font-display font-bold text-[color:var(--ink-24)]">
                 {activeTrainingGroup.title} · {t('confusable.listeningPractice')}
               </h2>
-              <p className="text-xs text-[color:var(--ink-50)]">
+              <p className="text-[length:var(--text-body)] text-[color:var(--ink-50)]">
                 {localize(activeTrainingGroup.distinguish, language)}
               </p>
             </div>
@@ -337,13 +344,30 @@ export function ConfusableView({ initialGroupId, onProgressChange }: Props) {
 
   return (
     <div className="space-y-6">
+      {onBackToLesson && (
+        <div className="bg-[color:var(--paper-bg)] p-4 rounded-2xl border border-[color:var(--kincha-47)]/30 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-2 text-sm text-[color:var(--ink-24)] font-medium">
+            <span className="text-xs px-2.5 py-1 rounded-md bg-[color:var(--paper-92)] text-[color:var(--kincha-47)] font-bold">
+              {t('nav.confusable')}
+            </span>
+            {sourceLessonTitle && <span>{sourceLessonTitle}</span>}
+          </div>
+          <button
+            onClick={onBackToLesson}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-[color:var(--paper-95)] bg-[color:var(--moss-50)] hover:bg-[color:var(--moss-43)] rounded-xl transition-colors cursor-pointer"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>{sourceLessonTitle ? `${t('writing.backToLessonPrefix')}${sourceLessonTitle}` : t('writing.backToLessonFallback')}</span>
+          </button>
+        </div>
+      )}
       <div className="space-y-1.5">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-[color:var(--moss-93)] text-[color:var(--moss-50)] rounded-full text-xs font-extrabold">
           <Layers className="w-3.5 h-3.5" />
           {t('confusable.title')}
         </div>
-        <h2 className="text-xl sm:text-2xl font-display font-bold text-[color:var(--ink-24)]">{t('confusable.subtitle')}</h2>
-        <p className="text-xs text-[color:var(--ink-50)] leading-relaxed">
+        <h2 className="text-[length:var(--text-h2)] font-display font-bold text-[color:var(--ink-24)]">{t('confusable.subtitle')}</h2>
+        <p className="text-[length:var(--text-body)] text-[color:var(--ink-50)] leading-relaxed">
           {t('confusable.distinctionTips')}
         </p>
       </div>
