@@ -12,12 +12,12 @@ export const CanDoObjectives: React.FC<CanDoObjectivesProps> = ({ objectives }) 
 
   return (
     <div className="bg-[color:var(--paper-bg)] rounded-3xl border border-[color:var(--paper-85)] shadow-xs overflow-hidden">
-      <div className="bg-[color:var(--paper-92a)] px-6 py-4 border-b border-[color:var(--paper-85)] flex items-center justify-between">
+      <div className="bg-[color:var(--paper-92a)] px-6 py-4 border-b border-[color:var(--paper-85)] flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-[length:var(--text-h2)] font-display font-bold text-[color:var(--ink-24)] flex items-center gap-2">
           <Target className="w-4 h-4 text-[color:var(--moss-50)]" />
           <span>{t('academy.canDoTitle')}</span>
         </h2>
-        <span className="text-xs font-semibold text-[color:var(--ink-50)]">
+        <span className="text-[length:var(--text-meta)] font-semibold text-[color:var(--ink-50)]">
           {t('academy.canDoCount', { count: objectives.length })}
         </span>
       </div>

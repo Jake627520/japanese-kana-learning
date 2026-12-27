@@ -49,7 +49,7 @@ export const TeachingSectionView: React.FC<TeachingSectionViewProps> = ({ sectio
             key={section.id || idx}
             className="bg-[color:var(--paper-bg)] rounded-3xl border border-[color:var(--paper-85)] shadow-xs overflow-hidden"
           >
-            <div className="bg-[color:var(--paper-92a)] px-6 py-4 border-b border-[color:var(--paper-85)] flex items-center justify-between gap-3">
+            <div className="bg-[color:var(--paper-92a)] px-6 py-4 border-b border-[color:var(--paper-85)] flex flex-wrap items-center justify-between gap-3">
               <h2 className="text-[length:var(--text-h2)] font-display font-bold text-[color:var(--ink-24)] flex items-center gap-2">
                 <BookOpen className="w-4 h-4 text-[color:var(--moss-50)]" />
                 <span>
@@ -61,20 +61,20 @@ export const TeachingSectionView: React.FC<TeachingSectionViewProps> = ({ sectio
                 {section.tier === 'EXTENDED' ? (
                   <span
                     data-testid="tier-badge-extended"
-                    className="inline-flex items-center px-2 py-0.5 text-[10px] font-bold rounded-full bg-stone-500/10 text-stone-600 dark:text-stone-400 border border-stone-500/20"
+                    className="inline-flex items-center px-2 py-0.5 text-[length:var(--text-meta)] font-bold rounded-full bg-stone-500/10 text-stone-600 dark:text-stone-400 border border-stone-500/20"
                   >
                     {t('academy.tierExtended')}
                   </span>
                 ) : (
                   <span
                     data-testid="tier-badge-core"
-                    className="inline-flex items-center px-2 py-0.5 text-[10px] font-bold rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20"
+                    className="inline-flex items-center px-2 py-0.5 text-[length:var(--text-meta)] font-bold rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20"
                   >
                     {t('academy.tierCore')}
                   </span>
                 )}
                 <span
-                  className={`inline-flex items-center gap-1 px-2.5 py-0.5 text-xs font-bold rounded-full border ${roleInfo.colorClass}`}
+                  className={`inline-flex items-center gap-1 px-2.5 py-0.5 text-[length:var(--text-meta)] font-bold rounded-full border ${roleInfo.colorClass}`}
                 >
                   <IconComponent className="w-3 h-3" />
                   <span>{t(roleInfo.labelKey)}</span>
@@ -97,10 +97,10 @@ export const TeachingSectionView: React.FC<TeachingSectionViewProps> = ({ sectio
                     <Compass className="w-4 h-4" />
                   </div>
                   <div>
-                    <h3 className="text-xs font-extrabold text-[color:var(--moss-50)] uppercase tracking-wider mb-1">
+                    <h3 className="text-[length:var(--text-meta)] font-extrabold text-[color:var(--moss-50)] uppercase tracking-wider mb-1">
                       {t('academy.diagramConceptLabel')}
                     </h3>
-                    <p className="text-xs text-[color:var(--ink-50)] leading-relaxed font-mono">
+                    <p className="text-[length:var(--text-curriculum-explanation)] text-[color:var(--ink-50)] leading-relaxed font-mono">
                       {section.diagramConcept}
                     </p>
                   </div>

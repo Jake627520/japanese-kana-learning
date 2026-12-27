@@ -34,7 +34,7 @@ Vocabulary and full sentences share the exact same voice persona across all modu
 
 ### 3. Writing Practice with Intentional Self-Evaluation
 
-- Complete **stroke order diagrams** for all 46 basic Hiragana (stroke counts + per-stroke direction cues).
+- **Stroke-order diagrams** for 92 basic kana (46 Hiragana and 46 Katakana), drawn from KanjiVG SVGs (CC BY-SA 3.0), with stroke counts and per-stroke direction cues.
 - Canvas handwriting area with toggleable **tracing mode** and **blind-recall mode**.
 - Crosshair guidelines to assist character proportion and balance.
 - **No algorithmic stroke grading**: Automated handwriting score algorithms produce high false-positive/false-negative rates on kana. Inaccurate feedback is more damaging than no score. Instead, learners calibrate by comparing their input directly with standard reference glyphs.
@@ -95,7 +95,11 @@ The app is available in 繁體中文, 简体中文, English, 한국어, Español
 
 ### 12. Visual Themes
 
-Four color themes: 原版・和紙 (the original washi-paper look), 藍染 (indigo), 桜餅 (sakura pink; it also loads the rounded M PLUS Rounded 1c font from Google Fonts), and 夜学 (dark). Switch with the 風格 / Theme menu (palette icon) next to the language selector. The choice is saved in this browser only and is not part of backups. A link ending in `?theme=aizome`, `?theme=sakura`, or `?theme=yagaku` opens the app in that theme. Theme names are shown in their Chinese/Japanese form in every UI language.
+Four color themes: 原版・和紙 (the original washi-paper look), 藍染 (indigo), 桜餅 (sakura pink; it uses the locally bundled rounded M PLUS Rounded 1c font), and 夜学 (dark). Switch with the Theme menu (palette icon) next to the language selector. The menu label is localized for the current UI language (`header.themeLabel`), for example Theme in English, 風格 in Traditional Chinese, and テーマ in Japanese. The choice is saved in this browser only and is not part of backups. A link ending in `?theme=aizome`, `?theme=sakura`, or `?theme=yagaku` opens the app in that theme. Theme names are localized for the current UI language.
+
+### 13. Foundation Original Curriculum (Public Beta)
+
+This branch ships a 24-lesson original Foundation curriculum as Public Beta, next to the existing JLPT N5–N3 practice. Lessons cover writing systems, mora timing, hiragana and katakana, special sounds, input, listening, and a capstone check. Each lesson has Can-Do goals, linked knowledge points, teaching sections, original examples, common-mistake contrasts, practice links, and a formative assessment. Open it from the Curriculum tab (`#curriculum` / `#curriculum/<lesson-id>`).
 
 ---
 
@@ -112,6 +116,7 @@ Four color themes: 原版・和紙 (the original washi-paper look), 藍染 (indi
 | Review Center | Weakness queue + scheduled SRS due items (mutually exclusive queues to avoid duplicate work). |
 | Special Sounds | Sokuon (っ/ッ) and chouon (long vowels): rules and example words with audio. |
 | JLPT Practice | 280 original N5/N4/N3 questions with level switcher and diagnostic error analysis. |
+| Curriculum | 24 original Foundation lessons (Public Beta), with teaching, examples, practice links, and assessment. |
 | Shadowing | 5-step shadowing system with built-in recording and dual-playback comparison. |
 | Chat Tutor | Chat-style guided lesson: teaches kana row by row, with a short quiz after each row. |
 
@@ -164,7 +169,7 @@ npm run validate:data   # Consistency check for kana and question datasets
 
 ### Source code and original content
 
-Source code and original educational content are released under the **MIT License**. See [LICENSE](./LICENSE). The MIT license does **not** cover the pre-generated audio files. [NOTICE](./NOTICE) states that scope. [LICENSE](./LICENSE) itself stays as the unmodified MIT text.
+Source code, original educational content, original JLPT N5–N3 practice items, and the original 24-lesson Foundation curriculum are released under the **MIT License**. See [LICENSE](./LICENSE). The MIT license does **not** cover third-party assets redistributed with the app. [NOTICE](./NOTICE) states that scope.
 
 ### Audio attribution
 
@@ -177,11 +182,11 @@ If you fork this repository and keep these audio files, you must keep that credi
 
 ### Third-party assets
 
-See [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md) and [ASSET-LICENSE.md](./ASSET-LICENSE.md). UI icons are from Lucide (ISC License). Webfonts are loaded from Google Fonts under the SIL Open Font License 1.1 and are not bundled in this repository.
+See [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md) and [ASSET-LICENSE.md](./ASSET-LICENSE.md). UI icons are from Lucide (ISC License). The app self-hosts subsetted WOFF2 fonts (Shippori Mincho, Zen Kaku Gothic New, and M PLUS Rounded 1c) under the SIL Open Font License 1.1. Full license texts ship with the production build in `dist/assets/fonts/licenses/` (source copies live in `src/assets/fonts/licenses/`). Fonts are no longer loaded from Google Fonts. KanjiVG stroke-order SVGs and derived path data are licensed under CC BY-SA 3.0 (`(c) 2009-2026 Ulrich Apel / KanjiVG`).
 
 ### Educational content notice
 
 1. Kana characters and standard Hepburn romanization are public linguistic conventions.
-2. Vocabulary selections, example sentences, explanations, translations, JLPT practice questions, shadowing passages, and stroke-order notes are **original works created for this project**.
+2. Vocabulary selections, example sentences, explanations, translations, JLPT practice questions, shadowing passages, stroke-order notes, and the original Foundation curriculum text are **original works created for this project**. Stroke-order vector drawings come from KanjiVG and stay under CC BY-SA 3.0.
 3. JLPT questions are marked `license: 'own'` and `origin: 'own'`, and **contain no past official exam questions or copyrighted textbook material**.
 4. No proprietary textbook content, paid course material, or third-party copyrighted curriculum was copied into this project.

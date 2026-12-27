@@ -98,7 +98,7 @@ export const CurriculumLessonView: React.FC<CurriculumLessonViewProps> = ({
             key={sectionId}
             type="button"
             onClick={() => jumpTo(sectionId)}
-            className="px-3 py-1.5 rounded-xl text-xs font-bold bg-[color:var(--paper-bg)] border border-[color:var(--paper-85)] text-[color:var(--ink-50)] hover:text-[color:var(--ink-24)] hover:border-[color:var(--moss-50)] cursor-pointer"
+            className="px-3 py-1.5 rounded-xl text-[length:var(--text-control)] font-bold bg-[color:var(--paper-bg)] border border-[color:var(--paper-85)] text-[color:var(--ink-50)] hover:text-[color:var(--ink-24)] hover:border-[color:var(--moss-50)] cursor-pointer"
           >
             {t(labelKey)}
           </button>

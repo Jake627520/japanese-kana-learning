@@ -58,7 +58,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onResetData }) => {
       {/* 1. Header Card */}
       <div className="bg-[color:var(--paper-bg)] p-6 md:p-8 rounded-3xl border border-[color:var(--paper-85)] shadow-xs space-y-2">
         <div className="flex items-center gap-2">
-          <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[color:var(--moss-93)] text-[color:var(--moss-50)]">
+          <span className="text-[length:var(--text-meta)] font-bold px-2.5 py-0.5 rounded-full bg-[color:var(--moss-93)] text-[color:var(--moss-50)]">
             {t('settings.badgePrefs')}
           </span>
         </div>
@@ -74,11 +74,11 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onResetData }) => {
       <div className="bg-[color:var(--paper-bg)] p-6 rounded-3xl border border-[color:var(--paper-85)] shadow-xs space-y-6">
         <div className="flex items-center justify-between pb-4 border-b border-[color:var(--paper-88)]">
           <div className="space-y-0.5">
-            <h2 className="text-sm font-bold text-[color:var(--ink-24)] flex items-center gap-2">
+            <h2 className="text-[length:var(--text-card-title)] font-bold text-[color:var(--ink-24)] flex items-center gap-2">
               <Palette className="w-4 h-4 text-[color:var(--moss-50)]" />
               <span>{t('settings.themeTitle')}</span>
             </h2>
-            <p className="text-xs text-[color:var(--ink-50)]">
+            <p className="text-[length:var(--text-body)] text-[color:var(--ink-50)]">
               {t('settings.themeDesc')}
             </p>
           </div>
@@ -87,11 +87,11 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onResetData }) => {
 
         <div className="flex items-center justify-between pb-4 border-b border-[color:var(--paper-88)]">
           <div className="space-y-0.5">
-            <h2 className="text-sm font-bold text-[color:var(--ink-24)] flex items-center gap-2">
+            <h2 className="text-[length:var(--text-card-title)] font-bold text-[color:var(--ink-24)] flex items-center gap-2">
               <Globe className="w-4 h-4 text-[color:var(--moss-50)]" />
               <span>{t('settings.languageTitle')}</span>
             </h2>
-            <p className="text-xs text-[color:var(--ink-50)]">
+            <p className="text-[length:var(--text-body)] text-[color:var(--ink-50)]">
               {t('settings.languageDesc')}
             </p>
           </div>
@@ -100,15 +100,15 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onResetData }) => {
 
         <div className="flex items-center justify-between">
           <div className="space-y-0.5">
-            <h2 className="text-sm font-bold text-[color:var(--ink-24)] flex items-center gap-2">
+            <h2 className="text-[length:var(--text-card-title)] font-bold text-[color:var(--ink-24)] flex items-center gap-2">
               <Volume2 className="w-4 h-4 text-[color:var(--moss-50)]" />
               <span>{t('settings.audioTitle')}</span>
             </h2>
-            <p className="text-xs text-[color:var(--ink-50)]">
+            <p className="text-[length:var(--text-body)] text-[color:var(--ink-50)]">
               {t('settings.audioDesc')}
             </p>
           </div>
-          <span className="text-xs font-bold text-[color:var(--moss-50)] bg-[color:var(--moss-93)] px-3 py-1 rounded-full">
+          <span className="text-[length:var(--text-meta)] font-bold text-[color:var(--moss-50)] bg-[color:var(--moss-93)] px-3 py-1 rounded-full">
             {t('settings.audioReadyBadge')}
           </span>
         </div>
@@ -118,18 +118,18 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onResetData }) => {
       <div className="bg-[color:var(--paper-bg)] p-6 rounded-3xl border border-rose-500/20 shadow-xs space-y-4">
         <div className="flex items-center justify-between">
           <div className="space-y-0.5">
-            <h2 className="text-sm font-bold text-rose-600 dark:text-rose-400 flex items-center gap-2">
+            <h2 className="text-[length:var(--text-card-title)] font-bold text-rose-600 dark:text-rose-400 flex items-center gap-2">
               <Trash2 className="w-4 h-4" />
               <span>{t('settings.resetTitle')}</span>
             </h2>
-            <p className="text-xs text-[color:var(--ink-50)]">
+            <p className="text-[length:var(--text-body)] text-[color:var(--ink-50)]">
               {t('settings.resetDesc')}
             </p>
           </div>
 
           <button
             onClick={() => setShowConfirmReset(true)}
-            className="px-4 py-2 rounded-xl text-xs font-bold bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20 hover:bg-rose-500 hover:text-white transition-colors cursor-pointer"
+            className="px-4 py-2 rounded-xl text-[length:var(--text-control)] font-bold bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20 hover:bg-rose-500 hover:text-white transition-colors cursor-pointer"
           >
             {t('settings.resetBtn')}
           </button>
@@ -140,10 +140,10 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onResetData }) => {
             <div className="flex items-start gap-3">
               <ShieldAlert className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
               <div>
-                <h4 className="text-xs font-bold text-rose-700 dark:text-rose-400">
+                <h4 className="text-[length:var(--text-sub)] font-bold text-rose-700 dark:text-rose-400">
                   {t('settings.confirmResetTitle')}
                 </h4>
-                <p className="text-xs text-rose-600/80 leading-relaxed mt-1">
+                <p className="text-[length:var(--text-body)] text-rose-600/80 leading-relaxed mt-1">
                   {t('settings.confirmResetDesc')}
                 </p>
               </div>
@@ -151,13 +151,13 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onResetData }) => {
             <div className="flex items-center justify-end gap-2 pt-2">
               <button
                 onClick={() => setShowConfirmReset(false)}
-                className="px-3 py-1.5 text-xs font-bold rounded-xl bg-[color:var(--paper-bg)] text-[color:var(--ink-33)] border border-[color:var(--paper-85)] cursor-pointer"
+                className="px-3 py-1.5 text-[length:var(--text-control)] font-bold rounded-xl bg-[color:var(--paper-bg)] text-[color:var(--ink-33)] border border-[color:var(--paper-85)] cursor-pointer"
               >
                 {t('settings.confirmResetCancel')}
               </button>
               <button
                 onClick={handleConfirmReset}
-                className="px-3 py-1.5 text-xs font-bold rounded-xl bg-rose-600 text-white cursor-pointer hover:bg-rose-700"
+                className="px-3 py-1.5 text-[length:var(--text-control)] font-bold rounded-xl bg-rose-600 text-white cursor-pointer hover:bg-rose-700"
               >
                 {t('settings.confirmResetConfirm')}
               </button>
@@ -166,7 +166,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onResetData }) => {
         )}
 
         {resetSuccess && (
-          <div className="p-3 rounded-xl bg-emerald-500/10 text-emerald-700 text-xs font-bold flex items-center gap-2">
+          <div className="p-3 rounded-xl bg-emerald-500/10 text-emerald-700 text-[length:var(--text-meta)] font-bold flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4" />
             <span>{t('settings.resetSuccessMsg')}</span>
           </div>

@@ -44,13 +44,19 @@ export const PracticeLinksView: React.FC<PracticeLinksViewProps> = ({
   };
 
   return (
-    <div className="bg-[color:var(--paper-bg)] rounded-3xl border border-[color:var(--paper-85)] shadow-xs overflow-hidden">
-      <div className="bg-[color:var(--paper-92a)] px-6 py-4 border-b border-[color:var(--paper-85)] flex items-center justify-between">
-        <h2 className="text-base font-display font-bold text-[color:var(--ink-24)] flex items-center gap-2">
+    <div
+      className="bg-[color:var(--paper-bg)] rounded-3xl border border-[color:var(--paper-85)] shadow-xs overflow-hidden"
+      data-testid="practice-links-view"
+    >
+      <div className="bg-[color:var(--paper-92a)] px-6 py-4 border-b border-[color:var(--paper-85)] flex flex-wrap items-center justify-between gap-2">
+        <h2
+          data-testid="practice-links-heading"
+          className="text-[length:var(--text-h2)] font-display font-bold text-[color:var(--ink-24)] flex items-center gap-2"
+        >
           <Grid className="w-4 h-4 text-[color:var(--moss-50)]" />
           <span>{t('academy.practiceLinksTitle')}</span>
         </h2>
-        <span className="text-xs font-semibold text-[color:var(--ink-50)]">
+        <span className="text-[length:var(--text-meta)] font-semibold text-[color:var(--ink-50)]">
           {t('academy.practiceQuickSwitch')}
         </span>
       </div>
@@ -61,7 +67,7 @@ export const PracticeLinksView: React.FC<PracticeLinksViewProps> = ({
             {practiceActivities.map((act, idx) => (
               <span
                 key={idx}
-                className="px-3 py-1 rounded-full text-xs font-medium bg-[color:var(--paper-92)] text-[color:var(--ink-33)] border border-[color:var(--paper-85)]"
+                className="px-3 py-1 rounded-full text-[length:var(--text-meta)] font-medium bg-[color:var(--paper-92)] text-[color:var(--ink-33)] border border-[color:var(--paper-85)]"
               >
                 ✓ {act}
               </span>
@@ -75,8 +81,8 @@ export const PracticeLinksView: React.FC<PracticeLinksViewProps> = ({
             className="flex flex-col items-center justify-center p-3.5 rounded-2xl bg-[color:var(--paper-94)] border border-[color:var(--paper-90)] hover:border-[color:var(--moss-50)] hover:bg-[color:var(--moss-95)] transition-all cursor-pointer text-center group"
           >
             <Grid className="w-5 h-5 text-[color:var(--moss-50)] mb-1 group-hover:scale-110 transition-transform" />
-            <span className="text-xs font-bold text-[color:var(--ink-24)]">{t('academy.practiceGridBtn')}</span>
-            <span className="text-[10px] text-[color:var(--ink-50)] mt-0.5">{t('academy.practiceGridSub')}</span>
+            <span className="text-[length:var(--text-control)] font-bold text-[color:var(--ink-24)]">{t('academy.practiceGridBtn')}</span>
+            <span className="text-[length:var(--text-meta)] text-[color:var(--ink-50)] mt-0.5">{t('academy.practiceGridSub')}</span>
           </button>
 
           <button
@@ -84,8 +90,8 @@ export const PracticeLinksView: React.FC<PracticeLinksViewProps> = ({
             className="flex flex-col items-center justify-center p-3.5 rounded-2xl bg-[color:var(--paper-94)] border border-[color:var(--paper-90)] hover:border-[color:var(--moss-50)] hover:bg-[color:var(--moss-95)] transition-all cursor-pointer text-center group"
           >
             <PenLine className="w-5 h-5 text-[color:var(--moss-50)] mb-1 group-hover:scale-110 transition-transform" />
-            <span className="text-xs font-bold text-[color:var(--ink-24)]">{t('academy.practiceWritingBtn')}</span>
-            <span className="text-[10px] text-[color:var(--ink-50)] mt-0.5">{t('academy.practiceWritingSub')}</span>
+            <span className="text-[length:var(--text-control)] font-bold text-[color:var(--ink-24)]">{t('academy.practiceWritingBtn')}</span>
+            <span className="text-[length:var(--text-meta)] text-[color:var(--ink-50)] mt-0.5">{t('academy.practiceWritingSub')}</span>
           </button>
 
           <button
@@ -93,8 +99,8 @@ export const PracticeLinksView: React.FC<PracticeLinksViewProps> = ({
             className="flex flex-col items-center justify-center p-3.5 rounded-2xl bg-[color:var(--paper-94)] border border-[color:var(--paper-90)] hover:border-[color:var(--moss-50)] hover:bg-[color:var(--moss-95)] transition-all cursor-pointer text-center group"
           >
             <Layers className="w-5 h-5 text-[color:var(--kincha-47)] mb-1 group-hover:scale-110 transition-transform" />
-            <span className="text-xs font-bold text-[color:var(--ink-24)]">{t('academy.practiceConfusableBtn')}</span>
-            <span className="text-[10px] text-[color:var(--ink-50)] mt-0.5">{t('academy.practiceConfusableSub')}</span>
+            <span className="text-[length:var(--text-control)] font-bold text-[color:var(--ink-24)]">{t('academy.practiceConfusableBtn')}</span>
+            <span className="text-[length:var(--text-meta)] text-[color:var(--ink-50)] mt-0.5">{t('academy.practiceConfusableSub')}</span>
           </button>
 
           <button
@@ -102,8 +108,8 @@ export const PracticeLinksView: React.FC<PracticeLinksViewProps> = ({
             className="flex flex-col items-center justify-center p-3.5 rounded-2xl bg-[color:var(--paper-94)] border border-[color:var(--paper-90)] hover:border-[color:var(--moss-50)] hover:bg-[color:var(--moss-95)] transition-all cursor-pointer text-center group"
           >
             <Headphones className="w-5 h-5 text-[color:var(--moss-50)] mb-1 group-hover:scale-110 transition-transform" />
-            <span className="text-xs font-bold text-[color:var(--ink-24)]">{t('academy.practiceShadowingBtn')}</span>
-            <span className="text-[10px] text-[color:var(--ink-50)] mt-0.5">{t('academy.practiceShadowingSub')}</span>
+            <span className="text-[length:var(--text-control)] font-bold text-[color:var(--ink-24)]">{t('academy.practiceShadowingBtn')}</span>
+            <span className="text-[length:var(--text-meta)] text-[color:var(--ink-50)] mt-0.5">{t('academy.practiceShadowingSub')}</span>
           </button>
         </div>
       </div>

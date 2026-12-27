@@ -61,10 +61,10 @@ export const ProgressDashboardView: React.FC<ProgressDashboardViewProps> = ({
       <div className="bg-[color:var(--paper-bg)] p-6 md:p-8 rounded-3xl border border-[color:var(--paper-85)] shadow-xs space-y-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[color:var(--moss-93)] text-[color:var(--moss-50)]">
+            <span className="text-[length:var(--text-meta)] font-bold px-2.5 py-0.5 rounded-full bg-[color:var(--moss-93)] text-[color:var(--moss-50)]">
               {t('progressView.badgeLearnerAnalytics')}
             </span>
-            <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+            <span className="text-[length:var(--text-meta)] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
               {t('progressView.badgeProgressLog')}
             </span>
           </div>
@@ -79,12 +79,12 @@ export const ProgressDashboardView: React.FC<ProgressDashboardViewProps> = ({
         {/* Top Metric Cards Grid */}
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 pt-2">
           <div className="bg-[color:var(--paper-94)] p-4 rounded-2xl border border-[color:var(--paper-88)] space-y-1">
-            <div className="text-[11px] font-bold text-[color:var(--ink-50)] flex items-center gap-1.5">
+            <div className="text-[length:var(--text-meta)] font-bold text-[color:var(--ink-50)] flex items-center gap-1.5">
               <Award className="w-3.5 h-3.5 text-amber-500" />
               <span>{t('progressView.statMasteredKana')}</span>
             </div>
-            <div className="text-xl font-extrabold text-[color:var(--ink-24)]">
-              {progress.masteredKanaIds.length} <span className="text-xs text-[color:var(--ink-50)] font-normal">/ 104</span>
+            <div className="text-[length:var(--text-h2)] font-extrabold text-[color:var(--ink-24)]">
+              {progress.masteredKanaIds.length} <span className="text-[length:var(--text-meta)] text-[color:var(--ink-50)] font-normal">/ 104</span>
             </div>
           </div>
 
@@ -92,13 +92,13 @@ export const ProgressDashboardView: React.FC<ProgressDashboardViewProps> = ({
             className="bg-[color:var(--paper-94)] p-4 rounded-2xl border border-[color:var(--paper-88)] space-y-1"
             data-testid="curriculum-completion-rate"
           >
-            <div className="text-[11px] font-bold text-[color:var(--ink-50)] flex items-center gap-1.5">
+            <div className="text-[length:var(--text-meta)] font-bold text-[color:var(--ink-50)] flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5 text-emerald-500" />
               <span>{t('progressView.statCompletionRate')}</span>
             </div>
-            <div className="text-xl font-extrabold text-[color:var(--moss-50)]">
+            <div className="text-[length:var(--text-h2)] font-extrabold text-[color:var(--moss-50)]">
               {analytics.completionRate}%{' '}
-              <span className="text-xs text-[color:var(--ink-50)] font-normal">
+              <span className="text-[length:var(--text-meta)] text-[color:var(--ink-50)] font-normal">
                 ({authoredCompletedCount} / {ALL_CURRICULUM_LESSONS.length})
               </span>
             </div>
@@ -108,13 +108,13 @@ export const ProgressDashboardView: React.FC<ProgressDashboardViewProps> = ({
             className="bg-[color:var(--paper-94)] p-4 rounded-2xl border border-[color:var(--paper-88)] space-y-1"
             data-testid="curriculum-pass-rate"
           >
-            <div className="text-[11px] font-bold text-[color:var(--ink-50)] flex items-center gap-1.5">
+            <div className="text-[length:var(--text-meta)] font-bold text-[color:var(--ink-50)] flex items-center gap-1.5">
               <CheckCircle2 className="w-3.5 h-3.5 text-teal-500" />
               <span>{t('progressView.statPassRate')}</span>
             </div>
-            <div className="text-xl font-extrabold text-[color:var(--ink-24)]">
+            <div className="text-[length:var(--text-h2)] font-extrabold text-[color:var(--ink-24)]">
               {analytics.assessmentPassRate !== null ? `${analytics.assessmentPassRate}%` : '—'}{' '}
-              <span className="text-xs text-[color:var(--ink-50)] font-normal">
+              <span className="text-[length:var(--text-meta)] text-[color:var(--ink-50)] font-normal">
                 ({analytics.passedAssessedCount} / {analytics.assessedCount})
               </span>
             </div>
@@ -124,32 +124,32 @@ export const ProgressDashboardView: React.FC<ProgressDashboardViewProps> = ({
             className="bg-[color:var(--paper-94)] p-4 rounded-2xl border border-[color:var(--paper-88)] space-y-1"
             data-testid="curriculum-average-score"
           >
-            <div className="text-[11px] font-bold text-[color:var(--ink-50)] flex items-center gap-1.5">
+            <div className="text-[length:var(--text-meta)] font-bold text-[color:var(--ink-50)] flex items-center gap-1.5">
               <TrendingUp className="w-3.5 h-3.5 text-indigo-500" />
               <span>{t('progressView.statAvgScore')}</span>
             </div>
-            <div className="text-xl font-extrabold text-[color:var(--ink-24)]">
+            <div className="text-[length:var(--text-h2)] font-extrabold text-[color:var(--ink-24)]">
               {analytics.averageAssessedScore !== null ? t('analytics.scoreBadge', { score: analytics.averageAssessedScore }) : '—'}
             </div>
           </div>
 
           <div className="bg-[color:var(--paper-94)] p-4 rounded-2xl border border-[color:var(--paper-88)] space-y-1">
-            <div className="text-[11px] font-bold text-[color:var(--ink-50)] flex items-center gap-1.5">
+            <div className="text-[length:var(--text-meta)] font-bold text-[color:var(--ink-50)] flex items-center gap-1.5">
               <RotateCcw className="w-3.5 h-3.5 text-rose-500" />
               <span>{t('progressView.weakAlertHeader')}</span>
             </div>
-            <div className="text-xl font-extrabold text-rose-600 dark:text-rose-400">
-              {progress.wrongKanaIds.length} <span className="text-xs text-[color:var(--ink-50)] font-normal">{t('progressView.statWeakUnit')}</span>
+            <div className="text-[length:var(--text-h2)] font-extrabold text-rose-600 dark:text-rose-400">
+              {progress.wrongKanaIds.length} <span className="text-[length:var(--text-meta)] text-[color:var(--ink-50)] font-normal">{t('progressView.statWeakUnit')}</span>
             </div>
           </div>
 
           <div className="bg-[color:var(--paper-94)] p-4 rounded-2xl border border-[color:var(--paper-88)] space-y-1">
-            <div className="text-[11px] font-bold text-[color:var(--ink-50)] flex items-center gap-1.5">
+            <div className="text-[length:var(--text-meta)] font-bold text-[color:var(--ink-50)] flex items-center gap-1.5">
               <Flame className="w-3.5 h-3.5 text-orange-500" />
               <span>{t('progressView.statStreakLabel')}</span>
             </div>
-            <div className="text-xl font-extrabold text-orange-600 dark:text-orange-400" data-testid="progress-streak-value">
-              {progress.streakDays ?? 0} <span className="text-xs text-[color:var(--ink-50)] font-normal">{t('progressView.statStreakUnit')}</span>
+            <div className="text-[length:var(--text-h2)] font-extrabold text-orange-600 dark:text-orange-400" data-testid="progress-streak-value">
+              {progress.streakDays ?? 0} <span className="text-[length:var(--text-meta)] text-[color:var(--ink-50)] font-normal">{t('progressView.statStreakUnit')}</span>
             </div>
           </div>
         </div>
@@ -159,17 +159,17 @@ export const ProgressDashboardView: React.FC<ProgressDashboardViewProps> = ({
       <div className="bg-[color:var(--paper-bg)] p-6 md:p-8 rounded-3xl border border-[color:var(--paper-85)] shadow-xs space-y-4">
         <div className="flex items-center justify-between">
           <div className="space-y-0.5">
-            <h2 className="text-lg font-display font-bold text-[color:var(--ink-24)] flex items-center gap-2">
+            <h2 className="text-[length:var(--text-card-title)] font-display font-bold text-[color:var(--ink-24)] flex items-center gap-2">
               <BookOpen className="w-5 h-5 text-[color:var(--moss-50)]" />
               <span>{t('progressView.foundationAssessTitle')}</span>
             </h2>
-            <p className="text-xs text-[color:var(--ink-50)]">
+            <p className="text-[length:var(--text-dashboard-desc)] text-[color:var(--ink-50)]">
               {t('progressView.foundationAssessSub')}
             </p>
           </div>
           <button
             onClick={() => onNavigate('curriculum')}
-            className="text-xs font-bold text-[color:var(--moss-50)] hover:underline inline-flex items-center gap-1 cursor-pointer"
+            className="text-[length:var(--text-control)] font-bold text-[color:var(--moss-50)] hover:underline inline-flex items-center gap-1 cursor-pointer"
           >
             <span>{t('progressView.browseAllCoursesBtn')}</span>
             <ArrowRight className="w-3 h-3" />
@@ -191,14 +191,14 @@ export const ProgressDashboardView: React.FC<ProgressDashboardViewProps> = ({
               >
                 <div className="space-y-1 min-w-0">
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-mono font-extrabold px-2 py-0.5 rounded bg-[color:var(--moss-93)] text-[color:var(--moss-50)]">
+                    <span className="text-[length:var(--text-meta)] font-mono font-extrabold px-2 py-0.5 rounded bg-[color:var(--moss-93)] text-[color:var(--moss-50)]">
                       {lesson.displayCode || 'F'}
                     </span>
-                    <span className="text-xs font-bold text-[color:var(--ink-24)] truncate">
+                    <span className="text-[length:var(--text-curriculum-body)] font-bold text-[color:var(--ink-24)] truncate">
                       {titleText}
                     </span>
                   </div>
-                  <div className="text-[11px] text-[color:var(--ink-50)] flex flex-wrap items-center gap-2">
+                  <div className="text-[length:var(--text-meta)] text-[color:var(--ink-50)] flex flex-wrap items-center gap-2">
                     {status === 'ASSESSED_PASSED' && attempt && (
                       <span className="text-emerald-700 dark:text-emerald-400 font-bold inline-flex items-center gap-1">
                         <CheckCircle2 className="w-3 h-3" />
@@ -225,19 +225,19 @@ export const ProgressDashboardView: React.FC<ProgressDashboardViewProps> = ({
                       <span className="text-[color:var(--ink-50)]">{t('progressView.statusNotStarted')}</span>
                     )}
                     {attempt?.listeningResult && (
-                      <span className="px-1.5 py-0.5 rounded bg-[color:var(--paper-bg)] border border-[color:var(--paper-85)] text-[10px]">
+                      <span className="px-1.5 py-0.5 rounded bg-[color:var(--paper-bg)] border border-[color:var(--paper-85)] text-[length:var(--text-meta)]">
                         {t('progressView.listeningChip', { correct: attempt.listeningResult.correctCount, total: attempt.listeningResult.totalQuestions })}
                       </span>
                     )}
                     {attempt?.inputResult && (
-                      <span className="px-1.5 py-0.5 rounded bg-[color:var(--paper-bg)] border border-[color:var(--paper-85)] text-[10px]">
+                      <span className="px-1.5 py-0.5 rounded bg-[color:var(--paper-bg)] border border-[color:var(--paper-85)] text-[length:var(--text-meta)]">
                         {t('progressView.inputChip', { correct: attempt.inputResult.correctCount, total: attempt.inputResult.totalQuestions })}
                       </span>
                     )}
                     {isLegacyAttemptRevision(lesson.id, attempt) && (
                       <span
                         data-testid={`legacy-revision-badge-${lesson.id}`}
-                        className="px-1.5 py-0.5 rounded bg-amber-500/10 border border-amber-500/30 text-amber-800 dark:text-amber-300 text-[10px] font-mono"
+                        className="px-1.5 py-0.5 rounded bg-amber-500/10 border border-amber-500/30 text-amber-800 dark:text-amber-300 text-[length:var(--text-meta)] font-mono"
                       >
                         {t('progressView.legacyRevisionTag', {
                           rev: attempt?.assessmentRevision ?? t('progressView.legacyRevisionUnknown'),
@@ -252,7 +252,7 @@ export const ProgressDashboardView: React.FC<ProgressDashboardViewProps> = ({
                     onNavigate('curriculum');
                     if (onSelectLesson) onSelectLesson(lesson.id);
                   }}
-                  className="px-3 py-1.5 rounded-xl text-xs font-bold bg-[color:var(--paper-bg)] text-[color:var(--ink-33)] hover:text-[color:var(--moss-50)] border border-[color:var(--paper-88)] hover:border-[color:var(--moss-50)] cursor-pointer shrink-0 transition-colors"
+                  className="px-3 py-1.5 rounded-xl text-[length:var(--text-control)] font-bold bg-[color:var(--paper-bg)] text-[color:var(--ink-33)] hover:text-[color:var(--moss-50)] border border-[color:var(--paper-88)] hover:border-[color:var(--moss-50)] cursor-pointer shrink-0 transition-colors"
                 >
                   {completed ? t('progressView.reviewActionBtn') : t('progressView.startActionBtn')}
                 </button>
@@ -266,17 +266,17 @@ export const ProgressDashboardView: React.FC<ProgressDashboardViewProps> = ({
       <div className="bg-[color:var(--paper-bg)] p-6 md:p-8 rounded-3xl border border-[color:var(--paper-85)] shadow-xs space-y-4">
         <div className="flex items-center justify-between">
           <div className="space-y-0.5">
-            <h2 className="text-lg font-display font-bold text-[color:var(--ink-24)] flex items-center gap-2">
+            <h2 className="text-[length:var(--text-card-title)] font-display font-bold text-[color:var(--ink-24)] flex items-center gap-2">
               <Layers className="w-5 h-5 text-[color:var(--moss-50)]" />
               <span>{t('progressView.legacyUnitsTitle')}</span>
             </h2>
-            <p className="text-xs text-[color:var(--ink-50)]">
+            <p className="text-[length:var(--text-dashboard-desc)] text-[color:var(--ink-50)]">
               {t('progressView.legacyUnitsDesc')}
             </p>
           </div>
           <button
             onClick={() => onNavigate('curriculum')}
-            className="text-xs font-bold text-[color:var(--moss-50)] hover:underline inline-flex items-center gap-1 cursor-pointer"
+            className="text-[length:var(--text-control)] font-bold text-[color:var(--moss-50)] hover:underline inline-flex items-center gap-1 cursor-pointer"
           >
             <span>{t('progressView.openUnitsModeBtn')}</span>
             <ArrowRight className="w-3 h-3" />
@@ -302,8 +302,8 @@ export const ProgressDashboardView: React.FC<ProgressDashboardViewProps> = ({
                 }`}
               >
                 <div className="min-w-0">
-                  <div className="text-[10px] font-mono font-bold uppercase">{unit.id}</div>
-                  <div className="text-xs font-bold truncate">{titleLocalized}</div>
+                  <div className="text-[length:var(--text-meta)] font-mono font-bold uppercase">{unit.id}</div>
+                  <div className="text-[length:var(--text-sub)] font-bold truncate">{titleLocalized}</div>
                 </div>
                 <div
                   className={`w-5 h-5 rounded-lg border flex items-center justify-center shrink-0 ${

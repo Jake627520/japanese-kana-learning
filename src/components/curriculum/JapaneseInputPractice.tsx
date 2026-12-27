@@ -238,15 +238,15 @@ export const JapaneseInputPractice: React.FC<JapaneseInputPracticeProps> = ({
     return (
       <div className={`p-6 bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-300 dark:border-emerald-800 rounded-xl text-center ${className}`}>
         <div className="text-3xl mb-2">🎉</div>
-        <h4 className="text-lg font-bold text-emerald-900 dark:text-emerald-200 mb-1">
+        <h4 className="text-[length:var(--text-card-title)] font-bold text-emerald-900 dark:text-emerald-200 mb-1">
           {t('academy.imeDoneTitle')}
         </h4>
-        <p className="text-sm text-emerald-700 dark:text-emerald-300 mb-4">
+        <p className="text-[length:var(--text-curriculum-explanation)] text-emerald-700 dark:text-emerald-300 mb-4">
           {t('academy.imeDoneSummary', { score, total: prompts.length, pct: (score / prompts.length * 100).toFixed(0) })}
         </p>
         <button
           onClick={handleRestart}
-          className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-sm font-medium transition-colors"
+          className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-[length:var(--text-control)] font-medium transition-colors"
         >
           {t('academy.imeRestartBtn')}
         </button>
@@ -257,22 +257,22 @@ export const JapaneseInputPractice: React.FC<JapaneseInputPracticeProps> = ({
   return (
     <div className={`p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm ${className}`}>
       <div className="flex items-center justify-between mb-4">
-        <span className="text-xs font-semibold px-2 py-0.5 rounded bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300">
+        <span className="text-[length:var(--text-meta)] font-semibold px-2 py-0.5 rounded bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300">
           {t('academy.imeTitle')}
         </span>
-        <span className="text-xs text-slate-500 dark:text-slate-400">
+        <span className="text-[length:var(--text-meta)] text-slate-500 dark:text-slate-400">
           {t('academy.imeProgress', { current: currentIndex + 1, total: prompts.length })}
         </span>
       </div>
 
       <div className="text-center py-4 bg-slate-50 dark:bg-slate-800/60 rounded-lg mb-4">
-        <div className="text-sm font-medium text-slate-500 dark:text-slate-400 mb-1">
+        <div className="text-[length:var(--text-sub)] font-medium text-slate-500 dark:text-slate-400 mb-1">
           {t('academy.imeSubtitle')}
         </div>
-        <div className="text-2xl font-bold text-slate-900 dark:text-slate-100 tracking-wider">
+        <div className="text-[length:var(--text-ja-vocab)] font-bold text-slate-900 dark:text-slate-100 tracking-wider">
           {currentPrompt.japanese}
         </div>
-        <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+        <div className="text-[length:var(--text-meta)] text-slate-500 dark:text-slate-400 mt-1">
           {t('academy.imeMeaningLabel')}{localizedMeaning}
         </div>
       </div>
@@ -290,7 +290,7 @@ export const JapaneseInputPractice: React.FC<JapaneseInputPracticeProps> = ({
             autoCapitalize="none"
             autoCorrect="off"
             spellCheck="false"
-            className={`w-full px-4 py-3 rounded-lg border text-base font-mono tracking-wide focus:outline-none focus:ring-2 transition-all ${
+            className={`w-full px-4 py-3 rounded-lg border text-[length:var(--text-control)] font-mono tracking-wide focus:outline-none focus:ring-2 transition-all ${
               feedback === 'CORRECT'
                 ? 'border-emerald-500 bg-emerald-50/50 dark:bg-emerald-950/20 text-emerald-900 dark:text-emerald-100 focus:ring-emerald-400'
                 : feedback === 'WRONG'
@@ -299,14 +299,14 @@ export const JapaneseInputPractice: React.FC<JapaneseInputPracticeProps> = ({
             }`}
           />
           {feedback === 'CORRECT' && (
-            <span className="absolute right-3 top-3.5 text-emerald-600 font-bold text-sm">
+            <span className="absolute right-3 top-3.5 text-emerald-600 font-bold text-[length:var(--text-sub)]">
               ✓ {t('academy.imeCorrectMsg')}
             </span>
           )}
         </div>
 
         {showHint && (
-          <div className="p-3 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded-lg text-xs text-amber-800 dark:text-amber-200 flex items-start gap-2">
+          <div className="p-3 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded-lg text-[length:var(--text-meta)] text-amber-800 dark:text-amber-200 flex items-start gap-2">
             <span>{t('academy.imePromptLabel')}</span>
             <span>{localizedHint}</span>
           </div>
@@ -316,14 +316,14 @@ export const JapaneseInputPractice: React.FC<JapaneseInputPracticeProps> = ({
           <button
             type="button"
             onClick={() => setShowHint(true)}
-            className="text-xs text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 underline"
+            className="text-[length:var(--text-control)] text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 underline"
           >
             {t('academy.imeHintShow')}
           </button>
           <button
             type="submit"
             data-testid="ime-practice-submit"
-            className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm font-medium transition-colors"
+            className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-[length:var(--text-control)] font-medium transition-colors"
           >
             {t('academy.imeCheckBtn')}
           </button>

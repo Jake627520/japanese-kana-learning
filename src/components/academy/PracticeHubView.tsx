@@ -117,10 +117,10 @@ export const PracticeHubView: React.FC<PracticeHubViewProps> = ({ onNavigate, pr
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[color:var(--moss-93)] text-[color:var(--moss-50)]">
+              <span className="text-[length:var(--text-meta)] font-bold px-2.5 py-0.5 rounded-full bg-[color:var(--moss-93)] text-[color:var(--moss-50)]">
                 {t('practiceHub.badgeMultiModal')}
               </span>
-              <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+              <span className="text-[length:var(--text-meta)] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
                 {t('practiceHub.badge9Modules')}
               </span>
             </div>
@@ -134,9 +134,9 @@ export const PracticeHubView: React.FC<PracticeHubViewProps> = ({ onNavigate, pr
 
           <div className="flex items-center gap-2 shrink-0">
             <div className="bg-[color:var(--paper-94)] p-3 rounded-2xl border border-[color:var(--paper-88)] text-right">
-              <div className="text-[10px] font-bold text-[color:var(--ink-50)] uppercase">{t('practiceHub.masteredKanaLabel')}</div>
-              <div className="text-lg font-extrabold text-[color:var(--moss-50)]">
-                {progress.masteredKanaIds.length} <span className="text-xs text-[color:var(--ink-50)]">/ 104</span>
+              <div className="text-[length:var(--text-meta)] font-bold text-[color:var(--ink-50)] uppercase">{t('practiceHub.masteredKanaLabel')}</div>
+              <div className="text-[length:var(--text-card-title)] font-extrabold text-[color:var(--moss-50)]">
+                {progress.masteredKanaIds.length} <span className="text-[length:var(--text-meta)] text-[color:var(--ink-50)]">/ 104</span>
               </div>
             </div>
           </div>
@@ -161,7 +161,7 @@ export const PracticeHubView: React.FC<PracticeHubViewProps> = ({ onNavigate, pr
                     <Icon className="w-5 h-5" />
                   </div>
                   {mode.badge && (
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20 animate-pulse">
+                    <span className="text-[length:var(--text-meta)] font-bold px-2 py-0.5 rounded-full bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20 animate-pulse">
                       {mode.badge}
                     </span>
                   )}
@@ -171,7 +171,7 @@ export const PracticeHubView: React.FC<PracticeHubViewProps> = ({ onNavigate, pr
                   <h3 className="text-[length:var(--text-card-title)] font-display font-bold text-[color:var(--ink-24)] group-hover:text-[color:var(--moss-50)] transition-colors leading-snug">
                     {mode.title}
                   </h3>
-                  <div className="text-[11px] font-medium text-[color:var(--ink-50)]">
+                  <div className="text-[length:var(--text-meta)] font-medium text-[color:var(--ink-50)]">
                     {mode.subtitle}
                   </div>
                 </div>
@@ -184,7 +184,7 @@ export const PracticeHubView: React.FC<PracticeHubViewProps> = ({ onNavigate, pr
               <div className="pt-3 border-t border-[color:var(--paper-88)]">
                 <button
                   onClick={() => onNavigate(mode.id)}
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-[color:var(--paper-92)] hover:bg-[color:var(--moss-50)] hover:text-white text-[color:var(--ink-33)] transition-all cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-[length:var(--text-control)] font-bold bg-[color:var(--paper-92)] hover:bg-[color:var(--moss-50)] hover:text-white text-[color:var(--ink-33)] transition-all cursor-pointer"
                 >
                   <span>{t('practiceHub.enterPracticeBtn')}</span>
                   <ArrowRight className="w-3.5 h-3.5" />

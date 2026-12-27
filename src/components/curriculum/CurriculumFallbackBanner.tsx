@@ -38,7 +38,7 @@ export const CurriculumFallbackBanner: React.FC = () => {
 
   return (
     <div
-      className="p-3.5 rounded-2xl bg-sky-50 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/60 flex items-start gap-2.5 text-xs text-sky-900 dark:text-sky-200"
+      className="p-3.5 rounded-2xl bg-sky-50 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/60 flex items-start gap-2.5 text-[length:var(--text-curriculum-explanation)] text-sky-900 dark:text-sky-200"
       data-testid="curriculum-locale-fallback-notice"
       role="note"
     >

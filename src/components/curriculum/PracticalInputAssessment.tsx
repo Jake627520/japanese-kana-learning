@@ -156,31 +156,31 @@ export const PracticalInputAssessment: React.FC<PracticalInputAssessmentProps> =
         <div className="w-12 h-12 bg-[color:var(--moss-93)] text-[color:var(--moss-50)] rounded-full flex items-center justify-center mx-auto mb-3">
           <Award className="w-6 h-6" />
         </div>
-        <h3 className="text-xl font-bold text-[color:var(--ink-24)] mb-1">
+        <h3 className="text-[length:var(--text-h2)] font-bold text-[color:var(--ink-24)] mb-1">
           {t('assessment.inputCompletedTitle')}
         </h3>
-        <p className="text-sm text-[color:var(--ink-50)] mb-6">
+        <p className="text-[length:var(--text-curriculum-explanation)] text-[color:var(--ink-50)] mb-6">
           {t('assessment.inputCompletedSummary', { assessed: assessedCount, correct: correctCount, pct: percentage })}
         </p>
 
         <div className="grid grid-cols-3 gap-3 max-w-md mx-auto mb-6 text-left">
           <div className="p-3 bg-[color:var(--paper-bg)] rounded-xl border border-[color:var(--paper-85)]">
-            <div className="text-xs text-[color:var(--ink-50)]">{t('assessment.statTotalQuestions')}</div>
-            <div className="text-lg font-bold text-[color:var(--ink-24)]">{t('assessment.questionCountUnit', { count: questions.length })}</div>
+            <div className="text-[length:var(--text-meta)] text-[color:var(--ink-50)]">{t('assessment.statTotalQuestions')}</div>
+            <div className="text-[length:var(--text-card-title)] font-bold text-[color:var(--ink-24)]">{t('assessment.questionCountUnit', { count: questions.length })}</div>
           </div>
           <div className="p-3 bg-[color:var(--paper-bg)] rounded-xl border border-[color:var(--paper-85)]">
-            <div className="text-xs text-[color:var(--ink-50)]">{t('assessment.statAssessed')}</div>
-            <div className="text-lg font-bold text-[color:var(--moss-50)]">{t('assessment.questionCountUnit', { count: assessedCount })}</div>
+            <div className="text-[length:var(--text-meta)] text-[color:var(--ink-50)]">{t('assessment.statAssessed')}</div>
+            <div className="text-[length:var(--text-card-title)] font-bold text-[color:var(--moss-50)]">{t('assessment.questionCountUnit', { count: assessedCount })}</div>
           </div>
           <div className="p-3 bg-[color:var(--paper-bg)] rounded-xl border border-[color:var(--paper-85)]">
-            <div className="text-xs text-[color:var(--ink-50)]">{t('assessment.statInputCorrect')}</div>
-            <div className="text-lg font-bold text-emerald-600 dark:text-emerald-400">{t('assessment.questionCountUnit', { count: correctCount })}</div>
+            <div className="text-[length:var(--text-meta)] text-[color:var(--ink-50)]">{t('assessment.statInputCorrect')}</div>
+            <div className="text-[length:var(--text-card-title)] font-bold text-emerald-600 dark:text-emerald-400">{t('assessment.questionCountUnit', { count: correctCount })}</div>
           </div>
         </div>
 
         <button
           onClick={handleRestartSession}
-          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[color:var(--moss-50)] hover:bg-[color:var(--moss-43)] text-[color:var(--paper-95)] rounded-xl text-sm font-semibold transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[color:var(--moss-50)] hover:bg-[color:var(--moss-43)] text-[color:var(--paper-95)] rounded-xl text-[length:var(--text-control)] font-semibold transition-colors cursor-pointer"
           data-testid="input-restart-btn"
         >
           <RotateCcw className="w-4 h-4" />
@@ -209,14 +209,14 @@ export const PracticalInputAssessment: React.FC<PracticalInputAssessmentProps> =
       <div className="flex items-center justify-between pb-4 mb-5 border-b border-[color:var(--paper-88)]">
         <div className="flex items-center gap-2">
           <Keyboard className="w-5 h-5 text-[color:var(--moss-50)]" />
-          <span className="font-semibold text-[color:var(--ink-24)] text-sm">
+          <span className="font-semibold text-[color:var(--ink-24)] text-[length:var(--text-sub)]">
             {t('assessment.inputQuestionProgress', { current: currentIndex + 1, total: questions.length })}
           </span>
-          <span className="text-xs px-2 py-0.5 rounded-full bg-[color:var(--paper-92)] text-[color:var(--ink-50)]">
+          <span className="text-[length:var(--text-meta)] px-2 py-0.5 rounded-full bg-[color:var(--paper-92)] text-[color:var(--ink-50)]">
             {currentItem.measuredRule}
           </span>
         </div>
-        <div className="text-xs text-[color:var(--ink-50)] font-medium">
+        <div className="text-[length:var(--text-meta)] text-[color:var(--ink-50)] font-medium">
           {t('assessment.inputTargetGoal')}
         </div>
       </div>
@@ -224,7 +224,7 @@ export const PracticalInputAssessment: React.FC<PracticalInputAssessmentProps> =
       {/* Mode Clarity Banner (UX-009) */}
       <div
         data-testid="input-mode-banner"
-        className="mb-4 px-3.5 py-2 rounded-xl bg-[color:var(--paper-94)] border border-[color:var(--paper-88)] text-xs font-semibold text-[color:var(--ink-33)]"
+        className="mb-4 px-3.5 py-2 rounded-xl bg-[color:var(--paper-94)] border border-[color:var(--paper-88)] text-[length:var(--text-meta)] font-semibold text-[color:var(--ink-33)]"
       >
         {currentItem.mode === 'ROMAJI_ENTRY'
           ? t('assessment.inputModeRomajiBadge')
@@ -243,7 +243,7 @@ export const PracticalInputAssessment: React.FC<PracticalInputAssessmentProps> =
           >
             {currentItem.targetKana}
           </span>
-          <span className="text-sm text-[color:var(--ink-33)] bg-[color:var(--paper-92)] px-2.5 py-1 rounded-md">
+          <span className="text-[length:var(--text-sub)] text-[color:var(--ink-33)] bg-[color:var(--paper-92)] px-2.5 py-1 rounded-md">
             {t('assessment.inputMeaningPrefix')}{meaningText}
           </span>
         </div>
@@ -253,7 +253,7 @@ export const PracticalInputAssessment: React.FC<PracticalInputAssessmentProps> =
       <div className="mb-6">
         <label
           htmlFor="japanese-typing-input"
-          className="block text-xs font-semibold text-[color:var(--ink-33)] mb-2"
+          className="block text-[length:var(--text-meta)] font-semibold text-[color:var(--ink-33)] mb-2"
         >
           {currentItem.mode === 'ROMAJI_ENTRY'
             ? t('assessment.inputRomajiModeLabel')
@@ -280,7 +280,7 @@ export const PracticalInputAssessment: React.FC<PracticalInputAssessmentProps> =
                 ? t('assessment.inputRomajiPlaceholder')
                 : t('assessment.inputKanaPlaceholder')
             }
-            className={`w-full px-4 py-3.5 pr-24 rounded-xl text-lg font-mono border transition-all outline-none ${
+            className={`w-full px-4 py-3.5 pr-24 rounded-xl text-[length:var(--text-ja-example)] font-mono border transition-all outline-none ${
               submitted
                 ? validationResult?.isCorrect
                   ? 'border-emerald-500 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
@@ -298,7 +298,7 @@ export const PracticalInputAssessment: React.FC<PracticalInputAssessmentProps> =
             <button
               onClick={handleSubmitAnswer}
               disabled={!inputValue.trim()}
-              className={`absolute right-2 top-2 bottom-2 px-3.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors ${
+              className={`absolute right-2 top-2 bottom-2 px-3.5 rounded-lg text-[length:var(--text-control)] font-semibold flex items-center gap-1.5 transition-colors ${
                 inputValue.trim()
                   ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
                   : 'bg-[color:var(--paper-90)] text-[color:var(--ink-50)] cursor-not-allowed'
@@ -324,20 +324,20 @@ export const PracticalInputAssessment: React.FC<PracticalInputAssessmentProps> =
           <button
             type="button"
             onClick={() => setShowHint(!showHint)}
-            className="inline-flex items-center gap-1 text-xs text-[color:var(--ink-50)] hover:text-[color:var(--ink-24)] transition-colors"
+            className="inline-flex items-center gap-1 text-[length:var(--text-control)] text-[color:var(--ink-50)] hover:text-[color:var(--ink-24)] transition-colors"
             data-testid="input-hint-toggle"
           >
             <HelpCircle className="w-3.5 h-3.5" />
             <span>{showHint ? t('assessment.inputHideHint') : t('assessment.inputShowHint')}</span>
           </button>
-          <span className="text-xs text-[color:var(--ink-50)] opacity-85">
+          <span className="text-[length:var(--text-meta)] text-[color:var(--ink-50)] opacity-85">
             {t('assessment.inputJisSpecNotice')}
           </span>
         </div>
 
         {showHint && (
           <div
-            className="mt-2 p-3 bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900 rounded-xl text-xs text-blue-800 dark:text-blue-300 flex items-start gap-2"
+            className="mt-2 p-3 bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900 rounded-xl text-[length:var(--text-curriculum-explanation)] text-blue-800 dark:text-blue-300 flex items-start gap-2"
             data-testid="input-hint-box"
           >
             <Info className="w-4 h-4 flex-shrink-0 mt-0.5 text-blue-600 dark:text-blue-400" />
@@ -364,7 +364,7 @@ export const PracticalInputAssessment: React.FC<PracticalInputAssessmentProps> =
             ) : (
               <XCircle className="w-5 h-5 text-rose-600 dark:text-rose-400 flex-shrink-0 mt-0.5" />
             )}
-            <div className="text-sm">
+            <div className="text-[length:var(--text-sub)]">
               <div
                 className={`font-bold ${
                   validationResult.isCorrect
@@ -375,11 +375,11 @@ export const PracticalInputAssessment: React.FC<PracticalInputAssessmentProps> =
                 {validationResult.isCorrect ? t('assessment.inputCorrectTitle') : t('assessment.inputWrongTitle')}
               </div>
               {validationResult.feedbackReason && (
-                <p className="mt-1 text-[color:var(--ink-33)] text-xs leading-relaxed">
+                <p className="mt-1 text-[color:var(--ink-33)] text-[length:var(--text-curriculum-explanation)] leading-relaxed">
                   {localize(validationResult.feedbackReason, language)}
                 </p>
               )}
-              <div className="mt-2 text-xs text-[color:var(--ink-50)]">
+              <div className="mt-2 text-[length:var(--text-meta)] text-[color:var(--ink-50)]">
                 {t('assessment.inputAcceptedListLabel')}
                 <span className="font-mono ml-1 font-semibold text-[color:var(--ink-33)]">
                   {currentItem.acceptedRomaji.join(' / ')}
@@ -401,7 +401,7 @@ export const PracticalInputAssessment: React.FC<PracticalInputAssessmentProps> =
         <div className="flex justify-end">
           <button
             onClick={handleNextQuestion}
-            className="inline-flex items-center gap-2 px-6 py-2.5 bg-[color:var(--moss-50)] hover:bg-[color:var(--moss-43)] text-[color:var(--paper-95)] font-semibold text-sm rounded-xl transition-colors shadow-sm cursor-pointer"
+            className="inline-flex items-center gap-2 px-6 py-2.5 bg-[color:var(--moss-50)] hover:bg-[color:var(--moss-43)] text-[color:var(--paper-95)] font-semibold text-[length:var(--text-control)] rounded-xl transition-colors shadow-sm cursor-pointer"
             data-testid="input-next-btn"
           >
             <span>{currentIndex + 1 < questions.length ? t('assessment.inputNextBtn') : t('assessment.inputViewResultBtn')}</span>

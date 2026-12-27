@@ -14,12 +14,12 @@ export const CommonMistakesView: React.FC<CommonMistakesViewProps> = ({ mistakes
 
   return (
     <div className="bg-[color:var(--paper-bg)] rounded-3xl border border-[color:var(--paper-85)] shadow-xs overflow-hidden">
-      <div className="bg-[color:var(--paper-92a)] px-6 py-4 border-b border-[color:var(--paper-85)] flex items-center justify-between">
+      <div className="bg-[color:var(--paper-92a)] px-6 py-4 border-b border-[color:var(--paper-85)] flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-[length:var(--text-h2)] font-display font-bold text-[color:var(--ink-24)] flex items-center gap-2">
           <AlertCircle className="w-4 h-4 text-amber-500" />
           <span>{t('academy.mistakesTitle')}</span>
         </h2>
-        <span className="text-xs font-semibold text-[color:var(--ink-50)]">
+        <span className="text-[length:var(--text-meta)] font-semibold text-[color:var(--ink-50)]">
           {t('academy.mistakesCountLabel', { count: mistakes.length })}
         </span>
       </div>
@@ -39,7 +39,7 @@ export const CommonMistakesView: React.FC<CommonMistakesViewProps> = ({ mistakes
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {/* Incorrect Card */}
                 <div className="p-3.5 rounded-xl bg-red-500/10 border border-red-500/20 text-red-700 dark:text-red-400">
-                  <div className="flex items-center gap-1.5 text-xs font-bold mb-1">
+                  <div className="flex items-center gap-1.5 text-[length:var(--text-meta)] font-bold mb-1">
                     <XCircle className="w-4 h-4 text-red-500 shrink-0" />
                     <span>{t('academy.mistakesWrongLabel')}</span>
                   </div>
@@ -50,7 +50,7 @@ export const CommonMistakesView: React.FC<CommonMistakesViewProps> = ({ mistakes
 
                 {/* Correct Card */}
                 <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-400">
-                  <div className="flex items-center gap-1.5 text-xs font-bold mb-1">
+                  <div className="flex items-center gap-1.5 text-[length:var(--text-meta)] font-bold mb-1">
                     <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
                     <span>{t('academy.mistakesCorrectLabel')}</span>
                   </div>

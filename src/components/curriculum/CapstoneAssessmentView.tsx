@@ -248,21 +248,21 @@ export const CapstoneAssessmentView: React.FC<CapstoneAssessmentViewProps> = ({
       <div className="bg-[linear-gradient(150deg,var(--ai-39)_0%,var(--ai-36)_55%,var(--ai-32)_100%)] text-[color:var(--paper-95)] px-6 py-6 border-b border-[color:var(--paper-85)]">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-[color:var(--paper-bg)]/20 text-[color:var(--paper-95)] text-xs font-semibold mb-2">
+            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-[color:var(--paper-bg)]/20 text-[color:var(--paper-95)] text-[length:var(--text-meta)] font-semibold mb-2">
               <Award className="w-3.5 h-3.5 text-amber-400" />
               <span>{t('assessment.capstoneBadge')}</span>
             </div>
-            <h2 className="text-xl font-bold tracking-tight">
+            <h2 className="text-[length:var(--text-h2)] font-bold tracking-tight">
               {t('assessment.capstoneTitle')}
             </h2>
-            <p className="text-xs text-[color:var(--paper-95)]/80 mt-1">
+            <p className="text-[length:var(--text-curriculum-explanation)] text-[color:var(--paper-95)]/80 mt-1">
               {t('assessment.capstoneSubtitle')}
             </p>
           </div>
           <div className="flex items-center gap-3">
             <div className="text-right">
-              <div className="text-xs text-[color:var(--paper-95)]/80">{t('assessment.knowledgeProgressLabel')}</div>
-              <div className="text-lg font-bold font-mono">
+              <div className="text-[length:var(--text-meta)] text-[color:var(--paper-95)]/80">{t('assessment.knowledgeProgressLabel')}</div>
+              <div className="text-[length:var(--text-card-title)] font-bold font-mono">
                 {answeredCount} / {items.length}
               </div>
             </div>
@@ -276,11 +276,11 @@ export const CapstoneAssessmentView: React.FC<CapstoneAssessmentViewProps> = ({
         data-testid="capstone-multi-capability-dashboard"
       >
         <div className="flex items-center justify-between mb-3">
-          <div className="flex items-center gap-2 text-xs font-bold text-[color:var(--ink-33)]">
+          <div className="flex items-center gap-2 text-[length:var(--text-meta)] font-bold text-[color:var(--ink-33)]">
             <Layers className="w-4 h-4 text-[color:var(--moss-50)]" />
             <span>{t('assessment.multiCapabilityTitle')}</span>
           </div>
-          <span className="text-[11px] font-mono text-[color:var(--ink-50)]">
+          <span className="text-[length:var(--text-meta)] font-mono text-[color:var(--ink-50)]">
             Revision: {currentRevision}
           </span>
         </div>
@@ -289,7 +289,7 @@ export const CapstoneAssessmentView: React.FC<CapstoneAssessmentViewProps> = ({
           <div
             data-testid="legacy-revision-notice"
             role="note"
-            className="mb-3 px-3 py-2 rounded-xl bg-amber-500/10 border border-amber-500/30 text-[11px] text-amber-800 dark:text-amber-300 font-medium"
+            className="mb-3 px-3 py-2 rounded-xl bg-amber-500/10 border border-amber-500/30 text-[length:var(--text-curriculum-explanation)] text-amber-800 dark:text-amber-300 font-medium"
           >
             {t('progressView.legacyRevisionNotice', {
               prevRev: historicalAttempt?.assessmentRevision ?? t('progressView.legacyRevisionUnknown'),
@@ -308,14 +308,14 @@ export const CapstoneAssessmentView: React.FC<CapstoneAssessmentViewProps> = ({
                 : 'border-[color:var(--paper-85)] bg-[color:var(--paper-bg)]/80 hover:border-[color:var(--moss-50)]/50'
             }`}
           >
-            <div className="flex items-center justify-between text-xs text-[color:var(--ink-50)] mb-1">
+            <div className="flex items-center justify-between text-[length:var(--text-meta)] text-[color:var(--ink-50)] mb-1">
               <span className="font-semibold">{t('assessment.partATitle')}</span>
               <BookOpen className="w-3.5 h-3.5 text-[color:var(--moss-50)]" />
             </div>
-            <div className="text-base font-bold text-[color:var(--ink-24)] font-mono">
+            <div className="text-[length:var(--text-assessment-q)] font-bold text-[color:var(--ink-24)] font-mono">
               {diagnostic ? `${diagnostic.overallScore}%` : `${answeredCount}/${items.length}`}
             </div>
-            <div className="text-[10px] text-[color:var(--ink-50)] mt-0.5">
+            <div className="text-[length:var(--text-meta)] text-[color:var(--ink-50)] mt-0.5">
               {diagnostic ? (diagnostic.passed ? `✅ ${t('assessment.partAPassed')}` : `⚠️ ${t('assessment.partANeedsReview')}`) : t('assessment.partAQuestionsSub')}
             </div>
           </button>
@@ -329,16 +329,16 @@ export const CapstoneAssessmentView: React.FC<CapstoneAssessmentViewProps> = ({
                 : 'border-[color:var(--paper-85)] bg-[color:var(--paper-bg)]/80 hover:border-[color:var(--moss-50)]/50'
             }`}
           >
-            <div className="flex items-center justify-between text-xs text-[color:var(--ink-50)] mb-1">
+            <div className="flex items-center justify-between text-[length:var(--text-meta)] text-[color:var(--ink-50)] mb-1">
               <span className="font-semibold">{t('assessment.partBTitle')}</span>
               <Headphones className="w-3.5 h-3.5 text-sky-500" />
             </div>
-            <div className="text-base font-bold text-[color:var(--ink-24)] font-mono">
+            <div className="text-[length:var(--text-assessment-q)] font-bold text-[color:var(--ink-24)] font-mono">
               {listeningResult
                 ? `${listeningResult.correctCount}/${listeningResult.totalQuestions}`
                 : t('assessment.notAssessedShort')}
             </div>
-            <div className="text-[10px] text-[color:var(--ink-50)] mt-0.5">
+            <div className="text-[length:var(--text-meta)] text-[color:var(--ink-50)] mt-0.5">
               {listeningResult ? `✅ ${t('assessment.partBSub')}` : t('assessment.partBSub')}
             </div>
           </button>
@@ -352,16 +352,16 @@ export const CapstoneAssessmentView: React.FC<CapstoneAssessmentViewProps> = ({
                 : 'border-[color:var(--paper-85)] bg-[color:var(--paper-bg)]/80 hover:border-[color:var(--moss-50)]/50'
             }`}
           >
-            <div className="flex items-center justify-between text-xs text-[color:var(--ink-50)] mb-1">
+            <div className="flex items-center justify-between text-[length:var(--text-meta)] text-[color:var(--ink-50)] mb-1">
               <span className="font-semibold">{t('assessment.partCTitle')}</span>
               <Keyboard className="w-3.5 h-3.5 text-emerald-500" />
             </div>
-            <div className="text-base font-bold text-[color:var(--ink-24)] font-mono">
+            <div className="text-[length:var(--text-assessment-q)] font-bold text-[color:var(--ink-24)] font-mono">
               {inputResult
                 ? `${inputResult.correctCount}/${inputResult.totalQuestions}`
                 : t('assessment.notAssessedShort')}
             </div>
-            <div className="text-[10px] text-[color:var(--ink-50)] mt-0.5">
+            <div className="text-[length:var(--text-meta)] text-[color:var(--ink-50)] mt-0.5">
               {inputResult ? `✅ ${t('assessment.partCSub')}` : t('assessment.partCSub')}
             </div>
           </button>
@@ -375,14 +375,14 @@ export const CapstoneAssessmentView: React.FC<CapstoneAssessmentViewProps> = ({
                 : 'border-[color:var(--paper-85)] bg-[color:var(--paper-bg)]/80 hover:border-[color:var(--moss-50)]/50'
             }`}
           >
-            <div className="flex items-center justify-between text-xs text-[color:var(--ink-50)] mb-1">
+            <div className="flex items-center justify-between text-[length:var(--text-meta)] text-[color:var(--ink-50)] mb-1">
               <span className="font-semibold">{t('assessment.partDTitle')}</span>
               <PenTool className="w-3.5 h-3.5 text-amber-500" />
             </div>
-            <div className="text-base font-bold text-[color:var(--ink-24)] font-mono">
+            <div className="text-[length:var(--text-assessment-q)] font-bold text-[color:var(--ink-24)] font-mono">
               {t('assessment.partDCanvasLabel')}
             </div>
-            <div className="text-[10px] text-[color:var(--ink-50)] mt-0.5">
+            <div className="text-[length:var(--text-meta)] text-[color:var(--ink-50)] mt-0.5">
               {t('assessment.partDSub')}
             </div>
           </button>
@@ -396,14 +396,14 @@ export const CapstoneAssessmentView: React.FC<CapstoneAssessmentViewProps> = ({
                 : 'border-[color:var(--paper-85)] bg-[color:var(--paper-bg)]/80 hover:border-[color:var(--moss-50)]/50'
             }`}
           >
-            <div className="flex items-center justify-between text-xs text-[color:var(--ink-50)] mb-1">
+            <div className="flex items-center justify-between text-[length:var(--text-meta)] text-[color:var(--ink-50)] mb-1">
               <span className="font-semibold">{t('assessment.partETitle')}</span>
               <Mic className="w-3.5 h-3.5 text-rose-500" />
             </div>
-            <div className="text-base font-bold text-[color:var(--ink-24)] font-mono">
+            <div className="text-[length:var(--text-assessment-q)] font-bold text-[color:var(--ink-24)] font-mono">
               {t('assessment.partEShadowingLabel')}
             </div>
-            <div className="text-[10px] text-[color:var(--ink-50)] mt-0.5">
+            <div className="text-[length:var(--text-meta)] text-[color:var(--ink-50)] mt-0.5">
               {t('assessment.partESub')}
             </div>
           </button>
@@ -415,7 +415,7 @@ export const CapstoneAssessmentView: React.FC<CapstoneAssessmentViewProps> = ({
         <div
           role="alert"
           data-testid="persistence-error-banner"
-          className="mx-6 mt-4 p-3 rounded-xl border border-rose-300 bg-rose-50 dark:bg-rose-950/40 dark:border-rose-800 text-rose-800 dark:text-rose-200 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+          className="mx-6 mt-4 p-3 rounded-xl border border-rose-300 bg-rose-50 dark:bg-rose-950/40 dark:border-rose-800 text-rose-800 dark:text-rose-200 text-[length:var(--text-meta)] flex flex-col sm:flex-row sm:items-center justify-between gap-2"
         >
           <div className="flex items-start gap-2">
             <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-rose-600 dark:text-rose-400" />
@@ -430,7 +430,7 @@ export const CapstoneAssessmentView: React.FC<CapstoneAssessmentViewProps> = ({
             type="button"
             onClick={handleRetrySave}
             data-testid="retry-save-capstone-btn"
-            className="shrink-0 px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs cursor-pointer"
+            className="shrink-0 px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold text-[length:var(--text-control)] cursor-pointer"
           >
             {t('assessment.retrySaveBtn')}
           </button>
@@ -438,7 +438,7 @@ export const CapstoneAssessmentView: React.FC<CapstoneAssessmentViewProps> = ({
       )}
 
       {/* Section Switcher Tabs */}
-      <div className="px-6 pt-3 pb-0 bg-[color:var(--paper-92a)] border-b border-[color:var(--paper-85)] flex gap-2 overflow-x-auto text-xs">
+      <div className="px-6 pt-3 pb-0 bg-[color:var(--paper-92a)] border-b border-[color:var(--paper-85)] flex gap-2 overflow-x-auto text-[length:var(--text-control)]">
         <button
           onClick={() => setActiveSection('part-a')}
           className={`pb-3 px-3 font-semibold border-b-2 transition-colors cursor-pointer shrink-0 ${
@@ -514,13 +514,13 @@ export const CapstoneAssessmentView: React.FC<CapstoneAssessmentViewProps> = ({
                 <PenTool className="w-6 h-6" />
               </div>
               <div className="flex-1">
-                <div className="text-xs font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider mb-1">
+                <div className="text-[length:var(--text-meta)] font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider mb-1">
                   {t('assessment.partDTag')}
                 </div>
-                <h3 className="text-lg font-bold text-[color:var(--ink-24)] mb-1">
+                <h3 className="text-[length:var(--text-card-title)] font-bold text-[color:var(--ink-24)] mb-1">
                   {t('assessment.partDBoxTitle')}
                 </h3>
-                <p className="text-sm text-[color:var(--ink-50)] leading-relaxed mb-4">
+                <p className="text-[length:var(--text-curriculum-explanation)] text-[color:var(--ink-50)] leading-relaxed mb-4">
                   {t('assessment.partDBtnDesc')}
                 </p>
                 <button
@@ -533,7 +533,7 @@ export const CapstoneAssessmentView: React.FC<CapstoneAssessmentViewProps> = ({
                       window.location.hash = '#practice';
                     }
                   }}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-sm font-semibold transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-[length:var(--text-control)] font-semibold transition-colors"
                   data-testid="go-to-writing-practice-btn"
                 >
                   <PenTool className="w-4 h-4" />
@@ -550,13 +550,13 @@ export const CapstoneAssessmentView: React.FC<CapstoneAssessmentViewProps> = ({
                 <Mic className="w-6 h-6" />
               </div>
               <div className="flex-1">
-                <div className="text-xs font-bold text-rose-600 dark:text-rose-400 uppercase tracking-wider mb-1">
+                <div className="text-[length:var(--text-meta)] font-bold text-rose-600 dark:text-rose-400 uppercase tracking-wider mb-1">
                   {t('assessment.partETag')}
                 </div>
-                <h3 className="text-lg font-bold text-[color:var(--ink-24)] mb-1">
+                <h3 className="text-[length:var(--text-card-title)] font-bold text-[color:var(--ink-24)] mb-1">
                   {t('assessment.partEBoxTitle')}
                 </h3>
-                <p className="text-sm text-[color:var(--ink-50)] leading-relaxed mb-4">
+                <p className="text-[length:var(--text-curriculum-explanation)] text-[color:var(--ink-50)] leading-relaxed mb-4">
                   {t('assessment.partEBtnDesc')}
                 </p>
                 <button
@@ -567,7 +567,7 @@ export const CapstoneAssessmentView: React.FC<CapstoneAssessmentViewProps> = ({
                       window.location.hash = '#shadowing';
                     }
                   }}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-sm font-semibold transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-[length:var(--text-control)] font-semibold transition-colors"
                   data-testid="go-to-shadowing-btn"
                 >
                   <Mic className="w-4 h-4" />
@@ -598,13 +598,13 @@ export const CapstoneAssessmentView: React.FC<CapstoneAssessmentViewProps> = ({
                 }`}
               >
                 <div className="text-4xl mb-2">{diagnostic.passed ? '🎓' : '📚'}</div>
-                <h3 className="text-2xl font-black mb-1">
+                <h3 className="text-[length:var(--text-h2)] font-black mb-1">
                   {diagnostic.passed ? t('assessment.diagnosticPassedBadge') : t('assessment.diagnosticNeedsReviewBadge')}
                 </h3>
-                <p className="text-sm opacity-90 mb-4">
+                <p className="text-[length:var(--text-curriculum-explanation)] opacity-90 mb-4">
                   {t('assessment.diagnosticOverallLabel', { score: diagnostic.overallScore, correct: diagnostic.correctCount, total: diagnostic.totalQuestions })}
                 </p>
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/80 dark:bg-black/40 text-xs font-bold shadow-xs">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/80 dark:bg-black/40 text-[length:var(--text-meta)] font-bold shadow-xs">
                   {diagnostic.passed ? t('assessment.partAPassed') : t('assessment.partANeedsReview')}
                 </div>
               </div>
@@ -612,11 +612,11 @@ export const CapstoneAssessmentView: React.FC<CapstoneAssessmentViewProps> = ({
               {/* 7-Domain Breakdown */}
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <h4 className="text-sm font-bold text-[color:var(--ink-24)] flex items-center gap-2">
+                  <h4 className="text-[length:var(--text-card-title)] font-bold text-[color:var(--ink-24)] flex items-center gap-2">
                     <TrendingUp className="w-4 h-4 text-[color:var(--moss-50)]" />
                     <span>{t('assessment.diagnosticHeaderTitle')}</span>
                   </h4>
-                  <span className="text-xs text-[color:var(--ink-50)]">
+                  <span className="text-[length:var(--text-meta)] text-[color:var(--ink-50)]">
                     {t('assessment.diagnosticThresholds')}
                   </span>
                 </div>
@@ -643,10 +643,10 @@ export const CapstoneAssessmentView: React.FC<CapstoneAssessmentViewProps> = ({
                         className="p-4 rounded-xl border border-[color:var(--paper-85)] bg-[color:var(--paper-bg)] space-y-2"
                       >
                         <div className="flex items-center justify-between">
-                          <span className="text-xs font-bold text-[color:var(--ink-24)]">
+                          <span className="text-[length:var(--text-curriculum-body)] font-bold text-[color:var(--ink-24)]">
                             {domain.domainName}
                           </span>
-                          <span className={`text-[10px] px-2 py-0.5 rounded-full ${badgeStyle}`}>
+                          <span className={`text-[length:var(--text-meta)] px-2 py-0.5 rounded-full ${badgeStyle}`}>
                             {badgeText}
                           </span>
                         </div>
@@ -664,7 +664,7 @@ export const CapstoneAssessmentView: React.FC<CapstoneAssessmentViewProps> = ({
                               style={{ width: `${domain.percentage}%` }}
                             />
                           </div>
-                          <span className="text-xs font-mono font-bold text-[color:var(--ink-33)] shrink-0">
+                          <span className="text-[length:var(--text-meta)] font-mono font-bold text-[color:var(--ink-33)] shrink-0">
                             {domain.correctAnswers}/{domain.totalQuestions} ({domain.percentage}%)
                           </span>
                         </div>
@@ -685,11 +685,11 @@ export const CapstoneAssessmentView: React.FC<CapstoneAssessmentViewProps> = ({
                   className="p-5 rounded-2xl bg-amber-50 dark:bg-amber-950/20 border border-amber-300 dark:border-amber-800/60 space-y-3"
                   data-testid="remediation-recommendations-panel"
                 >
-                  <div className="flex items-center gap-2 text-amber-900 dark:text-amber-200 font-bold text-sm">
+                  <div className="flex items-center gap-2 text-amber-900 dark:text-amber-200 font-bold text-[length:var(--text-card-title)]">
                     <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400" />
                     <span>{t('assessment.remediationTitle')}</span>
                   </div>
-                  <p className="text-xs text-amber-800 dark:text-amber-300">
+                  <p className="text-[length:var(--text-curriculum-explanation)] text-amber-800 dark:text-amber-300">
                     {t('assessment.remediationDesc')}
                   </p>
                   <div className="flex flex-wrap gap-2 pt-1">
@@ -708,7 +708,7 @@ export const CapstoneAssessmentView: React.FC<CapstoneAssessmentViewProps> = ({
                               window.location.hash = `#curriculum/${lId}`;
                             }
                           }}
-                          className="px-3 py-1.5 rounded-lg bg-[color:var(--paper-bg)] border border-amber-300 dark:border-amber-700 text-xs font-medium text-[color:var(--ink-24)] hover:border-amber-500 hover:text-amber-600 dark:hover:text-amber-400 transition-colors flex items-center gap-1.5 shadow-2xs"
+                          className="px-3 py-1.5 rounded-lg bg-[color:var(--paper-bg)] border border-amber-300 dark:border-amber-700 text-[length:var(--text-control)] font-medium text-[color:var(--ink-24)] hover:border-amber-500 hover:text-amber-600 dark:hover:text-amber-400 transition-colors flex items-center gap-1.5 shadow-2xs"
                         >
                           <BookOpen className="w-3 h-3 text-amber-500" />
                           <span className="font-bold text-amber-600 dark:text-amber-400">[{code}]</span>
@@ -724,7 +724,7 @@ export const CapstoneAssessmentView: React.FC<CapstoneAssessmentViewProps> = ({
           )}
 
           {/* Domain Navigation Filter Pills */}
-          <div className="p-4 bg-[color:var(--paper-94)] border-b border-[color:var(--paper-85)] flex flex-wrap gap-1.5 text-xs">
+          <div className="p-4 bg-[color:var(--paper-94)] border-b border-[color:var(--paper-85)] flex flex-wrap gap-1.5 text-[length:var(--text-control)]">
             <button
               onClick={() => setActiveFilter('all')}
               className={`px-3 py-1 rounded-full font-medium transition-colors cursor-pointer ${
@@ -767,14 +767,14 @@ export const CapstoneAssessmentView: React.FC<CapstoneAssessmentViewProps> = ({
                   data-testid={`capstone-question-${globalIdx}`}
                 >
                   <div className="flex items-start justify-between gap-3">
-                    <div className="flex items-start gap-2">
-                      <span className="px-2 py-0.5 rounded bg-[color:var(--moss-93)] text-[color:var(--moss-50)] text-xs font-mono font-bold shrink-0">
+                    <div className="flex flex-wrap items-start gap-2">
+                      <span className="px-2 py-0.5 rounded bg-[color:var(--moss-93)] text-[color:var(--moss-50)] text-[length:var(--text-meta)] font-mono font-bold shrink-0">
                         Q{globalIdx + 1}
                       </span>
-                      <span className="px-2 py-0.5 rounded bg-[color:var(--paper-92)] text-[color:var(--ink-50)] text-[10px] font-semibold shrink-0">
+                      <span className="px-2 py-0.5 rounded bg-[color:var(--paper-92)] text-[color:var(--ink-50)] text-[length:var(--text-meta)] font-semibold shrink-0">
                         {localize(domainMeta.name, language)}
                       </span>
-                      <h3 className="text-sm font-bold text-[color:var(--ink-24)] leading-relaxed">
+                      <h3 className="text-[length:var(--text-assessment-q)] font-bold text-[color:var(--ink-24)] leading-relaxed">
                         {qText}
                       </h3>
                     </div>
@@ -806,10 +806,10 @@ export const CapstoneAssessmentView: React.FC<CapstoneAssessmentViewProps> = ({
                           disabled={submitted}
                           onClick={() => handleSelectOption(item.id, opt.id)}
                           data-testid={`option-${item.id}-${opt.id}`}
-                          className={`p-3 rounded-xl border text-left text-xs transition-all flex items-center justify-between gap-2.5 cursor-pointer disabled:cursor-default ${optStyle}`}
+                          className={`p-3 rounded-xl border text-left text-[length:var(--text-assessment-opt)] transition-all flex items-center justify-between gap-2.5 cursor-pointer disabled:cursor-default ${optStyle}`}
                         >
                           <div className="flex items-center gap-2">
-                            <span className="w-5 h-5 rounded-full border border-current flex items-center justify-center text-[10px] font-bold shrink-0">
+                            <span className="min-w-[1.35em] min-h-[1.35em] w-[1.35em] h-[1.35em] rounded-full border border-current flex items-center justify-center text-[length:var(--text-meta)] font-bold shrink-0">
                               {visualLabel}
                             </span>
                             <span className="leading-snug">{resolveOptionText(opt, language)}</span>
@@ -835,7 +835,7 @@ export const CapstoneAssessmentView: React.FC<CapstoneAssessmentViewProps> = ({
                         return (
                           <div
                             key={opt.id}
-                            className={`text-xs p-2.5 rounded-lg leading-relaxed flex items-start gap-2 ${
+                            className={`text-[length:var(--text-curriculum-explanation)] p-2.5 rounded-lg leading-relaxed flex items-start gap-2 ${
                               opt.isCorrect
                                 ? 'bg-emerald-50 dark:bg-emerald-950/30 text-emerald-900 dark:text-emerald-200'
                                 : 'bg-rose-50 dark:bg-rose-950/30 text-rose-900 dark:text-rose-200'
@@ -861,14 +861,14 @@ export const CapstoneAssessmentView: React.FC<CapstoneAssessmentViewProps> = ({
             <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-[color:var(--paper-85)]">
               {!submitted ? (
                 <div className="w-full flex flex-col sm:flex-row items-center justify-between gap-3">
-                  <span className="text-[11px] text-[color:var(--ink-50)]" data-testid="assessment-retention-notice">
+                  <span className="text-[length:var(--text-meta)] text-[color:var(--ink-50)]" data-testid="assessment-retention-notice">
                     {t('assessment.retentionNotice')}
                   </span>
                   <button
                     onClick={handleSubmit}
                     disabled={!allAnswered}
                     data-testid="submit-capstone-btn"
-                    className={`w-full sm:w-auto px-8 py-3 rounded-xl font-bold text-sm transition-all flex items-center justify-center gap-2 shadow-sm ${
+                    className={`w-full sm:w-auto px-8 py-3 rounded-xl font-bold text-[length:var(--text-control)] transition-all flex items-center justify-center gap-2 shadow-sm ${
                       allAnswered
                         ? 'bg-[color:var(--moss-50)] hover:bg-[color:var(--moss-43)] text-[color:var(--paper-95)] cursor-pointer'
                         : 'bg-[color:var(--paper-90)] text-[color:var(--ink-50)] cursor-not-allowed opacity-60'
@@ -880,13 +880,13 @@ export const CapstoneAssessmentView: React.FC<CapstoneAssessmentViewProps> = ({
                 </div>
               ) : (
                 <div className="w-full flex flex-col sm:flex-row items-center justify-between gap-2">
-                  <span className="text-xs text-[color:var(--ink-50)]" data-testid="assessment-retention-notice">
+                  <span className="text-[length:var(--text-meta)] text-[color:var(--ink-50)]" data-testid="assessment-retention-notice">
                     {t('assessment.capstoneSubmittedNotice')}
                   </span>
                   <button
                     onClick={handleRetry}
                     data-testid="retry-capstone-btn"
-                    className="px-4 py-2 rounded-xl text-xs font-bold bg-[color:var(--paper-90)] hover:bg-[color:var(--paper-85)] text-[color:var(--ink-24)] transition-colors flex items-center gap-1.5"
+                    className="px-4 py-2 rounded-xl text-[length:var(--text-control)] font-bold bg-[color:var(--paper-90)] hover:bg-[color:var(--paper-85)] text-[color:var(--ink-24)] transition-colors flex items-center gap-1.5"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                     <span>{t('assessment.retryBtn')}</span>

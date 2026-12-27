@@ -236,36 +236,36 @@ export const PracticalListeningAssessment: React.FC<PracticalListeningAssessment
         <div className="w-12 h-12 bg-[color:var(--moss-93)] text-[color:var(--moss-50)] rounded-full flex items-center justify-center mx-auto mb-3">
           <Award className="w-6 h-6" />
         </div>
-        <h3 className="text-xl font-bold text-[color:var(--ink-24)] mb-1">
+        <h3 className="text-[length:var(--text-h2)] font-bold text-[color:var(--ink-24)] mb-1">
           {t('assessment.listeningCompletedTitle')}
         </h3>
-        <p className="text-sm text-[color:var(--ink-50)] mb-6">
+        <p className="text-[length:var(--text-curriculum-explanation)] text-[color:var(--ink-50)] mb-6">
           {t('assessment.listeningCompletedSummary', { assessed: assessedCount, correct: correctCount, pct: percentage })}
           {notAssessedCount > 0 && t('assessment.listeningSkippedSummaryNote', { count: notAssessedCount })}
         </p>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-lg mx-auto mb-6 text-left">
           <div className="p-3 bg-[color:var(--paper-bg)] rounded-xl border border-[color:var(--paper-85)]">
-            <div className="text-xs text-[color:var(--ink-50)]">{t('assessment.statTotalQuestions')}</div>
-            <div className="text-lg font-bold text-[color:var(--ink-24)]">{t('assessment.questionCountUnit', { count: questions.length })}</div>
+            <div className="text-[length:var(--text-meta)] text-[color:var(--ink-50)]">{t('assessment.statTotalQuestions')}</div>
+            <div className="text-[length:var(--text-card-title)] font-bold text-[color:var(--ink-24)]">{t('assessment.questionCountUnit', { count: questions.length })}</div>
           </div>
           <div className="p-3 bg-[color:var(--paper-bg)] rounded-xl border border-[color:var(--paper-85)]">
-            <div className="text-xs text-[color:var(--ink-50)]">{t('assessment.statAssessed')}</div>
-            <div className="text-lg font-bold text-[color:var(--moss-50)]" data-testid="listening-stat-assessed">{t('assessment.questionCountUnit', { count: assessedCount })}</div>
+            <div className="text-[length:var(--text-meta)] text-[color:var(--ink-50)]">{t('assessment.statAssessed')}</div>
+            <div className="text-[length:var(--text-card-title)] font-bold text-[color:var(--moss-50)]" data-testid="listening-stat-assessed">{t('assessment.questionCountUnit', { count: assessedCount })}</div>
           </div>
           <div className="p-3 bg-[color:var(--paper-bg)] rounded-xl border border-[color:var(--paper-85)]">
-            <div className="text-xs text-[color:var(--ink-50)]">{t('assessment.statCorrect')}</div>
-            <div className="text-lg font-bold text-emerald-600 dark:text-emerald-400" data-testid="listening-stat-correct">{t('assessment.questionCountUnit', { count: correctCount })}</div>
+            <div className="text-[length:var(--text-meta)] text-[color:var(--ink-50)]">{t('assessment.statCorrect')}</div>
+            <div className="text-[length:var(--text-card-title)] font-bold text-emerald-600 dark:text-emerald-400" data-testid="listening-stat-correct">{t('assessment.questionCountUnit', { count: correctCount })}</div>
           </div>
           <div className="p-3 bg-[color:var(--paper-bg)] rounded-xl border border-[color:var(--paper-85)]">
-            <div className="text-xs text-[color:var(--ink-50)]">{t('assessment.statNotAssessed')}</div>
-            <div className="text-lg font-bold text-amber-600 dark:text-amber-400" data-testid="listening-stat-not-assessed">{t('assessment.questionCountUnit', { count: notAssessedCount })}</div>
+            <div className="text-[length:var(--text-meta)] text-[color:var(--ink-50)]">{t('assessment.statNotAssessed')}</div>
+            <div className="text-[length:var(--text-card-title)] font-bold text-amber-600 dark:text-amber-400" data-testid="listening-stat-not-assessed">{t('assessment.questionCountUnit', { count: notAssessedCount })}</div>
           </div>
         </div>
 
         <button
           onClick={handleRestartSession}
-          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[color:var(--moss-50)] hover:bg-[color:var(--moss-43)] text-[color:var(--paper-95)] rounded-xl text-sm font-semibold transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[color:var(--moss-50)] hover:bg-[color:var(--moss-43)] text-[color:var(--paper-95)] rounded-xl text-[length:var(--text-control)] font-semibold transition-colors cursor-pointer"
           data-testid="listening-restart-btn"
         >
           <RotateCcw className="w-4 h-4" />
@@ -288,18 +288,18 @@ export const PracticalListeningAssessment: React.FC<PracticalListeningAssessment
       <div className="flex items-center justify-between pb-4 border-b border-[color:var(--paper-88)] mb-6">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-xs font-bold uppercase tracking-wider text-[color:var(--moss-50)]">
+            <span className="text-[length:var(--text-meta)] font-bold uppercase tracking-wider text-[color:var(--moss-50)]">
               {t('assessment.listeningHeaderTag')}
             </span>
-            <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[color:var(--moss-93)] text-[color:var(--moss-50)]">
+            <span className="text-[length:var(--text-meta)] font-semibold px-2 py-0.5 rounded-full bg-[color:var(--moss-93)] text-[color:var(--moss-50)]">
               {localize(resolveListeningCapabilityLabel(currentItem.measuredCapability), language)}
             </span>
           </div>
-          <h3 className="text-lg font-bold text-[color:var(--ink-24)]">
+          <h3 className="text-[length:var(--text-card-title)] font-bold text-[color:var(--ink-24)]">
             {t('assessment.listeningQuestionProgress', { current: currentIndex + 1, total: questions.length })}
           </h3>
         </div>
-        <div className="text-xs font-mono px-2.5 py-1 rounded-full bg-[color:var(--paper-92)] text-[color:var(--ink-50)]">
+        <div className="text-[length:var(--text-meta)] font-mono px-2.5 py-1 rounded-full bg-[color:var(--paper-92)] text-[color:var(--ink-50)]">
           {t('assessment.listeningProgressChip', { current: currentIndex + 1, total: questions.length })}
         </div>
       </div>
@@ -339,7 +339,7 @@ export const PracticalListeningAssessment: React.FC<PracticalListeningAssessment
             )}
           </button>
 
-          <div className="text-xs font-medium text-[color:var(--ink-50)]" aria-live="polite">
+          <div className="text-[length:var(--text-meta)] font-medium text-[color:var(--ink-50)]" aria-live="polite">
             {audioState === 'PLAYING' && t('assessment.listeningPlaying')}
             {audioState === 'LOADING' && t('assessment.listeningLoading')}
             {audioState === 'PLAYED' && t('assessment.listeningPlayed')}
@@ -355,7 +355,7 @@ export const PracticalListeningAssessment: React.FC<PracticalListeningAssessment
 
         {/* Audio Failure & Fallback Option */}
         {audioState === 'ERROR' && (
-          <div className="mt-4 p-3 bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900 rounded-xl text-left text-xs text-rose-800 dark:text-rose-300 flex items-center justify-between gap-3">
+          <div className="mt-4 p-3 bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900 rounded-xl text-left text-[length:var(--text-curriculum-explanation)] text-rose-800 dark:text-rose-300 flex items-center justify-between gap-3">
             <div>
               <p className="font-semibold">{t('assessment.listeningAudioFailTitle')}</p>
               <p className="text-rose-600 dark:text-rose-400">{t('assessment.listeningAudioFailDesc')}</p>
@@ -364,7 +364,7 @@ export const PracticalListeningAssessment: React.FC<PracticalListeningAssessment
               <button
                 type="button"
                 onClick={handlePlayAudio}
-                className="px-2.5 py-1 bg-[color:var(--paper-bg)] border border-rose-300 dark:border-rose-700 rounded font-medium text-[color:var(--ink-24)] hover:bg-rose-50 dark:hover:bg-rose-950/40"
+                className="px-2.5 py-1 bg-[color:var(--paper-bg)] border border-rose-300 dark:border-rose-700 rounded font-medium text-[length:var(--text-control)] text-[color:var(--ink-24)] hover:bg-rose-50 dark:hover:bg-rose-950/40"
                 data-testid="listening-retry-audio-btn"
               >
                 {t('assessment.listeningRetryAudioBtn')}
@@ -372,7 +372,7 @@ export const PracticalListeningAssessment: React.FC<PracticalListeningAssessment
               <button
                 type="button"
                 onClick={handleSkipQuestion}
-                className="px-2.5 py-1 bg-rose-600 text-white rounded font-medium hover:bg-rose-700"
+                className="px-2.5 py-1 bg-rose-600 text-white rounded font-medium text-[length:var(--text-control)] hover:bg-rose-700"
                 data-testid="listening-skip-btn"
               >
                 {t('assessment.listeningSkipBtn')}
@@ -385,7 +385,7 @@ export const PracticalListeningAssessment: React.FC<PracticalListeningAssessment
       {/* Warning if option chosen before listening */}
       {warnMustListen && !hasListened && (
         <div
-          className="mb-4 p-3 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 rounded-xl text-xs text-amber-800 dark:text-amber-200 flex items-center gap-2"
+          className="mb-4 p-3 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 rounded-xl text-[length:var(--text-meta)] text-amber-800 dark:text-amber-200 flex items-center gap-2"
           role="alert"
         >
           <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
@@ -428,7 +428,7 @@ export const PracticalListeningAssessment: React.FC<PracticalListeningAssessment
 
       {/* Explanations after submission */}
       {submitted && (
-        <div className="mb-6 p-4 rounded-xl bg-[color:var(--paper-94)] border border-[color:var(--paper-85)] text-xs space-y-2">
+        <div className="mb-6 p-4 rounded-xl bg-[color:var(--paper-94)] border border-[color:var(--paper-85)] text-[length:var(--text-curriculum-explanation)] space-y-2">
           {displayOptions.map((opt) => (
             <div
               key={opt.id}
@@ -454,9 +454,9 @@ export const PracticalListeningAssessment: React.FC<PracticalListeningAssessment
 
         {/* Actions */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-4 border-t border-[color:var(--paper-85)]">
-        <div className="text-xs text-[color:var(--ink-50)]">
+        <div className="text-[length:var(--text-curriculum-explanation)] text-[color:var(--ink-50)]">
           <div>{currentItem.pedagogicalRationale}</div>
-          <div className="text-[11px] text-[color:var(--ink-50)] opacity-85 mt-0.5" data-testid="assessment-retention-notice">
+          <div className="text-[length:var(--text-meta)] text-[color:var(--ink-50)] opacity-85 mt-0.5" data-testid="assessment-retention-notice">
             {t('assessment.retentionNotice')}
           </div>
         </div>
@@ -466,7 +466,7 @@ export const PracticalListeningAssessment: React.FC<PracticalListeningAssessment
               type="button"
               onClick={handleSubmitAnswer}
               disabled={!selectedOptionId}
-              className={`px-5 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
+              className={`px-5 py-2.5 rounded-xl text-[length:var(--text-control)] font-semibold transition-colors ${
                 selectedOptionId
                   ? 'bg-[color:var(--moss-50)] hover:bg-[color:var(--moss-43)] text-[color:var(--paper-95)]'
                   : 'bg-[color:var(--paper-90)] text-[color:var(--ink-50)] cursor-not-allowed'
@@ -479,7 +479,7 @@ export const PracticalListeningAssessment: React.FC<PracticalListeningAssessment
             <button
               type="button"
               onClick={handleNext}
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-[color:var(--moss-50)] hover:bg-[color:var(--moss-43)] text-[color:var(--paper-95)] rounded-xl text-sm font-semibold transition-colors"
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-[color:var(--moss-50)] hover:bg-[color:var(--moss-43)] text-[color:var(--paper-95)] rounded-xl text-[length:var(--text-control)] font-semibold transition-colors"
               data-testid="listening-next-btn"
             >
               <span>{currentIndex + 1 < questions.length ? t('assessment.listeningNextQuestionBtn') : t('assessment.listeningViewResultBtn')}</span>

@@ -100,7 +100,7 @@ export const CurriculumCatalogView: React.FC<CurriculumCatalogViewProps> = ({
     <div
       data-testid="invalid-lesson-error"
       role="alert"
-      className="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-300 dark:border-rose-800 text-rose-800 dark:text-rose-200 text-sm font-medium"
+      className="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-300 dark:border-rose-800 text-rose-800 dark:text-rose-200 text-[length:var(--text-body)] font-medium"
     >
       找不到指定的課程識別碼（Course ID: <code>{invalidLessonError || initialLessonId}</code>），請從下方課程列表選擇有效課程。
     </div>
@@ -116,10 +116,10 @@ export const CurriculumCatalogView: React.FC<CurriculumCatalogViewProps> = ({
           </div>
 
           <div className="max-w-md mx-auto space-y-2">
-            <h1 className="text-xl font-display font-bold text-[color:var(--ink-24)]">
+            <h1 className="text-[length:var(--text-h1)] font-display font-bold text-[color:var(--ink-24)]">
               {t('academy.publicCatalogTitle')}
             </h1>
-            <p className="text-xs text-[color:var(--ink-50)] leading-relaxed">
+            <p className="text-[length:var(--text-body)] text-[color:var(--ink-50)] leading-relaxed">
               {t('academy.publicCatalogDesc')}
             </p>
           </div>
@@ -127,7 +127,7 @@ export const CurriculumCatalogView: React.FC<CurriculumCatalogViewProps> = ({
           <div className="pt-2">
             <button
               onClick={() => onNavigate('grid')}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl font-bold text-xs bg-gradient-to-br from-[color:var(--moss-50)] to-[color:var(--moss-43)] text-[color:var(--paper-95)] hover:opacity-95 transition-opacity cursor-pointer shadow-xs"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl font-bold text-[length:var(--text-control)] bg-gradient-to-br from-[color:var(--moss-50)] to-[color:var(--moss-43)] text-[color:var(--paper-95)] hover:opacity-95 transition-opacity cursor-pointer shadow-xs"
             >
               <ListOrdered className="w-4 h-4" />
               <span>{t('academy.publicCatalogCta')}</span>
@@ -169,10 +169,10 @@ export const CurriculumCatalogView: React.FC<CurriculumCatalogViewProps> = ({
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2">
-              <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[color:var(--moss-93)] text-[color:var(--moss-50)]">
+              <span className="text-[length:var(--text-meta)] font-bold px-2.5 py-0.5 rounded-full bg-[color:var(--moss-93)] text-[color:var(--moss-50)]">
                 {t('academy.foundationBadge')}
               </span>
-              <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20">
+              <span className="text-[length:var(--text-meta)] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20">
                 {t('academy.statusBeta')}
               </span>
             </div>
@@ -186,9 +186,9 @@ export const CurriculumCatalogView: React.FC<CurriculumCatalogViewProps> = ({
 
           <div className="flex items-center gap-3 self-start md:self-center shrink-0">
             <div className="bg-[color:var(--paper-94)] p-3 rounded-2xl border border-[color:var(--paper-88)] text-right">
-              <div className="text-[10px] font-bold text-[color:var(--ink-50)] uppercase">{t('academy.authoredCompletionLabel')}</div>
-              <div className="text-lg font-extrabold text-[color:var(--moss-50)]">
-                {completedCount} <span className="text-xs text-[color:var(--ink-50)]">/ {authoredCount} {t('academy.lessonsUnit')}</span>
+              <div className="text-[length:var(--text-meta)] font-bold text-[color:var(--ink-50)] uppercase">{t('academy.authoredCompletionLabel')}</div>
+              <div className="text-[length:var(--text-card-title)] font-extrabold text-[color:var(--moss-50)]">
+                {completedCount} <span className="text-[length:var(--text-meta)] text-[color:var(--ink-50)]">/ {authoredCount} {t('academy.lessonsUnit')}</span>
               </div>
             </div>
           </div>
@@ -196,7 +196,7 @@ export const CurriculumCatalogView: React.FC<CurriculumCatalogViewProps> = ({
 
         {/* Global Progress Bar */}
         <div className="space-y-2 pt-2 border-t border-[color:var(--paper-88)]">
-          <div className="flex justify-between items-center text-xs">
+          <div className="flex justify-between items-center text-[length:var(--text-meta)]">
             <span className="font-bold text-[color:var(--ink-33)]">
               {t('academy.globalProgressLabel', { authored: authoredCount, remaining: 24 - authoredCount })}
             </span>
@@ -219,7 +219,7 @@ export const CurriculumCatalogView: React.FC<CurriculumCatalogViewProps> = ({
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
           <button
             onClick={() => setSelectedModule('all')}
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap cursor-pointer transition-all ${
+            className={`px-3 py-1.5 rounded-xl text-[length:var(--text-control)] font-bold whitespace-nowrap cursor-pointer transition-all ${
               selectedModule === 'all'
                 ? 'bg-[color:var(--moss-50)] text-[color:var(--paper-95)] shadow-xs'
                 : 'bg-[color:var(--paper-bg)] text-[color:var(--ink-50)] hover:text-[color:var(--ink-24)] border border-[color:var(--paper-85)]'
@@ -231,7 +231,7 @@ export const CurriculumCatalogView: React.FC<CurriculumCatalogViewProps> = ({
             <button
               key={m.id}
               onClick={() => setSelectedModule(m.id)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap cursor-pointer transition-all ${
+              className={`px-3 py-1.5 rounded-xl text-[length:var(--text-control)] font-bold whitespace-nowrap cursor-pointer transition-all ${
                 selectedModule === m.id
                   ? 'bg-[color:var(--moss-50)] text-[color:var(--paper-95)] shadow-xs'
                   : 'bg-[color:var(--paper-bg)] text-[color:var(--ink-50)] hover:text-[color:var(--ink-24)] border border-[color:var(--paper-85)]'
@@ -250,7 +250,7 @@ export const CurriculumCatalogView: React.FC<CurriculumCatalogViewProps> = ({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={t('academy.searchCatalogPlaceholder')}
-            className="w-full pl-8 pr-3 py-1.5 text-xs bg-[color:var(--paper-bg)] border border-[color:var(--paper-85)] rounded-xl text-[color:var(--ink-24)] focus:outline-none focus:border-[color:var(--moss-50)]"
+            className="w-full pl-8 pr-3 py-1.5 text-[length:var(--text-control)] bg-[color:var(--paper-bg)] border border-[color:var(--paper-85)] rounded-xl text-[color:var(--ink-24)] focus:outline-none focus:border-[color:var(--moss-50)]"
           />
         </div>
       </div>
@@ -283,10 +283,10 @@ export const CurriculumCatalogView: React.FC<CurriculumCatalogViewProps> = ({
             >
               <div className="space-y-3">
                 {/* Card Header: Code, Badges, Duration */}
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <span
-                      className={`text-xs font-mono font-extrabold px-2.5 py-0.5 rounded-lg ${
+                      className={`text-[length:var(--text-meta)] font-mono font-extrabold px-2.5 py-0.5 rounded-lg ${
                         isAuthored
                           ? 'bg-[color:var(--moss-93)] text-[color:var(--moss-50)]'
                           : 'bg-[color:var(--paper-88)] text-[color:var(--ink-50)]'
@@ -294,25 +294,25 @@ export const CurriculumCatalogView: React.FC<CurriculumCatalogViewProps> = ({
                     >
                       {item.code}
                     </span>
-                    <span className="text-[10px] font-bold text-[color:var(--ink-50)]">
+                    <span className="text-[length:var(--text-meta)] font-bold text-[color:var(--ink-50)]">
                       {t('academy.moduleLabel', { id: item.module })}
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex flex-wrap items-center gap-1.5">
                     {completed && (
-                      <span className="inline-flex items-center gap-1 text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+                      <span className="inline-flex items-center gap-1 text-[length:var(--text-meta)] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
                         <CheckCircle2 className="w-3 h-3" />
                         <span>{attempt !== undefined ? t('academy.completedScoreBadge', { score: attempt.score }) : t('academy.completedBadge')}</span>
                       </span>
                     )}
 
                     {isAuthored ? (
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20">
+                      <span className="text-[length:var(--text-meta)] font-bold px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20">
                         {t('academy.statusBeta')}
                       </span>
                     ) : (
-                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-stone-500/10 text-stone-600 dark:text-stone-400">
+                      <span className="text-[length:var(--text-meta)] font-semibold px-2 py-0.5 rounded-full bg-stone-500/10 text-stone-600 dark:text-stone-400">
                         {t('academy.statusOutlining')}
                       </span>
                     )}
@@ -327,7 +327,10 @@ export const CurriculumCatalogView: React.FC<CurriculumCatalogViewProps> = ({
                 </div>
 
                 {/* Can-Do Objective */}
-                <p className="text-xs text-[color:var(--ink-50)] leading-relaxed line-clamp-2">
+                <p
+                  data-testid="catalog-card-desc"
+                  className="text-[length:var(--text-curriculum-explanation)] text-[color:var(--ink-50)] leading-relaxed line-clamp-2"
+                >
                   {authoredLesson?.canDoObjectives?.[0]
                     ? localize(authoredLesson.canDoObjectives[0], language) ||
                       authoredLesson.canDoObjectives[0].en ||
@@ -336,7 +339,7 @@ export const CurriculumCatalogView: React.FC<CurriculumCatalogViewProps> = ({
                 </p>
 
                 {/* Metadata Pills */}
-                <div className="flex flex-wrap items-center gap-2 text-[11px] text-[color:var(--ink-50)] pt-1">
+                <div className="flex flex-wrap items-center gap-2 text-[length:var(--text-meta)] text-[color:var(--ink-50)] pt-1">
                   <span className="inline-flex items-center gap-1">
                     <Clock className="w-3 h-3" />
                     <span>{t('academy.durationMinutes', { minutes: item.durationMinutes })}</span>
@@ -352,7 +355,7 @@ export const CurriculumCatalogView: React.FC<CurriculumCatalogViewProps> = ({
                   <button
                     onClick={() => handleSelectLesson(authoredLesson)}
                     data-testid={`enter-lesson-btn-${item.canonicalLessonId || item.id}`}
-                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-br from-[color:var(--moss-50)] to-[color:var(--moss-43)] text-[color:var(--paper-95)] hover:opacity-95 transition-all shadow-xs cursor-pointer"
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-[length:var(--text-control)] font-bold bg-gradient-to-br from-[color:var(--moss-50)] to-[color:var(--moss-43)] text-[color:var(--paper-95)] hover:opacity-95 transition-all shadow-xs cursor-pointer"
                   >
                     <span>{completed ? t('academy.reviewLessonBtn') : t('academy.startLessonBtn')}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -361,7 +364,7 @@ export const CurriculumCatalogView: React.FC<CurriculumCatalogViewProps> = ({
                   <button
                     disabled
                     aria-disabled="true"
-                    className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-[color:var(--paper-88)] text-[color:var(--ink-40)] cursor-not-allowed opacity-80"
+                    className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-[length:var(--text-control)] font-semibold bg-[color:var(--paper-88)] text-[color:var(--ink-40)] cursor-not-allowed opacity-80"
                   >
                     <Lock className="w-3 h-3" />
                     <span>{t('academy.comingSoonBtn')}</span>

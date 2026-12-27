@@ -99,13 +99,13 @@ export const KnowledgeExplorerView: React.FC<KnowledgeExplorerViewProps> = ({
         className="max-w-3xl mx-auto p-6 md:p-8 rounded-3xl bg-[color:var(--paper-bg)] border border-[color:var(--paper-85)] shadow-xs space-y-3"
         data-testid="public-knowledge-empty"
       >
-        <div className="text-xs font-bold text-[color:var(--moss-50)] uppercase">
+        <div className="text-[length:var(--text-meta)] font-bold text-[color:var(--moss-50)] uppercase">
           {t('knowledge.badgeTaxonomy')}
         </div>
-        <h1 className="text-xl font-display font-bold text-[color:var(--ink-24)]">
+        <h1 className="text-[length:var(--text-h1)] font-display font-bold text-[color:var(--ink-24)]">
           {t('knowledge.title')}
         </h1>
-        <p className="text-xs text-[color:var(--ink-50)] leading-relaxed" data-testid="public-knowledge-empty-body">
+        <p className="text-[length:var(--text-body)] text-[color:var(--ink-50)] leading-relaxed" data-testid="public-knowledge-empty-body">
           {t('knowledge.publicEmptyNotice')}
         </p>
       </div>
@@ -122,10 +122,10 @@ export const KnowledgeExplorerView: React.FC<KnowledgeExplorerViewProps> = ({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[color:var(--moss-93)] text-[color:var(--moss-50)]">
+              <span className="text-[length:var(--text-meta)] font-bold px-2.5 py-0.5 rounded-full bg-[color:var(--moss-93)] text-[color:var(--moss-50)]">
                 {t('knowledge.badgeTaxonomy')}
               </span>
-              <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+              <span className="text-[length:var(--text-meta)] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
                 {t('knowledge.badge81Kps')}
               </span>
             </div>
@@ -138,9 +138,9 @@ export const KnowledgeExplorerView: React.FC<KnowledgeExplorerViewProps> = ({
           </div>
 
           <div className="bg-[color:var(--paper-94)] p-3 rounded-2xl border border-[color:var(--paper-88)] text-right self-start sm:self-center shrink-0">
-            <div className="text-[10px] font-bold text-[color:var(--ink-50)] uppercase">{t('knowledge.totalKpsLabel')}</div>
-            <div className="text-lg font-extrabold text-[color:var(--moss-50)]">
-              {ALL_KNOWLEDGE_POINTS.length} <span className="text-xs text-[color:var(--ink-50)]">{t('knowledge.totalKpsValueSuffix')}</span>
+            <div className="text-[length:var(--text-meta)] font-bold text-[color:var(--ink-50)] uppercase">{t('knowledge.totalKpsLabel')}</div>
+            <div className="text-[length:var(--text-card-title)] font-extrabold text-[color:var(--moss-50)]">
+              {ALL_KNOWLEDGE_POINTS.length} <span className="text-[length:var(--text-meta)] text-[color:var(--ink-50)]">{t('knowledge.totalKpsValueSuffix')}</span>
             </div>
           </div>
         </div>
@@ -152,7 +152,7 @@ export const KnowledgeExplorerView: React.FC<KnowledgeExplorerViewProps> = ({
         <div className="flex items-center gap-1.5 overflow-x-auto pb-2 scrollbar-none">
           <button
             onClick={() => setSelectedCategory('all')}
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap cursor-pointer transition-all ${
+            className={`px-3 py-1.5 rounded-xl text-[length:var(--text-control)] font-bold whitespace-nowrap cursor-pointer transition-all ${
               selectedCategory === 'all'
                 ? 'bg-[color:var(--moss-50)] text-[color:var(--paper-95)] shadow-xs'
                 : 'bg-[color:var(--paper-bg)] text-[color:var(--ink-50)] hover:text-[color:var(--ink-24)] border border-[color:var(--paper-85)]'
@@ -166,7 +166,7 @@ export const KnowledgeExplorerView: React.FC<KnowledgeExplorerViewProps> = ({
               <button
                 key={catKey}
                 onClick={() => setSelectedCategory(catKey)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap cursor-pointer transition-all ${
+                className={`px-3 py-1.5 rounded-xl text-[length:var(--text-control)] font-bold whitespace-nowrap cursor-pointer transition-all ${
                   selectedCategory === catKey
                     ? 'bg-[color:var(--moss-50)] text-[color:var(--paper-95)] shadow-xs'
                     : 'bg-[color:var(--paper-bg)] text-[color:var(--ink-50)] hover:text-[color:var(--ink-24)] border border-[color:var(--paper-85)]'
@@ -186,7 +186,7 @@ export const KnowledgeExplorerView: React.FC<KnowledgeExplorerViewProps> = ({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={t('knowledge.searchPlaceholder')}
-            className="w-full pl-10 pr-4 py-2 text-xs bg-[color:var(--paper-bg)] border border-[color:var(--paper-85)] rounded-2xl text-[color:var(--ink-24)] focus:outline-none focus:border-[color:var(--moss-50)] shadow-xs"
+            className="w-full pl-10 pr-4 py-2 text-[length:var(--text-control)] bg-[color:var(--paper-bg)] border border-[color:var(--paper-85)] rounded-2xl text-[color:var(--ink-24)] focus:outline-none focus:border-[color:var(--moss-50)] shadow-xs"
           />
         </div>
       </div>
@@ -205,11 +205,11 @@ export const KnowledgeExplorerView: React.FC<KnowledgeExplorerViewProps> = ({
             >
               <div className="space-y-2.5">
                 {/* Header row: Category & ID */}
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-[color:var(--moss-93)] text-[color:var(--moss-50)]">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-[length:var(--text-meta)] font-bold px-2 py-0.5 rounded-lg bg-[color:var(--moss-93)] text-[color:var(--moss-50)]">
                     {categoryName}
                   </span>
-                  <span className="text-[10px] font-mono text-[color:var(--ink-50)] font-semibold">
+                  <span className="text-[length:var(--text-meta)] font-mono text-[color:var(--ink-50)] font-semibold break-all">
                     {kp.id}
                   </span>
                 </div>
@@ -220,7 +220,7 @@ export const KnowledgeExplorerView: React.FC<KnowledgeExplorerViewProps> = ({
                     {localize(kp.title, language)}
                   </h3>
                   {language !== 'en' && (
-                    <div className="text-xs text-[color:var(--ink-50)] font-medium">
+                    <div className="text-[length:var(--text-meta)] text-[color:var(--ink-50)] font-medium">
                       {kp.title.en}
                     </div>
                   )}
@@ -234,7 +234,7 @@ export const KnowledgeExplorerView: React.FC<KnowledgeExplorerViewProps> = ({
                 {/* Prerequisites if any */}
                 {kp.prerequisites.length > 0 && (
                   <div className="pt-1">
-                    <div className="text-[10px] font-bold text-[color:var(--ink-50)] mb-1 flex items-center gap-1">
+                    <div className="text-[length:var(--text-meta)] font-bold text-[color:var(--ink-50)] mb-1 flex items-center gap-1">
                       <Layers className="w-3 h-3" />
                       <span>{t('knowledge.prerequisitesLabel')}</span>
                     </div>
@@ -242,7 +242,7 @@ export const KnowledgeExplorerView: React.FC<KnowledgeExplorerViewProps> = ({
                       {kp.prerequisites.map((preId) => (
                         <span
                           key={preId}
-                          className="text-[9px] font-mono px-2 py-0.5 rounded-md bg-[color:var(--paper-92)] text-[color:var(--ink-40)] border border-[color:var(--paper-88)]"
+                          className="text-[length:var(--text-meta)] font-mono px-2 py-0.5 rounded-md bg-[color:var(--paper-92)] text-[color:var(--ink-40)] border border-[color:var(--paper-88)]"
                         >
                           {preId}
                         </span>
@@ -253,10 +253,10 @@ export const KnowledgeExplorerView: React.FC<KnowledgeExplorerViewProps> = ({
               </div>
 
               {/* Linked Curriculum Lesson Footer */}
-              <div className="pt-3 border-t border-[color:var(--paper-88)] flex items-center justify-between text-xs">
+              <div className="pt-3 border-t border-[color:var(--paper-88)] flex items-center justify-between text-[length:var(--text-meta)]">
                 {linkedLesson ? (
                   <div className="flex items-center justify-between w-full">
-                    <div className="flex items-center gap-1.5 text-[11px] text-[color:var(--ink-50)] truncate max-w-[240px]">
+                    <div className="flex items-center gap-1.5 text-[length:var(--text-meta)] text-[color:var(--ink-50)] truncate max-w-[240px]">
                       <BookOpen className="w-3.5 h-3.5 text-[color:var(--moss-50)] shrink-0" />
                       <span className="font-bold text-[color:var(--ink-33)]">{linkedLesson.code}</span>
                       <span className="truncate">{linkedLesson.title}</span>
@@ -268,14 +268,14 @@ export const KnowledgeExplorerView: React.FC<KnowledgeExplorerViewProps> = ({
                           onNavigateToLesson(linkedLesson.lessonId);
                         }
                       }}
-                      className="inline-flex items-center gap-1 text-[11px] font-bold text-[color:var(--moss-50)] hover:underline cursor-pointer ml-2 shrink-0"
+                      className="inline-flex items-center gap-1 text-[length:var(--text-control)] font-bold text-[color:var(--moss-50)] hover:underline cursor-pointer ml-2 shrink-0"
                     >
                       <span>{t('knowledge.goToLessonBtn')}</span>
                       <ArrowRight className="w-3 h-3" />
                     </button>
                   </div>
                 ) : (
-                  <span className="text-[11px] text-[color:var(--ink-50)]">{t('knowledge.universalConceptLabel')}</span>
+                  <span className="text-[length:var(--text-meta)] text-[color:var(--ink-50)]">{t('knowledge.universalConceptLabel')}</span>
                 )}
               </div>
             </div>
