@@ -11,12 +11,45 @@ async function fontSizePx(locator: Locator): Promise<number> {
   return px;
 }
 
+async function curriculumBodyPx(page: Page): Promise<number> {
+  return page.evaluate(() => {
+    const style = getComputedStyle(document.documentElement);
+    const token = style.getPropertyValue('--text-curriculum-body').trim();
+    const value = Number.parseFloat(token);
+    if (token.endsWith('rem')) return value * Number.parseFloat(style.fontSize);
+    if (token.endsWith('px')) return value;
+    return Number.NaN;
+  });
+}
+
 async function openWithReadingSize(page: Page, size: 'standard' | 'large', hash: string): Promise<void> {
   await page.goto(`./?readingSize=${size}${hash}`);
   await expect.poll(() => page.evaluate(() => document.documentElement.getAttribute('data-reading-size'))).toBe(size);
 }
 
 test.describe('Curriculum reading-size font scaling', () => {
+  test('defaults to standard 16px, still switches tiers, and respects a stored preference', async ({
+    page,
+  }) => {
+    await page.goto(`./${LESSON_HASH}`);
+    const root = page.locator('html');
+    await expect(root).toHaveAttribute('data-reading-size', 'standard');
+    await expect.poll(() => curriculumBodyPx(page)).toBe(16);
+    await expect(page.getByTestId('reading-size-standard')).toHaveAttribute('aria-pressed', 'true');
+
+    await page.getByTestId('reading-size-comfort').click();
+    await expect.poll(() => curriculumBodyPx(page)).toBe(18);
+
+    await page.getByTestId('reading-size-large').click();
+    await expect.poll(() => curriculumBodyPx(page)).toBe(20);
+
+    await page.evaluate(() => localStorage.setItem('kana-reading-size', 'comfort'));
+    await page.reload();
+    await expect(page.getByTestId('reading-size-comfort')).toHaveAttribute('aria-pressed', 'true');
+    await expect(root).not.toHaveAttribute('data-reading-size');
+    await expect.poll(() => curriculumBodyPx(page)).toBe(18);
+  });
+
   test('prerequisite heading, card title, and description grow from standard to large', async ({
     page,
   }) => {
