@@ -23,9 +23,9 @@ export function getInitialReadingSize(): ReadingSizeId {
     const stored = localStorage.getItem(STORAGE_KEY);
     if (isReadingSizeId(stored)) return stored;
   } catch {
-    // Fallback to comfort default when storage is blocked
+    // Fallback to standard default when storage is blocked
   }
-  return 'comfort';
+  return 'standard';
 }
 
 export function applyReadingSize(size: ReadingSizeId) {
