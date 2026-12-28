@@ -3,7 +3,9 @@ import { KanaItem, NavigationTab, UserProgress } from '../types';
 import { getDueReviewItems } from '../utils/storage';
 import { getKanaStatus } from '../utils/kanaStatus';
 import { getShadowingProgress } from '../lib/shadowingProgress';
-import { useI18n } from '../i18n';
+import { ALL_CURRICULUM_LESSONS } from '../data/curriculum/registry';
+import { loadCurriculumProgress, CurriculumProgress } from '../utils/curriculumProgress';
+import { useI18n, localize } from '../i18n';
 import {
   AlertTriangle, RefreshCw, Headphones, BookOpen, ArrowRight, Check, CalendarCheck,
 } from 'lucide-react';
@@ -12,6 +14,55 @@ interface TodayPlanCardProps {
   progress: UserProgress;
   allKana: KanaItem[];
   onNavigate: (tab: NavigationTab) => void;
+  onStartCurriculumLesson?: (lessonId: string) => void;
+}
+
+export interface OnboardingDestination {
+  mode: 'lesson' | 'grid';
+  lessonId?: string;
+  isFirstTime: boolean;
+}
+
+export function resolveFirstTimePlanDestination(
+  progress: UserProgress,
+  authoredLessonCount: number,
+  lessons: readonly { id: string }[] = ALL_CURRICULUM_LESSONS,
+  curriculumProgress: CurriculumProgress = loadCurriculumProgress()
+): OnboardingDestination {
+  const hasKanaProgress = progress.masteredKanaIds.length > 0 || progress.wrongKanaIds.length > 0;
+  const hasCurriculumHistory =
+    curriculumProgress.completedLessons.length > 0 ||
+    curriculumProgress.visitedLessons.length > 0 ||
+    Object.keys(curriculumProgress.assessmentAttempts || {}).length > 0;
+  const isFirstTime = !hasKanaProgress && !hasCurriculumHistory;
+
+  if (authoredLessonCount <= 0) {
+    return { mode: 'grid', isFirstTime };
+  }
+
+  const lessonList =
+    lessons.length > 0
+      ? lessons
+      : [{ id: 'lesson-f01-writing-systems' }, { id: 'lesson-f02-vowels' }];
+
+  if (isFirstTime) {
+    return {
+      mode: 'lesson',
+      lessonId: lessonList[0]?.id || 'lesson-f01-writing-systems',
+      isFirstTime: true,
+    };
+  }
+
+  const completedSet = new Set(curriculumProgress.completedLessons);
+  const nextLesson =
+    lessonList.find((l) => !completedSet.has(l.id)) ||
+    lessonList[lessonList.length - 1];
+
+  return {
+    mode: 'lesson',
+    lessonId: nextLesson?.id,
+    isFirstTime: false,
+  };
 }
 
 interface PlanStep {
@@ -22,11 +73,17 @@ interface PlanStep {
   tint: string;
   fg: string;
   cta: string;
+  testId?: string;
   run: () => void;
 }
 
-export function TodayPlanCard({ progress, allKana, onNavigate }: TodayPlanCardProps) {
-  const { t } = useI18n();
+export function TodayPlanCard({
+  progress,
+  allKana,
+  onNavigate,
+  onStartCurriculumLesson,
+}: TodayPlanCardProps) {
+  const { t, language } = useI18n();
   const weakCount = progress.wrongKanaIds.length;
 
   // 扣掉弱點後才是「純粹因為 SRS 排程而到期」的部分
@@ -53,6 +110,18 @@ export function TodayPlanCard({ progress, allKana, onNavigate }: TodayPlanCardPr
   };
 
   const steps: PlanStep[] = [];
+  const onboardingDest = resolveFirstTimePlanDestination(progress, ALL_CURRICULUM_LESSONS.length);
+
+  const openLesson = (lessonId?: string) => {
+    if (lessonId && onStartCurriculumLesson) {
+      onStartCurriculumLesson(lessonId);
+    } else if (lessonId && typeof window !== 'undefined') {
+      window.location.hash = `#curriculum/${lessonId}`;
+      onNavigate('curriculum');
+    } else {
+      onNavigate('curriculum');
+    }
+  };
 
   if (weakCount > 0) {
     steps.push({
@@ -78,19 +147,45 @@ export function TodayPlanCard({ progress, allKana, onNavigate }: TodayPlanCardPr
       run: () => goReview('due'),
     });
   }
-  if (weakCount === 0 && dueCount === 0 && newCount > 0) {
-    steps.push({
-      key: 'new',
-      label: t('home.todayPlan.newKanaCount'),
-      detail: t('common.kanaCount', { count: newCount }),
-      icon: BookOpen,
-      tint: 'bg-blue-50',
-      fg: 'text-blue-500',
-      cta: t('home.todayPlan.btnStart'),
-      run: () => onNavigate('grid'),
-    });
+  if (weakCount === 0 && dueCount === 0) {
+    if (onboardingDest.mode === 'lesson' && onboardingDest.lessonId) {
+      const targetId = onboardingDest.lessonId;
+      const targetLesson = ALL_CURRICULUM_LESSONS.find((lesson) => lesson.id === targetId);
+      const lessonTitle = targetLesson
+        ? localize(targetLesson.title, language) || targetLesson.title.en
+        : t('home.todayPlan.startF01Label');
+      const lessonCode = targetLesson?.displayCode ? `${targetLesson.displayCode} · ` : '';
+      steps.push({
+        key: 'lesson',
+        label: onboardingDest.isFirstTime
+          ? t('home.todayPlan.startF01Label')
+          : t('home.todayPlan.continueLessonLabel'),
+        detail: `${lessonCode}${lessonTitle}`,
+        icon: BookOpen,
+        tint: 'bg-[color:var(--moss-93)]',
+        fg: 'text-[color:var(--moss-50)]',
+        cta: onboardingDest.isFirstTime
+          ? t('home.todayPlan.startF01Btn')
+          : t('home.todayPlan.continueLessonBtn'),
+        testId: onboardingDest.isFirstTime
+          ? 'today-plan-start-f01-btn'
+          : 'today-plan-continue-lesson-btn',
+        run: () => openLesson(targetId),
+      });
+    } else if (newCount > 0) {
+      steps.push({
+        key: 'new',
+        label: t('home.todayPlan.newKanaCount'),
+        detail: t('common.kanaCount', { count: newCount }),
+        icon: BookOpen,
+        tint: 'bg-blue-50',
+        fg: 'text-blue-500',
+        cta: t('home.todayPlan.btnStart'),
+        run: () => onNavigate('grid'),
+      });
+    }
   }
-  if (shadowingDone < shadowingTotal) {
+  if (!onboardingDest.isFirstTime && shadowingDone < shadowingTotal) {
     steps.push({
       key: 'shadowing',
       label: t('home.shadowingCard.title'),
@@ -99,6 +194,7 @@ export function TodayPlanCard({ progress, allKana, onNavigate }: TodayPlanCardPr
       tint: 'bg-[color:var(--moss-93)]',
       fg: 'text-[color:var(--moss-50)]',
       cta: t('home.shadowingCard.btnStart'),
+      testId: 'today-plan-step-shadowing',
       run: goShadowing,
     });
   }
@@ -116,7 +212,7 @@ export function TodayPlanCard({ progress, allKana, onNavigate }: TodayPlanCardPr
         <div className="flex items-center justify-between gap-3 flex-wrap">
           <div className="flex items-center gap-2">
             <CalendarCheck className="w-4 h-4 text-[color:var(--moss-50)]" />
-            <h3 className="text-sm font-extrabold text-[color:var(--ink-24)]">{t('home.todayPlan.tag')}</h3>
+            <h3 className="text-[length:var(--text-meta)] font-extrabold text-[color:var(--ink-24)]">{t('home.todayPlan.tag')}</h3>
           </div>
           <span className="text-[11px] text-[color:var(--ink-62)]">{t('home.todayPlan.desc')}</span>
         </div>
@@ -130,17 +226,18 @@ export function TodayPlanCard({ progress, allKana, onNavigate }: TodayPlanCardPr
                 <primary.icon className="w-5 h-5" />
               </div>
               <div className="min-w-0">
-                <div className="text-base font-extrabold text-[color:var(--ink-24)] leading-tight">
+                <div className="text-[length:var(--text-card-title)] font-extrabold text-[color:var(--ink-24)] leading-tight">
                   {primary.label}
                 </div>
-                <div className="text-xs text-[color:var(--ink-50)] mt-0.5">{primary.detail}</div>
+                <div className="text-[length:var(--text-dashboard-desc)] text-[color:var(--ink-50)] mt-0.5">{primary.detail}</div>
               </div>
             </div>
 
             <button
               type="button"
               onClick={primary.run}
-              className="w-full py-3.5 bg-[color:var(--moss-50)] hover:bg-[color:var(--moss-43)] text-[color:var(--paper-95)] font-extrabold text-sm rounded-2xl btn-lift elev-green cursor-pointer flex items-center justify-center gap-2"
+              data-testid={primary.testId}
+              className="w-full py-3.5 bg-[color:var(--moss-50)] hover:bg-[color:var(--moss-43)] text-[color:var(--paper-95)] font-extrabold text-[length:var(--text-nav)] rounded-2xl btn-lift elev-green cursor-pointer flex items-center justify-center gap-2"
             >
               {primary.cta}
               <ArrowRight className="w-4 h-4" />
@@ -154,6 +251,7 @@ export function TodayPlanCard({ progress, allKana, onNavigate }: TodayPlanCardPr
                     key={s.key}
                     type="button"
                     onClick={s.run}
+                    data-testid={s.testId}
                     className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl border border-[color:var(--paper-92)] bg-[color:var(--paper-bg)] hover:bg-[color:var(--paper-bg)] hover:border-[color:var(--moss-50)] transition-all cursor-pointer text-left"
                   >
                     <span
@@ -175,8 +273,8 @@ export function TodayPlanCard({ progress, allKana, onNavigate }: TodayPlanCardPr
               <Check className="w-6 h-6" strokeWidth={3} />
             </div>
             <div>
-              <div className="text-base font-extrabold text-[color:var(--ink-24)]">{t('home.todayPlan.allClearTitle')}</div>
-              <div className="text-xs text-[color:var(--ink-50)] mt-1 leading-relaxed">
+              <div className="text-[length:var(--text-card-title)] font-extrabold text-[color:var(--ink-24)]">{t('home.todayPlan.allClearTitle')}</div>
+              <div className="text-[length:var(--text-dashboard-desc)] text-[color:var(--ink-50)] mt-1 leading-relaxed">
                 {t('home.todayPlan.allClearDesc')}
               </div>
             </div>

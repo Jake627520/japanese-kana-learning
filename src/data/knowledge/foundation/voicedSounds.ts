@@ -1,0 +1,308 @@
+import type { KnowledgePoint } from '../types';
+
+export const VOICED_SOUND_POINTS: KnowledgePoint[] = [
+  {
+    id: 'kp-fnd-dakuon-concept',
+    schemaVersion: '1.0.0',
+    category: 'dakuon',
+    level: 'FOUNDATION',
+    title: {
+      'zh-TW': '濁點（濁音符「゛」）的語音學生理意涵',
+      'zh-CN': '浊点（浊音符「゛」）的语音学生理意涵',
+      en: 'Dakuon Diacritic (Ten-ten "゛") Physiological Function',
+    },
+    canonicalFact: {
+      'zh-TW': '濁音符（濁點「゛」，Dakuten）標註於清音假名右上角，表示該音節在「子音階段」的清濁對立（相較清音呈現帶聲特徵，非必為先聲帶振動或單純用力）。涵蓋 か行➔が行、さ行➔ざ行、た行➔だ行、は行➔ば行。',
+      'zh-CN': '浊音符（浊点「゛」，Dakuten）标注于清音假名右上角，表示该音节在「辅音阶段」的清浊对立（相较清音呈现带声特征，非必为先声带振动或单纯用力）。涵盖 か行➔が行、さ行➔ざ行、た行➔だ行、は行➔ば行。',
+      en: 'The dakuten diacritic ("゛") marks the voicing contrast during the consonant phase across k->g, s->z, t->d, and h->b rows (distinct from mandatory prevoicing across all contexts).',
+    },
+    prerequisites: ['kp-fnd-consonant-voicing'],
+    relatedKnowledgeIds: ['kp-fnd-dakuon-ga', 'kp-fnd-dakuon-za', 'kp-fnd-dakuon-da', 'kp-fnd-dakuon-ba'],
+    unitIds: ['u10'],
+    kanaIds: ['hd_ga', 'hd_za', 'hd_da', 'hd_ba'],
+    assessmentIds: ['q-fnd-dakuten-function'],
+    commonMisconceptions: [
+      {
+        'zh-TW': '誤以為濁音是「把發音讀得很用力、很混濁」；濁音在語音學上的嚴格定義是聲帶振動。',
+        'zh-CN': '误以为浊音是「把发音读得很用力、很混浊」；浊音在语音学上的严格定义是声带振动。',
+        en: 'Thinking voiced sounds mean "harsh or muffled" sounds; phonetically it denotes vocal fold vibration.',
+      },
+    ],
+    learningObjectives: [
+      {
+        'zh-TW': '掌握濁點引發聲帶振動的語音本質，並能在書寫時精確標註於假名右上角。',
+        'zh-CN': '掌握浊点引发声带振动的语音本质，并能在书写时精确标注于假名右上角。',
+        en: 'Understand vocal fold vibration triggered by dakuten and place diacritics accurately.',
+      },
+    ],
+    provenanceIds: ['ref-mext-kokugo-standard'],
+    reviewStatus: 'APPROVED',
+    publishStatus: 'PUBLIC_APPROVED',
+  },
+  {
+    id: 'kp-fnd-dakuon-ga',
+    schemaVersion: '1.0.0',
+    category: 'dakuon',
+    level: 'FOUNDATION',
+    title: {
+      'zh-TW': 'が行有聲軟顎塞音 [ɡ] 與鼻濁音 [ŋ]',
+      'zh-CN': 'が行有声软腭塞音 [ɡ] 与鼻浊音 [ŋ]',
+      en: 'Ga-Row Voiced Velar Stop [ɡ] and Bidakuon [ŋ]',
+    },
+    canonicalFact: {
+      'zh-TW': 'が行（が、ぎ、ぐ、げ、ご）基本為有聲軟顎塞音 [ɡ]。在傳統保守腔調或部分廣播播音場合中，學習者亦可能聽到詞中或詞尾出現軟顎鼻音「鼻濁音」[ŋ]；惟現代東京語者並非普遍預設皆使用鼻濁音，兩者皆屬可理解之標準語變異。',
+      'zh-CN': 'が行（が、ぎ、ぐ、げ、ご）基本为有声软腭塞音 [ɡ]。在传统保守腔调或部分广播播音场合中，学习者亦可能听到词中或词尾出现软腭鼻音「鼻浊音」[ŋ]；惟现代东京语者并非普遍默认皆使用鼻浊音，两者皆属可理解之标准语变异。',
+      en: 'The Ga-row is primarily voiced velar stop [ɡ]. Learners may also encounter word-medial nasalized bidakuon [ŋ] in conservative or broadcast contexts, though it is not universal or default across all modern Tokyo speakers.',
+    },
+    prerequisites: ['kp-fnd-dakuon-concept', 'kp-fnd-hiragana-ka-row'],
+    relatedKnowledgeIds: ['kp-fnd-hiragana-ka-row'],
+    unitIds: ['u10'],
+    kanaIds: ['hd_ga', 'hd_gi', 'hd_gu', 'hd_ge', 'hd_go'],
+    assessmentIds: ['q-fnd-bidakuon-position'],
+    commonMisconceptions: [
+      {
+        'zh-TW': '誤以為「鼻濁音」是獨立的新假名；鼻濁音是「が行」在特定語境下的同位異音，兩者書寫字體相同。',
+        'zh-CN': '误以为「鼻浊音」是独立的新假名；鼻浊音是「が行」在特定语境下的同位异音，两者书写字体相同。',
+        en: 'Believing bidakuon requires distinct kana letters; it is a contextual phonetic allophone of the Ga-row.',
+      },
+    ],
+    learningObjectives: [
+      {
+        'zh-TW': '能正確認讀が行濁音，並具備識別聽辨詞中鼻濁音現象的能力。',
+        'zh-CN': '能正确认读が行浊音，并具备识别听辨词中鼻浊音现象的能力。',
+        en: 'Pronounce Ga-row dakuon and recognize word-medial bidakuon allophones in authentic speech.',
+      },
+    ],
+    provenanceIds: ['ref-nhk-accent-dictionary'],
+    reviewStatus: 'APPROVED',
+    publishStatus: 'PUBLIC_APPROVED',
+  },
+  {
+    id: 'kp-fnd-dakuon-za',
+    schemaVersion: '1.0.0',
+    category: 'dakuon',
+    level: 'FOUNDATION',
+    title: {
+      'zh-TW': 'ざ行有聲齒齦擦音/塞擦音 [z]/[dz] 與「じ」[dʑi]/[ʑi]',
+      'zh-CN': 'ざ行有声齿龈擦音/塞擦音 [z]/[dz] 与「じ」[dʑi]/[ʑi]',
+      en: 'Za-Row Voiced Fricative/Affricate [z]/[dz] and "Ji" [dʑi]/[ʑi]',
+    },
+    canonicalFact: {
+      'zh-TW': 'ざ行（ざ、ず、ぜ、ぞ）詞頭常發為有聲破擦音 [dz]，詞中發為有聲擦音 [z]。「じ」受顎化音變，詞頭發為 [dʑi]，詞中發為 [ʑi]。',
+      'zh-CN': 'ざ行（ざ、ず、ぜ、ぞ）词头常发为有声破擦音 [dz]，词中发为有声擦音 [z]。「じ」受颚化音变，词头发为 [dʑi]，词中发为 [ʑi]。',
+      en: 'The Za-row surfaces as voiced affricate [dz] initially and fricative [z] medially, with "ji" palatalizing into [dʑi]/[ʑi].',
+    },
+    prerequisites: ['kp-fnd-dakuon-concept', 'kp-fnd-hiragana-sa-row'],
+    relatedKnowledgeIds: ['kp-fnd-dakuon-da'],
+    unitIds: ['u10'],
+    kanaIds: ['hd_za', 'hd_ji', 'hd_zu', 'hd_ze', 'hd_zo'],
+    assessmentIds: ['q-fnd-za-row-phonetics'],
+    commonMisconceptions: [
+      {
+        'zh-TW': '將「ざ」發成捲舌的「日（ri/漢語）」或無聲擦音；應確保聲帶穩定震動並保持齒齦阻礙。',
+        'zh-CN': '将「ざ」发成卷舌的「日（ri/汉语）」或无声擦音；应确保声带稳定震动并保持齿龈阻碍。',
+        en: 'Pronouncing "za" as a retroflex glide instead of an alveolar sibilant.',
+      },
+    ],
+    learningObjectives: [
+      {
+        'zh-TW': '掌握ざ行聲帶振動與「じ」的顎化發音技巧。',
+        'zh-CN': '掌握ざ行声带振动与「じ」的颚化发音技巧。',
+        en: 'Articulate Za-row voiced sibilants and palatal "ji" accurately.',
+      },
+    ],
+    provenanceIds: ['ref-ipa-japanese-consonants'],
+    reviewStatus: 'APPROVED',
+    publishStatus: 'PUBLIC_APPROVED',
+  },
+  {
+    id: 'kp-fnd-dakuon-da',
+    schemaVersion: '1.0.0',
+    category: 'dakuon',
+    level: 'FOUNDATION',
+    title: {
+      'zh-TW': 'だ行有聲齒齦塞音 [d] 與「ぢ・づ」四つ仮名同音現象',
+      'zh-CN': 'だ行有声齿龈塞音 [d] 与「ぢ・づ」四つ仮名同音现象',
+      en: 'Da-Row Voiced Dental Stop [d] and "Yotsu-Gana" Merger (Ji/Zu)',
+    },
+    canonicalFact: {
+      'zh-TW': 'だ行包含：だ、で、ど（有聲齒齦塞音 [d]）。在現代標準日語（現代共通語）中發生「四つ仮名合流」，「ぢ」發音已與「じ」[dʑi] 完全相同，「づ」發音已與「ず」[dzɯᵝ] 完全相同。現代書寫中「ぢ・づ」僅保留於特定連濁詞（例：鼻血 はなぢ、続く つづく）。',
+      'zh-CN': 'だ行包含：だ、で、ど（有声齿龈塞音 [d]）。在现代标准日语（现代共通语）中发生「四つ仮名合流」，「ぢ」发音已与「じ」[dʑi] 完全相同，「づ」发音已与「ず」[dzɯᵝ] 完全相同。现代书写中「ぢ・づ」仅保留于特定连浊词（例：鼻血 はなぢ、続く つづく）。',
+      en: 'The Da-row features [d] stops (da, de, do). Under modern standard Japanese yotsu-gana merger, ぢ merged with じ [dʑi], and づ merged with ず [dzɯᵝ].',
+    },
+    prerequisites: ['kp-fnd-dakuon-concept', 'kp-fnd-dakuon-za'],
+    relatedKnowledgeIds: ['kp-fnd-rendaku-rule'],
+    unitIds: ['u10'],
+    kanaIds: ['hd_da', 'hd_dji', 'hd_dzu', 'hd_de', 'hd_do'],
+    assessmentIds: ['q-fnd-yotsugana-merger'],
+    commonMisconceptions: [
+      {
+        'zh-TW': '誤以為「ぢ」與「じ」在現代口語中有不同發音；兩者發音完全合流同音，僅有詞源正字法拼寫之差異。',
+        'zh-CN': '误以为「ぢ」与「じ」在现代口语中有不同发音；两者发音完全合流同音，仅有词源正字法拼写之差异。',
+        en: 'Searching for an auditory difference between ぢ and じ in modern Tokyo Japanese; they are phonetically identical homophones.',
+      },
+    ],
+    learningObjectives: [
+      {
+        'zh-TW': '理解現代日語四個假名合流為二音（四つ仮名合流）的歷史事實，並在正字法中正確選擇拼寫。',
+        'zh-CN': '理解现代日语四个假名合流为二音（四つ仮名合流）的历史事实，并在正字法中正确选择拼写。',
+        en: 'Master the historical merger of ぢ/じ and づ/ず, applying correct orthography in compound words.',
+      },
+    ],
+    provenanceIds: ['ref-mext-gendaikanazukai-1986'],
+    reviewStatus: 'APPROVED',
+    publishStatus: 'PUBLIC_APPROVED',
+  },
+  {
+    id: 'kp-fnd-dakuon-ba',
+    schemaVersion: '1.0.0',
+    category: 'dakuon',
+    level: 'FOUNDATION',
+    title: {
+      'zh-TW': 'ば行有聲雙唇塞音 [b]',
+      'zh-CN': 'ば行有声双唇塞音 [b]',
+      en: 'Ba-Row Voiced Bilabial Stop [b]',
+    },
+    canonicalFact: {
+      'zh-TW': 'ば行假名（ば、び、ぶ、べ、ぼ）為有聲雙唇塞音 [b]。雙唇緊閉形成完全閉塞，聲帶開始振動，隨後雙唇開啟爆破成音。',
+      'zh-CN': 'ば行假名（ば、び、ぶ、べ、ぼ）为有声双唇塞音 [b]。双唇紧闭形成完全闭塞，声带开始振动，随后双唇开启爆破成音。',
+      en: 'The Ba-row consists of voiced bilabial stops [b] (ba, bi, bu, be, bo), produced by complete lip closure with concurrent vocal cord vibration.',
+    },
+    prerequisites: ['kp-fnd-dakuon-concept', 'kp-fnd-hiragana-ha-row'],
+    relatedKnowledgeIds: ['kp-fnd-handakuon-pa'],
+    unitIds: ['u10'],
+    kanaIds: ['hd_ba', 'hd_bi', 'hd_bu', 'hd_be', 'hd_bo'],
+    assessmentIds: ['q-fnd-ba-row-bilabial'],
+    commonMisconceptions: [
+      {
+        'zh-TW': '雙唇未完全閉合導致發成雙唇擦音 [β] 或英語 [v]；日語「ば」行必須有清晰的塞音閉塞爆破。',
+        'zh-CN': '双唇未完全闭合导致发成双唇擦音 [β] 或英语 [v]；日语「ば」行必须有清晰的塞音闭塞爆破。',
+        en: 'Incomplete lip closure creating an English /v/ or Spanish /β/ sound.',
+      },
+    ],
+    learningObjectives: [
+      {
+        'zh-TW': '能緊閉雙唇並以充分聲帶振動發出乾淨結實的ば行濁音。',
+        'zh-CN': '能紧闭双唇并以充分声带振动发出干净结实的ば行浊音。',
+        en: 'Execute clean bilabial stop plosion with vocal fold vibration for the Ba-row.',
+      },
+    ],
+    provenanceIds: ['ref-ipa-japanese-consonants'],
+    reviewStatus: 'APPROVED',
+    publishStatus: 'PUBLIC_APPROVED',
+  },
+  {
+    id: 'kp-fnd-handakuon-concept',
+    schemaVersion: '1.0.0',
+    category: 'handakuon',
+    level: 'FOUNDATION',
+    title: {
+      'zh-TW': '半濁點（半濁音符「゜」）的符號由來與生理功能',
+      'zh-CN': '半浊点（半浊音符「゜」）的符号由来与生理功能',
+      en: 'Handakuon Diacritic (Maru "゜") Function',
+    },
+    canonicalFact: {
+      'zh-TW': '半濁音符（半濁點「゜」，Handakuten，通稱「丸/まる」）僅能標註於「は行」假名右上角，將原喉頭擦音 /h/ 轉換為無聲雙唇塞音 [p]。',
+      'zh-CN': '半浊音符（半浊点「゜」，Handakuten，通称「丸/まる」）仅能标注于「は行」假名右上角，将原喉头擦音 /h/ 转换为无声双唇塞音 [p]。',
+      en: 'The handakuten diacritic (small circle "゜") attaches strictly to the Ha-row, shifting the glottal fricative /h/ to voiceless bilabial plosive [p].',
+    },
+    prerequisites: ['kp-fnd-hiragana-ha-row', 'kp-fnd-consonant-manners'],
+    relatedKnowledgeIds: ['kp-fnd-handakuon-pa'],
+    unitIds: ['u10'],
+    kanaIds: ['hp_pa', 'hp_pi', 'hp_pu', 'hp_pe', 'hp_po'],
+    assessmentIds: ['q-fnd-handakuten-exclusive-row'],
+    commonMisconceptions: [
+      {
+        'zh-TW': '誤以為「半濁音」是濁音發一半；半濁音聲帶完全不振動，是道地清塞音 [p]，歷史上稱「半濁」僅因其音韻地位。',
+        'zh-CN': '误以为「半浊音」是浊音发一半；半浊音声带完全不振动，是道地清塞音 [p]，历史上称「半浊」仅因其音韵地位。',
+        en: 'Assuming "semi-voiced" means partially vibrating; phonetically, Handakuon is a pure voiceless stop [p].',
+      },
+    ],
+    learningObjectives: [
+      {
+        'zh-TW': '理解半濁音的無聲塞音本質，牢記半濁點只能搭配は行假名。',
+        'zh-CN': '理解半浊音的无声塞音本质，牢记半浊点只能搭配は行假名。',
+        en: 'Recognize Handakuon as voiceless bilabial stops restricted to the Ha-row.',
+      },
+    ],
+    provenanceIds: ['ref-mext-kokugo-standard'],
+    reviewStatus: 'APPROVED',
+    publishStatus: 'PUBLIC_APPROVED',
+  },
+  {
+    id: 'kp-fnd-handakuon-pa',
+    schemaVersion: '1.0.0',
+    category: 'handakuon',
+    level: 'FOUNDATION',
+    title: {
+      'zh-TW': 'ぱ行無聲雙唇塞音 [p]',
+      'zh-CN': 'ぱ行无声双唇塞音 [p]',
+      en: 'Pa-Row Voiceless Bilabial Stop [p]',
+    },
+    canonicalFact: {
+      'zh-TW': 'ぱ行（ぱ、ぴ、ぷ、ぺ、ぽ）為無聲雙唇塞音 [p]。在固有和語詞首極為罕見，主要出現在擬聲擬態語（如 ぴかぴか、ぺこぺこ）、外來語及促音/撥音複合音變中（如 いっぽ 一步、しんぱい 擔心）。',
+      'zh-CN': 'ぱ行（ぱ、ぴ、ぷ、ぺ、ぽ）为无声双唇塞音 [p]。在固有和语词首极为罕见，主要出现在拟声拟态语（如 ぴかぴか、ぺこぺこ）、外来语及促音/拨音复合音变中（如 いっぽ 一步、しんぱい 担心）。',
+      en: 'The Pa-row comprises voiceless bilabial stops [p], predominantly occurring in onomatopoeia, modern loanwords, and geminate/moraic sandhi compounds.',
+    },
+    prerequisites: ['kp-fnd-handakuon-concept'],
+    relatedKnowledgeIds: ['kp-fnd-dakuon-ba', 'kp-fnd-sokuon-concept'],
+    unitIds: ['u10'],
+    kanaIds: ['hp_pa', 'hp_pi', 'hp_pu', 'hp_pe', 'hp_po'],
+    assessmentIds: ['q-fnd-pa-distribution'],
+    commonMisconceptions: [
+      {
+        'zh-TW': '將「ば」與「ぱ」標點混淆；兩點「゛」為濁音 b，小圈「゜」為半濁音 p。',
+        'zh-CN': '将「ば」与「ぱ」标点混淆；两点「゛」为浊音 b，小圈「゜」为半浊音 p。',
+        en: 'Confusing dakuten (dots, /b/) with handakuten (circle, /p/) in writing and reading.',
+      },
+    ],
+    learningObjectives: [
+      {
+        'zh-TW': '精確辨別ば行與ぱ行的字形符號與發音對立。',
+        'zh-CN': '精确辨别ば行与ぱ行的字形符号与发音对立。',
+        en: 'Accurately discriminate between the Ba-row (/b/) and Pa-row (/p/) in reading and listening.',
+      },
+    ],
+    provenanceIds: ['ref-mext-kokugo-standard'],
+    reviewStatus: 'APPROVED',
+    publishStatus: 'PUBLIC_APPROVED',
+  },
+  {
+    id: 'kp-fnd-rendaku-rule',
+    schemaVersion: '1.0.0',
+    category: 'dakuon',
+    level: 'FOUNDATION',
+    title: {
+      'zh-TW': '連濁現象（Rendaku）與萊曼法則（Lyman\'s Law）',
+      'zh-CN': '连浊现象（Rendaku）与莱曼法则（Lyman\'s Law）',
+      en: 'Sequential Voicing (Rendaku) and Lyman\'s Law',
+    },
+    canonicalFact: {
+      'zh-TW': '連濁指部分和語複合詞中，後項開頭清音常傾向轉為濁音（如 はな+ひ ➔ はなび），但受詞彙、構詞與語義等多重條件限制而有例外。其中「萊曼法則」為主要阻礙條件之一：後項本身已含濁音時通常不連濁（如 はる+かぜ ➔ はるかぜ）。',
+      'zh-CN': '连浊指部分和语复合词中，后项开头清音常倾向转为浊音（如 はな+ひ ➔ はなび），但受词汇、构词与语义等多重条件限制而有例外。其中「莱曼法则」为主要阻碍条件之一：后项本身已含浊音时通常不连浊（如 はる+かぜ ➔ はるかぜ）。',
+      en: 'Rendaku is a tendency for the initial voiceless consonant of a second compound element to voice (e.g. はな+ひ -> はなび), subject to multiple lexical/morphological constraints and exceptions. Lyman\'s Law is one major blocker: rendaku generally does not occur if the second element already contains a voiced obstruent.',
+    },
+    prerequisites: ['kp-fnd-dakuon-concept'],
+    relatedKnowledgeIds: ['kp-fnd-dakuon-ga', 'kp-fnd-dakuon-da'],
+    unitIds: ['u10'],
+    kanaIds: [],
+    assessmentIds: ['q-fnd-lymans-law-rule'],
+    commonMisconceptions: [
+      {
+        'zh-TW': '以為所有複合詞都會無條件發生連濁；外來語、漢語詞及違反萊曼法則時皆不發生連濁。',
+        'zh-CN': '以为所有复合词都会无条件发生连浊；外来语、汉语词及违反莱曼法则时皆不发生连浊。',
+        en: 'Expecting rendaku in all compounds; it is blocked in loanwords, Sino-Japanese roots, and words with existing voiced obstruents.',
+      },
+    ],
+    learningObjectives: [
+      {
+        'zh-TW': '理解連濁為具多重條件與例外的構詞傾向，並能運用萊曼法則等原則辨識常見阻礙情境。',
+        'zh-CN': '理解连浊为具多重条件与例外的构词倾向，并能运用莱曼法则等原则辨识常见阻碍情境。',
+        en: 'Understand rendaku as a tendency governed by multiple constraints and exceptions, including Lyman\'s Law as a major blocker.',
+      },
+    ],
+    provenanceIds: ['ref-linguistics-rendaku-lyman'],
+    reviewStatus: 'APPROVED',
+    publishStatus: 'PUBLIC_APPROVED',
+  },
+];

@@ -1,0 +1,845 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-11-25T01:19:10.788Z",
+  "upstream": {
+    "repository": "https://github.com/KanjiVG/kanjivg",
+    "releaseTag": "r20260714",
+    "commitSha": "d95a97627fd9fe5b2c8d06ca81e38149609c0c1e",
+    "license": "Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)",
+    "copyright": "(c) 2009-2026 Ulrich Apel",
+    "website": "http://kanjivg.tagaini.net"
+  },
+  "totalCharacters": 92,
+  "hiraganaCount": 46,
+  "katakanaCount": 46,
+  "characters": [
+    {
+      "kana": "あ",
+      "unicodeHex": "03042",
+      "type": "hiragana",
+      "strokeCount": 3,
+      "sha256": "3553cd24cba506dffe12e1214f231fc129c2535f719c1bdc86a9fb651aa9ec9b",
+      "derivedSha256": "d25dbf9b1bc9b9f1597bdcd52c72703372ef8be3f7eb3da0fe1f0cb75162238c",
+      "relativePath": "assets/strokes/kanjivg/svgs/03042.svg"
+    },
+    {
+      "kana": "い",
+      "unicodeHex": "03044",
+      "type": "hiragana",
+      "strokeCount": 2,
+      "sha256": "af6b59de47a27d48f952092182fe9f222b0a6c7c6aacf67386b0eeaf8c35b86e",
+      "derivedSha256": "1285366b1765afb36b1329ec1fcb72e09bf68f558cb409d734904cec576aefc2",
+      "relativePath": "assets/strokes/kanjivg/svgs/03044.svg"
+    },
+    {
+      "kana": "う",
+      "unicodeHex": "03046",
+      "type": "hiragana",
+      "strokeCount": 2,
+      "sha256": "57039965dc929d72ef3bdb9d12187099e99bcf99504e1b0d3ce5eff0552237f0",
+      "derivedSha256": "0232268166bd143b2316e4ed235d25888ff7d02055be692d2d66678460078052",
+      "relativePath": "assets/strokes/kanjivg/svgs/03046.svg"
+    },
+    {
+      "kana": "え",
+      "unicodeHex": "03048",
+      "type": "hiragana",
+      "strokeCount": 2,
+      "sha256": "e97c7c98b19b06d004b2addeab5f69f9262265bebf06e83dad7e77d217be5b16",
+      "derivedSha256": "56d887235430dbb70288cee89f5004ec1dc82fecad61d01be338d62519cef947",
+      "relativePath": "assets/strokes/kanjivg/svgs/03048.svg"
+    },
+    {
+      "kana": "お",
+      "unicodeHex": "0304a",
+      "type": "hiragana",
+      "strokeCount": 3,
+      "sha256": "2211aa7b4825d5aed8d30b05df5c939a903599f13827531828aeb019efbf1414",
+      "derivedSha256": "8c3efc00c59a8845caba2ab2795290821c43fce6b57b77ca5881ca43aa5b529d",
+      "relativePath": "assets/strokes/kanjivg/svgs/0304a.svg"
+    },
+    {
+      "kana": "か",
+      "unicodeHex": "0304b",
+      "type": "hiragana",
+      "strokeCount": 3,
+      "sha256": "3b3bcd50c1bd4fcde1cfefd2e552ae9f1f1dacb618a3b5a0a96b9dcd719aa439",
+      "derivedSha256": "c59455f0ea92bcffe81012021f1da1faaa485be7e488658c2af00cf4a1bf03b8",
+      "relativePath": "assets/strokes/kanjivg/svgs/0304b.svg"
+    },
+    {
+      "kana": "き",
+      "unicodeHex": "0304d",
+      "type": "hiragana",
+      "strokeCount": 4,
+      "sha256": "8f4376853a758ce9710d8b312d93deef512a36a9626bad2f180b46655d23e76a",
+      "derivedSha256": "f4c1fb98772a321a9947e0e0c674da367b8a97c1640205372eb255cb78843a0b",
+      "relativePath": "assets/strokes/kanjivg/svgs/0304d.svg"
+    },
+    {
+      "kana": "く",
+      "unicodeHex": "0304f",
+      "type": "hiragana",
+      "strokeCount": 1,
+      "sha256": "8ab7bbab9a6c8dc911b5e67b4b6b54fa133e3dc6a2d57eeb353084ece5e26f40",
+      "derivedSha256": "cced7791ad53cb36a1e99b6eae18445aa9f20e20bb974b417c8e28d710a15112",
+      "relativePath": "assets/strokes/kanjivg/svgs/0304f.svg"
+    },
+    {
+      "kana": "け",
+      "unicodeHex": "03051",
+      "type": "hiragana",
+      "strokeCount": 3,
+      "sha256": "cbc38d14ca6ad327a93c2e4b338bac47eeaeb66ba7ecca3e4afcd8ac4d9a9d32",
+      "derivedSha256": "d3c5a867ac6ae6116896bbb925f609c5944f3f2a41621583ecf2f816df2472a2",
+      "relativePath": "assets/strokes/kanjivg/svgs/03051.svg"
+    },
+    {
+      "kana": "こ",
+      "unicodeHex": "03053",
+      "type": "hiragana",
+      "strokeCount": 2,
+      "sha256": "b2ad2786cc3ef74f5c339e0cd7093e17a3c4d13c11dfb6eed4e6ee6b3e702782",
+      "derivedSha256": "51d84ed793700dd7951dc1fe9c1c32460bed609becc83c8724bc8c433ab13e13",
+      "relativePath": "assets/strokes/kanjivg/svgs/03053.svg"
+    },
+    {
+      "kana": "さ",
+      "unicodeHex": "03055",
+      "type": "hiragana",
+      "strokeCount": 3,
+      "sha256": "bf9a7786a305903c11bd0e30848a093f614d9653ba498093a3472e78211ea5db",
+      "derivedSha256": "a6e804a6b2c51a04016601d58d4a317a56c9c141a1bec95f845eacaaa147aa37",
+      "relativePath": "assets/strokes/kanjivg/svgs/03055.svg"
+    },
+    {
+      "kana": "し",
+      "unicodeHex": "03057",
+      "type": "hiragana",
+      "strokeCount": 1,
+      "sha256": "f5aae137cbd752963535a0724ad9675d15895940b3960eb730dec1f78274bfca",
+      "derivedSha256": "0f16e68c442d20896c42c416f2d01267aae83db9635a887c79f9ccad62bc9cd3",
+      "relativePath": "assets/strokes/kanjivg/svgs/03057.svg"
+    },
+    {
+      "kana": "す",
+      "unicodeHex": "03059",
+      "type": "hiragana",
+      "strokeCount": 2,
+      "sha256": "ed087b4ac03607fc999eada898b3c87df455036cbb8a73ccfade6da8fdbcbb71",
+      "derivedSha256": "e5f2d62107a4e9e5640493ebf60be64b233355a733e5b83aad923ff06b682ef7",
+      "relativePath": "assets/strokes/kanjivg/svgs/03059.svg"
+    },
+    {
+      "kana": "せ",
+      "unicodeHex": "0305b",
+      "type": "hiragana",
+      "strokeCount": 3,
+      "sha256": "f32432196b6c07bcee9b426d766f7826966aa980cbf9bce9553e34665dca0c47",
+      "derivedSha256": "bcd0ab24e43c586b5181687785dc2470ccab8bcc720be1902d0704056f4713fa",
+      "relativePath": "assets/strokes/kanjivg/svgs/0305b.svg"
+    },
+    {
+      "kana": "そ",
+      "unicodeHex": "0305d",
+      "type": "hiragana",
+      "strokeCount": 1,
+      "sha256": "10a406c3bd00a4c49974bf00a9dc773c7e7dfa6579063c516bc39fd5a6467338",
+      "derivedSha256": "ec70a1f6339233a47e6d9c6c81d8d414aa6b30830e7cd1ec970c3b0f48f46e5c",
+      "relativePath": "assets/strokes/kanjivg/svgs/0305d.svg"
+    },
+    {
+      "kana": "た",
+      "unicodeHex": "0305f",
+      "type": "hiragana",
+      "strokeCount": 4,
+      "sha256": "cacec2bd4118f3f6c3ae2978d895b081efdc6c9196fa91beab546ecebc2315fb",
+      "derivedSha256": "472226de46f0feeacdbd4791981b8b79fe2dcb8a111cbac02a8f0c8ce4194b16",
+      "relativePath": "assets/strokes/kanjivg/svgs/0305f.svg"
+    },
+    {
+      "kana": "ち",
+      "unicodeHex": "03061",
+      "type": "hiragana",
+      "strokeCount": 2,
+      "sha256": "2b5557a06674bce0cc8140930a945c4d17a840ef97354627c6daa1d13475d4b6",
+      "derivedSha256": "b31861be2534a2c949ef793cba1d9be85180da7d71c2212bf8c3d2ab5add0400",
+      "relativePath": "assets/strokes/kanjivg/svgs/03061.svg"
+    },
+    {
+      "kana": "つ",
+      "unicodeHex": "03064",
+      "type": "hiragana",
+      "strokeCount": 1,
+      "sha256": "5df14db33d17141d8a0bed6711ae2172fefeea5cf59d19815bbee3c7c640147d",
+      "derivedSha256": "3e33f46fda4c8a17ceb11a5d0d0ca45add8f0d209effc328c16c32f60a37c3bf",
+      "relativePath": "assets/strokes/kanjivg/svgs/03064.svg"
+    },
+    {
+      "kana": "て",
+      "unicodeHex": "03066",
+      "type": "hiragana",
+      "strokeCount": 1,
+      "sha256": "8c82e43f10b7479ffa6d38ea6dbde76652ef1fbc91aa5ed2883a1c230424b07b",
+      "derivedSha256": "2f2a0f770a93e6f2953c445394fd0d397482f8239a97f169035d6982a5ab387b",
+      "relativePath": "assets/strokes/kanjivg/svgs/03066.svg"
+    },
+    {
+      "kana": "と",
+      "unicodeHex": "03068",
+      "type": "hiragana",
+      "strokeCount": 2,
+      "sha256": "7a300dedb5bcdad7b54a248c4ca7eca6ca4e027a744b2083e560dc07b76f5b85",
+      "derivedSha256": "431df80cb879c29d22432c5b046259b7e2d875d66735bc2d1c77fe69d9098c2f",
+      "relativePath": "assets/strokes/kanjivg/svgs/03068.svg"
+    },
+    {
+      "kana": "な",
+      "unicodeHex": "0306a",
+      "type": "hiragana",
+      "strokeCount": 4,
+      "sha256": "1d86f569ce1627e27231db0537cf1ebe1c4a6d0a359add442d0ec141cf26dbad",
+      "derivedSha256": "da8952b165083feeef3ef4521867f762fe8d42fc8cf36747f5e4f87c6b2f6317",
+      "relativePath": "assets/strokes/kanjivg/svgs/0306a.svg"
+    },
+    {
+      "kana": "に",
+      "unicodeHex": "0306b",
+      "type": "hiragana",
+      "strokeCount": 3,
+      "sha256": "c7582cd0309b80826201eea391abd426d8fa44f2d35b2d5e649a1d4fbdfcbaae",
+      "derivedSha256": "ccb881bec995c37dcd8850a7d3eb132f63fbe1f0a602caead50e8f9c81837b0c",
+      "relativePath": "assets/strokes/kanjivg/svgs/0306b.svg"
+    },
+    {
+      "kana": "ぬ",
+      "unicodeHex": "0306c",
+      "type": "hiragana",
+      "strokeCount": 2,
+      "sha256": "6156f4b03d21fd26ba1d9b5c07135b5e5c1badb0f58714054e3e5928997b780e",
+      "derivedSha256": "205a33d9d57534cd1825fd1ee6016db76a9e6dd2a13db6a99a66bcce4a7448e6",
+      "relativePath": "assets/strokes/kanjivg/svgs/0306c.svg"
+    },
+    {
+      "kana": "ね",
+      "unicodeHex": "0306d",
+      "type": "hiragana",
+      "strokeCount": 2,
+      "sha256": "9e02a0fe50febb753c7e9c0880f07c9f61384c0057fb2dc814c96cb760379a6a",
+      "derivedSha256": "da502185a4c09d04fafadb63fb0fcc6329bfd8727a006e80a19173dfbd188687",
+      "relativePath": "assets/strokes/kanjivg/svgs/0306d.svg"
+    },
+    {
+      "kana": "の",
+      "unicodeHex": "0306e",
+      "type": "hiragana",
+      "strokeCount": 1,
+      "sha256": "85a190a35b6b8e4f79de6b313b468de8cdb8d1e3e13d404838f462f7888ad2c0",
+      "derivedSha256": "57b4f11c6159173874852b916ad5de2db2b9f0bbea74886ddac3d18bb1a91b66",
+      "relativePath": "assets/strokes/kanjivg/svgs/0306e.svg"
+    },
+    {
+      "kana": "は",
+      "unicodeHex": "0306f",
+      "type": "hiragana",
+      "strokeCount": 3,
+      "sha256": "e4866a56b1e47a46e544acb7c18d5c21fc56405e8e037668be8b299c6e1e763d",
+      "derivedSha256": "06123d265bb72a9cb098787468b2cf145167b4c4170b9fa18c91273d09d635cd",
+      "relativePath": "assets/strokes/kanjivg/svgs/0306f.svg"
+    },
+    {
+      "kana": "ひ",
+      "unicodeHex": "03072",
+      "type": "hiragana",
+      "strokeCount": 1,
+      "sha256": "971ad9d36adae9db86899cddeec4295cea33f9993e58d561e5532fe31f4d608c",
+      "derivedSha256": "9e164a56b19f3e2134c37446f489db4c78d08fee89b28611e998f07ed4ec0c05",
+      "relativePath": "assets/strokes/kanjivg/svgs/03072.svg"
+    },
+    {
+      "kana": "ふ",
+      "unicodeHex": "03075",
+      "type": "hiragana",
+      "strokeCount": 4,
+      "sha256": "060ce3d8e43475ca60ef3919cf401e75a4cd69654ec98b42088e759cba0365f9",
+      "derivedSha256": "8a7b436253a9b94b2d40c73120fb5e3acdde61f95dfe190c970c6d3b0fa356c0",
+      "relativePath": "assets/strokes/kanjivg/svgs/03075.svg"
+    },
+    {
+      "kana": "へ",
+      "unicodeHex": "03078",
+      "type": "hiragana",
+      "strokeCount": 1,
+      "sha256": "97e2ad2dfdf65715fcef590d7b6240519987b0056037bc27e0fe65d34c8e10ee",
+      "derivedSha256": "adb0a69f533b522a302a420c7c17ff3c4a121e046ca66db402176204130a95b5",
+      "relativePath": "assets/strokes/kanjivg/svgs/03078.svg"
+    },
+    {
+      "kana": "ほ",
+      "unicodeHex": "0307b",
+      "type": "hiragana",
+      "strokeCount": 4,
+      "sha256": "409d28469fcbef7d1884af3764a4a7b6822813ea11e233f16e4f008a57d4324c",
+      "derivedSha256": "027c35c1b046af1d39254d7327fbd3cfb678db0e2c0b925da6f3754f6d1c5c7c",
+      "relativePath": "assets/strokes/kanjivg/svgs/0307b.svg"
+    },
+    {
+      "kana": "ま",
+      "unicodeHex": "0307e",
+      "type": "hiragana",
+      "strokeCount": 3,
+      "sha256": "67a26b7a63eb72511999012cb54eaf82ab8295e50dc010eba00f7ad30ef5e912",
+      "derivedSha256": "337a69e03a308f1dfd827c4eaa41a19833161f52f57e6e77756a9eaab316b2ea",
+      "relativePath": "assets/strokes/kanjivg/svgs/0307e.svg"
+    },
+    {
+      "kana": "み",
+      "unicodeHex": "0307f",
+      "type": "hiragana",
+      "strokeCount": 2,
+      "sha256": "be6a88aa3983f5d1a4d2cd93d0d2c06506dcf09d5d183967a020b39a09841c19",
+      "derivedSha256": "ba79834550296a556cdad78b1d1aafd8a96970d92e439eeaeefff038d2be41ca",
+      "relativePath": "assets/strokes/kanjivg/svgs/0307f.svg"
+    },
+    {
+      "kana": "む",
+      "unicodeHex": "03080",
+      "type": "hiragana",
+      "strokeCount": 3,
+      "sha256": "d8dbf8e3e4b0e6483f23f1686a3f97c06fa751d04cc5c01e53e377ca82540d96",
+      "derivedSha256": "a83a474203409cf6c4d49c57d65fa5a3eaf5f96053844c32aa9f823b49de9915",
+      "relativePath": "assets/strokes/kanjivg/svgs/03080.svg"
+    },
+    {
+      "kana": "め",
+      "unicodeHex": "03081",
+      "type": "hiragana",
+      "strokeCount": 2,
+      "sha256": "c4d6568ee1f0f7429a2c35a85ab39d392f3d87f87f27158446e4859ad1d60008",
+      "derivedSha256": "5d5ea8528beb9661f3d28da56d335f410f96805c9547371d73e794f7cc24171c",
+      "relativePath": "assets/strokes/kanjivg/svgs/03081.svg"
+    },
+    {
+      "kana": "も",
+      "unicodeHex": "03082",
+      "type": "hiragana",
+      "strokeCount": 3,
+      "sha256": "e5a99b12fff1496715f11eb2a275a7721ec176089035cb0055e42074abfdc4e2",
+      "derivedSha256": "0d44be182b3140f444a56b6999816f3a8dee188150df2b3f17c0050c0f80ea51",
+      "relativePath": "assets/strokes/kanjivg/svgs/03082.svg"
+    },
+    {
+      "kana": "や",
+      "unicodeHex": "03084",
+      "type": "hiragana",
+      "strokeCount": 3,
+      "sha256": "36a404baafe4832bf065cac4174b32fcd7e2e03dc1cad4f8356b86d8974885e8",
+      "derivedSha256": "5596a718835e534545f7292d8ebf771837cf552fc05609730adc083722322a3a",
+      "relativePath": "assets/strokes/kanjivg/svgs/03084.svg"
+    },
+    {
+      "kana": "ゆ",
+      "unicodeHex": "03086",
+      "type": "hiragana",
+      "strokeCount": 2,
+      "sha256": "ef191769f548cf2027254d4b9d8875de2f577395f3404dad87fee1da0022c6f8",
+      "derivedSha256": "7c6b672d0d591ad2683babedb714f6965c9b6c49799f8cd808d4af5f3e12a1e7",
+      "relativePath": "assets/strokes/kanjivg/svgs/03086.svg"
+    },
+    {
+      "kana": "よ",
+      "unicodeHex": "03088",
+      "type": "hiragana",
+      "strokeCount": 2,
+      "sha256": "63d40e3870cfc3a45df727bd91a0701c038b1439ccb7893a9dd016ee668b7286",
+      "derivedSha256": "04f6100ab64402695ff2db5be87c5ce8f4506c99c8b4fb9873bdfe8d41d5987b",
+      "relativePath": "assets/strokes/kanjivg/svgs/03088.svg"
+    },
+    {
+      "kana": "ら",
+      "unicodeHex": "03089",
+      "type": "hiragana",
+      "strokeCount": 2,
+      "sha256": "b6a9627a57e2f93d41fa00f5b90a471db986102d1d4630186ff9745d2f13c719",
+      "derivedSha256": "723de04471460e7b110c7b14c787d4e6aacca2be8a806ea18e42573ac48e0b25",
+      "relativePath": "assets/strokes/kanjivg/svgs/03089.svg"
+    },
+    {
+      "kana": "り",
+      "unicodeHex": "0308a",
+      "type": "hiragana",
+      "strokeCount": 2,
+      "sha256": "4884e6b9eb7b49c58b421741803ea1fa2186b5e3025068073f881d401791e633",
+      "derivedSha256": "84e668e74b1691b056beb99aae397a41e5baab237f2845346b957ddc30f8b793",
+      "relativePath": "assets/strokes/kanjivg/svgs/0308a.svg"
+    },
+    {
+      "kana": "る",
+      "unicodeHex": "0308b",
+      "type": "hiragana",
+      "strokeCount": 1,
+      "sha256": "3b0208d49dc36f45b9666c46205795087730dfa68a7af6e03d724e4e368eebad",
+      "derivedSha256": "1551805b737ad3eb82741895c2b36ab4ba73ba68d589b9553ab642951bf55f4c",
+      "relativePath": "assets/strokes/kanjivg/svgs/0308b.svg"
+    },
+    {
+      "kana": "れ",
+      "unicodeHex": "0308c",
+      "type": "hiragana",
+      "strokeCount": 2,
+      "sha256": "a93be82abb8ef41403273fb631bdb2711b37b07658c6f2bbe9a4c4b3cc30f12f",
+      "derivedSha256": "83aa8dff68b5e5b1916e0b475d714c46fab7cb1e0854b05727dc7f198eb7185d",
+      "relativePath": "assets/strokes/kanjivg/svgs/0308c.svg"
+    },
+    {
+      "kana": "ろ",
+      "unicodeHex": "0308d",
+      "type": "hiragana",
+      "strokeCount": 1,
+      "sha256": "64a5727daa97a371852e28096ad5e07125a4a00e4459ef43a989563f15bc7736",
+      "derivedSha256": "130b528bcf3ff8aaa6085795da678355278f1035f7094902ae78d92d60d4ab91",
+      "relativePath": "assets/strokes/kanjivg/svgs/0308d.svg"
+    },
+    {
+      "kana": "わ",
+      "unicodeHex": "0308f",
+      "type": "hiragana",
+      "strokeCount": 2,
+      "sha256": "090f523c36076c0b819b3897dec5cdf5967a6569a9a76bd591d1ee0ad67c9d40",
+      "derivedSha256": "8deb17ef1338a5537dd339b2a8d3048150b87a9b905d2a1195c4584e54c8dd6f",
+      "relativePath": "assets/strokes/kanjivg/svgs/0308f.svg"
+    },
+    {
+      "kana": "を",
+      "unicodeHex": "03092",
+      "type": "hiragana",
+      "strokeCount": 3,
+      "sha256": "fe468e6b465a4531276bf16ef579f5921f3b31d8dc74f145c797a1bc37521d1b",
+      "derivedSha256": "aaef3f05328a41ccf876f9316cff53781296bf2b48728ced6ef4d8787384426d",
+      "relativePath": "assets/strokes/kanjivg/svgs/03092.svg"
+    },
+    {
+      "kana": "ん",
+      "unicodeHex": "03093",
+      "type": "hiragana",
+      "strokeCount": 1,
+      "sha256": "f38abbba5be2567e8cb36c0417727f1fd368ac3c90764471c09856b0057a66c3",
+      "derivedSha256": "f9d9236f9407e71a59a3aeabd3a145e6a19f57fb1f5ce38e901335401e980bcc",
+      "relativePath": "assets/strokes/kanjivg/svgs/03093.svg"
+    },
+    {
+      "kana": "ア",
+      "unicodeHex": "030a2",
+      "type": "katakana",
+      "strokeCount": 2,
+      "sha256": "f7dfe4a6af4c4622b611b5b1e92005fe3356c808dbb44ea0e877e02e46f6ee73",
+      "derivedSha256": "49650c888ffbfa2422770dd9a086fa6ad55585cc96bcc429aa337ee23bc2ab68",
+      "relativePath": "assets/strokes/kanjivg/svgs/030a2.svg"
+    },
+    {
+      "kana": "イ",
+      "unicodeHex": "030a4",
+      "type": "katakana",
+      "strokeCount": 2,
+      "sha256": "4b4f6d1b99e37559893e291713eccf05f7a3cbb2daa3273a856de29b839042e6",
+      "derivedSha256": "c33f712391ccb64419d18adb73614b84230bb1617e346376547f1075ee8b9dd7",
+      "relativePath": "assets/strokes/kanjivg/svgs/030a4.svg"
+    },
+    {
+      "kana": "ウ",
+      "unicodeHex": "030a6",
+      "type": "katakana",
+      "strokeCount": 3,
+      "sha256": "3e166f9fe86da6edd06aead4bd8c0f43a33f8195f83047c9aa2182eb9f05feb3",
+      "derivedSha256": "5f993460346e98a1238fbd8f871a6270df2f46d084406b16540207c822deef36",
+      "relativePath": "assets/strokes/kanjivg/svgs/030a6.svg"
+    },
+    {
+      "kana": "エ",
+      "unicodeHex": "030a8",
+      "type": "katakana",
+      "strokeCount": 3,
+      "sha256": "639c0194da2e36e82ef30409f367d52433a1ed4692936ec9dbd4d9b7f3aed4c9",
+      "derivedSha256": "95eb337cad7ab1e23c72127076d92e06427497d75d62cd40397bc41ac6eb1afd",
+      "relativePath": "assets/strokes/kanjivg/svgs/030a8.svg"
+    },
+    {
+      "kana": "オ",
+      "unicodeHex": "030aa",
+      "type": "katakana",
+      "strokeCount": 3,
+      "sha256": "6a26eb24121f4d6ff6192067925a40c842360949a6a72ae6bc3dd876cd802f1e",
+      "derivedSha256": "33b057347986b1a55faaba086487b01406aed57e13e34eb1a2cb77175a9ffb17",
+      "relativePath": "assets/strokes/kanjivg/svgs/030aa.svg"
+    },
+    {
+      "kana": "カ",
+      "unicodeHex": "030ab",
+      "type": "katakana",
+      "strokeCount": 2,
+      "sha256": "179d16fc65b0db69f691f5efb5da26c641449277d0d67e4ddd08dbb84b1afce6",
+      "derivedSha256": "97b0c8161e75eaae03654501cc4046f81e8589c616e2f867a26d7622865b7898",
+      "relativePath": "assets/strokes/kanjivg/svgs/030ab.svg"
+    },
+    {
+      "kana": "キ",
+      "unicodeHex": "030ad",
+      "type": "katakana",
+      "strokeCount": 3,
+      "sha256": "bc7956fc043fa06b1fa2eb7312896c8441d600bc724e709362faf7b67705c2b7",
+      "derivedSha256": "d7d9be10eca043ae57c36a09669e2d68eb14cd5c4f52b9d16650cbf68c6ca109",
+      "relativePath": "assets/strokes/kanjivg/svgs/030ad.svg"
+    },
+    {
+      "kana": "ク",
+      "unicodeHex": "030af",
+      "type": "katakana",
+      "strokeCount": 2,
+      "sha256": "b4a0abdf5423b32d642c286ed33cb8f91e1ca788e0695913814e80765d058d52",
+      "derivedSha256": "d5f065cc95da0b032c1f8913b21a778686fa9b58a1900037fbb5eaf2fbec58dd",
+      "relativePath": "assets/strokes/kanjivg/svgs/030af.svg"
+    },
+    {
+      "kana": "ケ",
+      "unicodeHex": "030b1",
+      "type": "katakana",
+      "strokeCount": 3,
+      "sha256": "43334e1e96016c2aa045cfe468c1fe6e720330b23b837c7f786c23b2b455a1a8",
+      "derivedSha256": "6d98383e2b8db89dedc345ee0030de134d16f796ec6a7dccfc84d592ca23a4c7",
+      "relativePath": "assets/strokes/kanjivg/svgs/030b1.svg"
+    },
+    {
+      "kana": "コ",
+      "unicodeHex": "030b3",
+      "type": "katakana",
+      "strokeCount": 2,
+      "sha256": "0f366054dfa2bdaa80defb0418f0e3def2a7c286e7279904e6a5a3578e76a7fc",
+      "derivedSha256": "9df573d77bf5b9b8060da2cd42ec98a5e95ad8c3b836dc828612c55f3703f178",
+      "relativePath": "assets/strokes/kanjivg/svgs/030b3.svg"
+    },
+    {
+      "kana": "サ",
+      "unicodeHex": "030b5",
+      "type": "katakana",
+      "strokeCount": 3,
+      "sha256": "6849ccaa3f91530f5d8bb33e994511a3851b584ca1d94df770051533ba328be1",
+      "derivedSha256": "7b96fbba6316256a90f8f0c86ee28d62f13fcec9771d6c869d0e762e99748f29",
+      "relativePath": "assets/strokes/kanjivg/svgs/030b5.svg"
+    },
+    {
+      "kana": "シ",
+      "unicodeHex": "030b7",
+      "type": "katakana",
+      "strokeCount": 3,
+      "sha256": "777a0eef4d858337a43e30a78ee09f265080cb3f33975b6e23148849027b1769",
+      "derivedSha256": "6731e8c842244c80e081e5129f85ec559ae3eb1d7e9f065e5ed154b4512eaf38",
+      "relativePath": "assets/strokes/kanjivg/svgs/030b7.svg"
+    },
+    {
+      "kana": "ス",
+      "unicodeHex": "030b9",
+      "type": "katakana",
+      "strokeCount": 2,
+      "sha256": "2facf6236f57fb23d13b8e58591eef9b3f5a87bc91a5b46f7b2a4148f041445b",
+      "derivedSha256": "4a23de0c14e0f284508b62009cdb159e7c550ef9e63ca946e548a2e4e28e4bbb",
+      "relativePath": "assets/strokes/kanjivg/svgs/030b9.svg"
+    },
+    {
+      "kana": "セ",
+      "unicodeHex": "030bb",
+      "type": "katakana",
+      "strokeCount": 2,
+      "sha256": "bd54af254ca5b1f85df58fd7bd054bcb52dd77a50a08e80db75a5c01b4aef4f1",
+      "derivedSha256": "a6f8c1a39a64e5d82d208b85c03f9526e84eb5bfc6589690b65893178cde50b9",
+      "relativePath": "assets/strokes/kanjivg/svgs/030bb.svg"
+    },
+    {
+      "kana": "ソ",
+      "unicodeHex": "030bd",
+      "type": "katakana",
+      "strokeCount": 2,
+      "sha256": "f225b489929dc7483b07b7cc8f6138c02d41afda88f693ece9119b8ccb84c13e",
+      "derivedSha256": "3f7fddc7ca451296f49e022518643b15bee2b4acec1e4911ef5941373ce33dcd",
+      "relativePath": "assets/strokes/kanjivg/svgs/030bd.svg"
+    },
+    {
+      "kana": "タ",
+      "unicodeHex": "030bf",
+      "type": "katakana",
+      "strokeCount": 3,
+      "sha256": "be5768ceb910a36dda67906f7380c861d94395ad4738bbafe5ac2b6e381319d1",
+      "derivedSha256": "493ee549e59e6bffed1bcbef03577fe95128646c74f3c5fb61e3aef20973f05a",
+      "relativePath": "assets/strokes/kanjivg/svgs/030bf.svg"
+    },
+    {
+      "kana": "チ",
+      "unicodeHex": "030c1",
+      "type": "katakana",
+      "strokeCount": 3,
+      "sha256": "dffb0a69dd17e7492698fee6c0efafb7f6a910f3f94ed27764a6c5e2c588ee30",
+      "derivedSha256": "7bd203733f13ebff05a7793fc252c495384671c730e8f3f7f1f9b5729d2d5b36",
+      "relativePath": "assets/strokes/kanjivg/svgs/030c1.svg"
+    },
+    {
+      "kana": "ツ",
+      "unicodeHex": "030c4",
+      "type": "katakana",
+      "strokeCount": 3,
+      "sha256": "161c7a7be52dc62a9db1d99002a827e4c71a2ff9272c969ecb60995c1044a9fc",
+      "derivedSha256": "2731052a754fcb11b3ccecc925159278ab9f94cf59c4d9aed75286dfff180b02",
+      "relativePath": "assets/strokes/kanjivg/svgs/030c4.svg"
+    },
+    {
+      "kana": "テ",
+      "unicodeHex": "030c6",
+      "type": "katakana",
+      "strokeCount": 3,
+      "sha256": "539a4cbd57ad96d14090234e2d7a22086784cc21a54492f41bf7821f5ca95022",
+      "derivedSha256": "60e4fcdfa13f4d2e8e0dbc634a7b8531c3d48595238b0c9ecca29bf6c1e82175",
+      "relativePath": "assets/strokes/kanjivg/svgs/030c6.svg"
+    },
+    {
+      "kana": "ト",
+      "unicodeHex": "030c8",
+      "type": "katakana",
+      "strokeCount": 2,
+      "sha256": "390feff352209925ca9df574561e7867855bdb2256677030b845dd609c9c4f93",
+      "derivedSha256": "e1dd179c615a1a58bad22cb0313458e76c1261f1be7ceb201b1eabe8d72e1f0d",
+      "relativePath": "assets/strokes/kanjivg/svgs/030c8.svg"
+    },
+    {
+      "kana": "ナ",
+      "unicodeHex": "030ca",
+      "type": "katakana",
+      "strokeCount": 2,
+      "sha256": "842bc219e8bd86d3fcce2596cbb229fc3f9b4c45fd0f22260efc32ca26105e72",
+      "derivedSha256": "abfed55a7cb1d181aae735b5bb3cd2d2e2a1c64b17c32ec0c7111022bf624e73",
+      "relativePath": "assets/strokes/kanjivg/svgs/030ca.svg"
+    },
+    {
+      "kana": "ニ",
+      "unicodeHex": "030cb",
+      "type": "katakana",
+      "strokeCount": 2,
+      "sha256": "150810f2c90970b7e432d4b75da4bb1cc83bce08dd20e02bf1a534da00af605a",
+      "derivedSha256": "15c766c53293f6d1f31ceeadf00d59856ea2be7531cf030adeedf06d6a9cf01d",
+      "relativePath": "assets/strokes/kanjivg/svgs/030cb.svg"
+    },
+    {
+      "kana": "ヌ",
+      "unicodeHex": "030cc",
+      "type": "katakana",
+      "strokeCount": 2,
+      "sha256": "15cb49d3112264fa744549e51afa45537f9782ab4c980adba5593e544de4ecf0",
+      "derivedSha256": "64524239cc2c68008f54649105394666e447b20088c4cd7c6efd7f2e83db5acc",
+      "relativePath": "assets/strokes/kanjivg/svgs/030cc.svg"
+    },
+    {
+      "kana": "ネ",
+      "unicodeHex": "030cd",
+      "type": "katakana",
+      "strokeCount": 4,
+      "sha256": "3607ca36dea181a59100d0d9b2591f5539b7d75b1acb84364843d5c6e9f11ebd",
+      "derivedSha256": "4190e9a82510f3525e5486dcea5589913a5185a54e77b749f7f1f4f3b4f84ecc",
+      "relativePath": "assets/strokes/kanjivg/svgs/030cd.svg"
+    },
+    {
+      "kana": "ノ",
+      "unicodeHex": "030ce",
+      "type": "katakana",
+      "strokeCount": 1,
+      "sha256": "ae39d6040adfbbeb5db4f822dde0cc11b7e66c150282f8abbeb940b5dbf6a03b",
+      "derivedSha256": "2a4191e8e1caae49844d9579ef10f0ff690870c9df9904dbcc34c33966e7b321",
+      "relativePath": "assets/strokes/kanjivg/svgs/030ce.svg"
+    },
+    {
+      "kana": "ハ",
+      "unicodeHex": "030cf",
+      "type": "katakana",
+      "strokeCount": 2,
+      "sha256": "816e69c07fb4d5a2d0cc66758c2c9c59d4c27c3a13c96057cd417bb9840e119a",
+      "derivedSha256": "35fea8f57169be0aa235596f727c50b9b9bfedcdacaca76962663ce471d7323d",
+      "relativePath": "assets/strokes/kanjivg/svgs/030cf.svg"
+    },
+    {
+      "kana": "ヒ",
+      "unicodeHex": "030d2",
+      "type": "katakana",
+      "strokeCount": 2,
+      "sha256": "58b7eddec372f7ae621ff65a2fa0075857f658e084d6d95b8a261c6a88ec0bd8",
+      "derivedSha256": "53da710cfac17fb748f23966ce688ec05126091477b938d4a0b2c56139b193ac",
+      "relativePath": "assets/strokes/kanjivg/svgs/030d2.svg"
+    },
+    {
+      "kana": "フ",
+      "unicodeHex": "030d5",
+      "type": "katakana",
+      "strokeCount": 1,
+      "sha256": "1aa669f5ba4c3a795d62ce1ec41444d06206bd29f61bf5be70e7ddaa80dd930a",
+      "derivedSha256": "2bfaf2e769b95ebef17ad25bb02c2854863fdea6c1a6fefac9a88e4650d01283",
+      "relativePath": "assets/strokes/kanjivg/svgs/030d5.svg"
+    },
+    {
+      "kana": "ヘ",
+      "unicodeHex": "030d8",
+      "type": "katakana",
+      "strokeCount": 1,
+      "sha256": "baab8c06699c0aa4774f1b90bc971f7f6034ec460437596c5a6e496ade458e46",
+      "derivedSha256": "6a8b47bfd5b66f470e0e77c949906d5af16754e751ae94940fd5b63e928a5cc3",
+      "relativePath": "assets/strokes/kanjivg/svgs/030d8.svg"
+    },
+    {
+      "kana": "ホ",
+      "unicodeHex": "030db",
+      "type": "katakana",
+      "strokeCount": 4,
+      "sha256": "7e1e9e1073b81cf5ad9c10cad0f10b465d5e608c8294ebc25e9dd11d4eed6a96",
+      "derivedSha256": "2590d55d7a3497b61660b0af83fe30b69f94dd42d1d6479af3ebf5c5d57d66ca",
+      "relativePath": "assets/strokes/kanjivg/svgs/030db.svg"
+    },
+    {
+      "kana": "マ",
+      "unicodeHex": "030de",
+      "type": "katakana",
+      "strokeCount": 2,
+      "sha256": "a32affa8337fc8315588ee800603a6594c325f9080dbde7887d47ee5d4cf34a4",
+      "derivedSha256": "21e5f74c54629d458ee10b88d740cee68aedd047c3e13405af50aaf14c11c424",
+      "relativePath": "assets/strokes/kanjivg/svgs/030de.svg"
+    },
+    {
+      "kana": "ミ",
+      "unicodeHex": "030df",
+      "type": "katakana",
+      "strokeCount": 3,
+      "sha256": "358cdedf0fb052b35c22d35bdde8f004cadbd9b4e230b48143bc811b53056397",
+      "derivedSha256": "44e145683fb966fcd8b0cc80e67f32a55c8139e5a066b4e58581b0b6b692395f",
+      "relativePath": "assets/strokes/kanjivg/svgs/030df.svg"
+    },
+    {
+      "kana": "ム",
+      "unicodeHex": "030e0",
+      "type": "katakana",
+      "strokeCount": 2,
+      "sha256": "7aa8ecfcb8c309f8ea867787825979974fb810ea5ce5271dd0374455d7ad2f79",
+      "derivedSha256": "343c77fabf6ec9bca6fcc384768fedef117c4b6527be06952d77d0f7c055bf97",
+      "relativePath": "assets/strokes/kanjivg/svgs/030e0.svg"
+    },
+    {
+      "kana": "メ",
+      "unicodeHex": "030e1",
+      "type": "katakana",
+      "strokeCount": 2,
+      "sha256": "c2e0dd96e95b558a5c6004163c43f75023ea07f8b6f6263d068bb30ef860f166",
+      "derivedSha256": "ec2526138712513d1867e063782b2db918002af9285eaf8bc971bc62c5ed61a4",
+      "relativePath": "assets/strokes/kanjivg/svgs/030e1.svg"
+    },
+    {
+      "kana": "モ",
+      "unicodeHex": "030e2",
+      "type": "katakana",
+      "strokeCount": 3,
+      "sha256": "550500b1e204fe6d625e73799b3ef3f16a4014126f33d70d947fcb9c78eeeaf4",
+      "derivedSha256": "90351b30d4fc553940558333f91f9f7ae8ec0eda0da1d1ff98c6a43df6846d4f",
+      "relativePath": "assets/strokes/kanjivg/svgs/030e2.svg"
+    },
+    {
+      "kana": "ヤ",
+      "unicodeHex": "030e4",
+      "type": "katakana",
+      "strokeCount": 2,
+      "sha256": "d843888e471d9312d8e396943475d5ff7c235a16f488f83820be9024122491d4",
+      "derivedSha256": "83d36e515b64cdb52f8aaa33a8871d4da251571cc6619559b2d1822954d3ff14",
+      "relativePath": "assets/strokes/kanjivg/svgs/030e4.svg"
+    },
+    {
+      "kana": "ユ",
+      "unicodeHex": "030e6",
+      "type": "katakana",
+      "strokeCount": 2,
+      "sha256": "4cb44f6fdc053e0847d6148c5fd43c0fa32358c60081631313c0f0753d17a3a4",
+      "derivedSha256": "ab085e2d306bfe3c998e008dcd174d4e32063b2419db51bfae5dfe5e89cad506",
+      "relativePath": "assets/strokes/kanjivg/svgs/030e6.svg"
+    },
+    {
+      "kana": "ヨ",
+      "unicodeHex": "030e8",
+      "type": "katakana",
+      "strokeCount": 3,
+      "sha256": "5b82d555778c5b0d3d4eda5a453c09f7f1c0be687986003b49ab3e33d8fb4b88",
+      "derivedSha256": "7979ecd2d193553bb88fcd207756bff56f5cb33f9cd705716b91fd548cb97ee3",
+      "relativePath": "assets/strokes/kanjivg/svgs/030e8.svg"
+    },
+    {
+      "kana": "ラ",
+      "unicodeHex": "030e9",
+      "type": "katakana",
+      "strokeCount": 2,
+      "sha256": "ee11d9622dee5ed32bd8d6c4ca1ba4dd77852475f694c3cb9e5d7ec0d72298f4",
+      "derivedSha256": "2cc6ff1da32c5f02c399d75fd59ef4cec6a8746ea89ea1df97df027f1c7aa35e",
+      "relativePath": "assets/strokes/kanjivg/svgs/030e9.svg"
+    },
+    {
+      "kana": "リ",
+      "unicodeHex": "030ea",
+      "type": "katakana",
+      "strokeCount": 2,
+      "sha256": "2958cc8c5ee1cd5289ee82cfb33b1b6842c2d2a7afb4e54158dc269ad6d52138",
+      "derivedSha256": "6e3990a7b1741834055c845ef7e3fd66b52e8038fbcb151f06b2d871ae83b431",
+      "relativePath": "assets/strokes/kanjivg/svgs/030ea.svg"
+    },
+    {
+      "kana": "ル",
+      "unicodeHex": "030eb",
+      "type": "katakana",
+      "strokeCount": 2,
+      "sha256": "bd5b120af6debd4feaa0a0d4fe46955f1f1f94dd7e3d64fe3b69c13fc4bdca3a",
+      "derivedSha256": "d1a0bb95b39ad91395b267d9fd4aea8fd245a8e431f64f7b279830a9b0596f97",
+      "relativePath": "assets/strokes/kanjivg/svgs/030eb.svg"
+    },
+    {
+      "kana": "レ",
+      "unicodeHex": "030ec",
+      "type": "katakana",
+      "strokeCount": 1,
+      "sha256": "8a61e26d9b462aa669a058d15640dd72aa19ceafc9bcb7fc56e4f4e52e6baec0",
+      "derivedSha256": "1ccca0c27f52c653146f5555459363ff38bbceaffd3c56ec5ae8ab4cdd3c102b",
+      "relativePath": "assets/strokes/kanjivg/svgs/030ec.svg"
+    },
+    {
+      "kana": "ロ",
+      "unicodeHex": "030ed",
+      "type": "katakana",
+      "strokeCount": 3,
+      "sha256": "8eeeeed120e9f7d816353eff6af991e04162f6cb38106b855d4454cd640a772a",
+      "derivedSha256": "f43eece54271609e6da5a6a0921f338a7f0ab9684e8fbe2164400fe2c5120ab3",
+      "relativePath": "assets/strokes/kanjivg/svgs/030ed.svg"
+    },
+    {
+      "kana": "ワ",
+      "unicodeHex": "030ef",
+      "type": "katakana",
+      "strokeCount": 2,
+      "sha256": "2f41b88f39b92d0959a3c96ebc7093c6254ff27e96890e8c7de7adf9766556ab",
+      "derivedSha256": "29f7ffb1dcb89e7b7517d1e1aae7737ae1dcf39e6ec72fca1b7a0c7e5ffe0dfe",
+      "relativePath": "assets/strokes/kanjivg/svgs/030ef.svg"
+    },
+    {
+      "kana": "ヲ",
+      "unicodeHex": "030f2",
+      "type": "katakana",
+      "strokeCount": 3,
+      "sha256": "14f0310c562007fc04e13a655cc9267698904273754c5ecff3cb81eeeee9dbd2",
+      "derivedSha256": "c66ba06497db51171b0c5f6c448ef9a415ba8de2a90f67213b7272411f4f678c",
+      "relativePath": "assets/strokes/kanjivg/svgs/030f2.svg"
+    },
+    {
+      "kana": "ン",
+      "unicodeHex": "030f3",
+      "type": "katakana",
+      "strokeCount": 2,
+      "sha256": "0e6ea9722247514cc5068ac2b409882c6e47ccc12530e69da680246f72884229",
+      "derivedSha256": "efa1c382e4bd3a9b7c054b0168df0455c65b8dc08abab4f03c960c6888c74448",
+      "relativePath": "assets/strokes/kanjivg/svgs/030f3.svg"
+    }
+  ]
+}

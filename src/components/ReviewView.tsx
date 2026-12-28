@@ -49,6 +49,15 @@ export function ReviewView({
   const [selectedKanaDetail, setSelectedKanaDetail] = useState<KanaItem | null>(null);
   const [confirmModalKana, setConfirmModalKana] = useState<KanaItem | null>(null);
 
+  useEffect(() => {
+    if (!confirmModalKana) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setConfirmModalKana(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [confirmModalKana]);
+
   const wrongList = allKana.filter((k) => progress.wrongKanaIds.includes(k.id));
   const dueList = getDueReviewItems(allKana, progress).filter(
     (k) => getKanaStatus(progress, k.id) === 'due'
@@ -185,7 +194,15 @@ export function ReviewView({
             return (
               <div
                 key={item.id}
+                role="button"
+                tabIndex={0}
                 onClick={() => onStartStudyKana(item)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    onStartStudyKana(item);
+                  }
+                }}
                 className="bg-[color:var(--paper-bg)] rounded-2xl p-5 border border-[color:var(--paper-85)] hover:border-[color:var(--moss-50)] shadow-xs hover:shadow-md transition-all cursor-pointer flex flex-col justify-between gap-4 group"
               >
                 <div className="flex items-center justify-between">
@@ -300,9 +317,18 @@ export function ReviewView({
 
       {/* Confirmation Modal */}
       {confirmModalKana && (
-        <div className="fixed inset-0 bg-black/40 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-          <div className="bg-[color:var(--paper-bg)] rounded-3xl p-6 max-w-sm w-full border border-[color:var(--paper-85)] shadow-xl space-y-4">
-            <h3 className="text-lg font-display font-bold text-[color:var(--ink-24)]">{t('study.removeFromReview')}?</h3>
+        <div
+          className="fixed inset-0 bg-black/40 backdrop-blur-xs z-50 flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="review-confirm-modal-title"
+          onClick={() => setConfirmModalKana(null)}
+        >
+          <div
+            className="bg-[color:var(--paper-bg)] rounded-3xl p-6 max-w-sm w-full border border-[color:var(--paper-85)] shadow-xl space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h3 id="review-confirm-modal-title" className="text-lg font-display font-bold text-[color:var(--ink-24)]">{t('study.removeFromReview')}?</h3>
             <p className="text-xs text-[color:var(--ink-50)]">
               {confirmModalKana.kana} ({confirmModalKana.romaji})
             </p>

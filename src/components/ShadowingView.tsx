@@ -30,11 +30,16 @@ type Step = 1 | 2 | 3 | 4 | 5;
 // 沒有音檔時，瀏覽器語音也用同一個速度。
 const SLOW_RATE = 0.7;
 
-export function ShadowingView() {
+export interface ShadowingViewProps {
+  onBackToLesson?: () => void;
+  sourceLessonTitle?: string;
+}
+
+export function ShadowingView({ onBackToLesson, sourceLessonTitle }: ShadowingViewProps = {}) {
   const { t, language } = useI18n();
   const [progress, setProgress] = useState<ShadowingProgress>(() => getShadowingProgress());
   const [filterTodayOnly, setFilterTodayOnly] = useState<boolean>(() => {
-    if (typeof window !== 'undefined') {
+    if (typeof window !== 'undefined' && typeof sessionStorage !== 'undefined') {
       const flag = sessionStorage.getItem('shadowing-open-today');
       if (flag === '1') {
         sessionStorage.removeItem('shadowing-open-today');
@@ -72,10 +77,37 @@ export function ShadowingView() {
   const [isSpeakingTts, setIsSpeakingTts] = useState<boolean>(false);
   const [micError, setMicError] = useState<string | null>(null);
 
+  const isMountedRef = useRef<boolean>(true);
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
+  const streamRef = useRef<MediaStream | null>(null);
+  const userAudioUrlRef = useRef<string | null>(null);
   const audioChunksRef = useRef<Blob[]>([]);
   const userAudioPlayerRef = useRef<HTMLAudioElement | null>(null);
   const jaVoiceRef = useRef<SpeechSynthesisVoice | null>(null);
+
+  const revokeUserAudioUrl = () => {
+    if (userAudioUrlRef.current) {
+      try {
+        URL.revokeObjectURL(userAudioUrlRef.current);
+      } catch (e) {
+        console.warn('Failed to revoke audio Object URL:', e);
+      }
+      userAudioUrlRef.current = null;
+    }
+  };
+
+  useEffect(() => {
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+      stopAllAudio();
+      revokeUserAudioUrl();
+      if (streamRef.current) {
+        streamRef.current.getTracks().forEach((t) => t.stop());
+        streamRef.current = null;
+      }
+    };
+  }, []);
 
   useEffect(() => {
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
@@ -165,9 +197,15 @@ export function ShadowingView() {
 
   const startRecording = async () => {
     stopAllAudio();
+    revokeUserAudioUrl();
     setMicError(null);
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      if (!isMountedRef.current) {
+        stream.getTracks().forEach((track) => track.stop());
+        return;
+      }
+      streamRef.current = stream;
       audioChunksRef.current = [];
       const recorder = new MediaRecorder(stream);
       mediaRecorderRef.current = recorder;
@@ -177,10 +215,13 @@ export function ShadowingView() {
       };
 
       recorder.onstop = () => {
+        revokeUserAudioUrl();
         const blob = new Blob(audioChunksRef.current, { type: 'audio/webm' });
         const url = URL.createObjectURL(blob);
+        userAudioUrlRef.current = url;
         setUserAudioUrl(url);
         stream.getTracks().forEach((track) => track.stop());
+        streamRef.current = null;
       };
 
       recorder.start();
@@ -196,6 +237,9 @@ export function ShadowingView() {
     if (mediaRecorderRef.current && mediaRecorderRef.current.state === 'recording') {
       mediaRecorderRef.current.stop();
       setIsRecording(false);
+    }
+    if (streamRef.current) {
+      streamRef.current.getTracks().forEach((track) => track.stop());
     }
   };
 
@@ -246,6 +290,7 @@ export function ShadowingView() {
 
   const goTo = (idx: number) => {
     stopAllAudio();
+    revokeUserAudioUrl();
     setCurrentIndex(idx);
     setUserAudioUrl(null);
     setStep(1);
@@ -262,6 +307,24 @@ export function ShadowingView() {
 
   return (
     <div className="space-y-6">
+      {onBackToLesson && (
+        <div className="flex items-center justify-between p-3.5 rounded-2xl bg-[color:var(--moss-95)] border border-[color:var(--moss-50)] text-xs">
+          <div className="flex items-center gap-2">
+            <span className="font-bold text-[color:var(--moss-50)]">{t('nav.shadowing')}</span>
+            {sourceLessonTitle && (
+              <span className="text-[color:var(--ink-40)]">{sourceLessonTitle}</span>
+            )}
+          </div>
+          <button
+            onClick={onBackToLesson}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-bold text-[color:var(--paper-95)] bg-[color:var(--moss-50)] hover:bg-[color:var(--moss-43)] transition-colors cursor-pointer"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>{sourceLessonTitle ? `${t('writing.backToLessonPrefix')}${sourceLessonTitle}` : t('writing.backToLessonFallback')}</span>
+          </button>
+        </div>
+      )}
+
       {/* Header */}
       <div className="bg-[color:var(--paper-bg)] p-6 rounded-3xl border border-[color:var(--paper-85)] shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="space-y-1">
@@ -269,10 +332,10 @@ export function ShadowingView() {
             <Headphones className="w-3.5 h-3.5" />
             {t('nav.shadowing')}
           </div>
-          <h2 className="text-xl sm:text-2xl font-display font-bold text-[color:var(--ink-24)]">
+          <h2 className="text-[length:var(--text-h2)] font-display font-bold text-[color:var(--ink-24)]">
             {t('shadowing.title')}
           </h2>
-          <p className="text-xs text-[color:var(--ink-50)]">
+          <p className="text-[length:var(--text-body)] text-[color:var(--ink-50)]">
             {t('shadowing.subtitle')}
           </p>
         </div>
@@ -391,7 +454,7 @@ export function ShadowingView() {
 
         {/* Sentence Display Area */}
         <div className="space-y-4 text-center py-6 border-y border-[color:var(--paper-92)] bg-[color:var(--paper-bg)]/50 rounded-2xl">
-          <div className="text-2xl sm:text-3xl font-extrabold text-[color:var(--ink-24)] tracking-wide leading-relaxed min-h-[3rem] flex items-center justify-center">
+          <div data-testid="shadowing-sentence" className="text-[length:var(--text-ja-example)] font-extrabold text-[color:var(--ink-24)] tracking-wide leading-relaxed min-h-[3rem] flex items-center justify-center">
             {hideJapanese ? (
               <span className="text-[color:var(--ink-50)] font-mono tracking-widest select-none">
                 •••• ••••••••
@@ -406,11 +469,11 @@ export function ShadowingView() {
             </div>
           )}
           {!hideRomaji && (
-            <div className="text-xs font-medium text-[color:var(--ink-62)] font-mono">
+            <div data-testid="shadowing-romaji" className="text-[length:var(--text-romaji)] font-medium text-[color:var(--ink-62)] font-mono">
               {currentSentence.romaji}
             </div>
           )}
-          <div className="text-base font-bold text-[color:var(--moss-50)]">
+          <div className="text-[length:var(--text-body)] font-bold text-[color:var(--moss-50)]">
             {getShadowingText(currentSentence.meaning, language)}
           </div>
         </div>
@@ -606,6 +669,7 @@ export function ShadowingView() {
           </button>
         </div>
       </div>
+
     </div>
   );
 }

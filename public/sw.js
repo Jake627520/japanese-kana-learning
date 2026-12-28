@@ -26,7 +26,7 @@
 // 改版且需要清掉舊快取時把版本號 +1。舊快取會在 activate 整批刪除——
 // 之前這個數字從沒動過，所以清理邏輯從沒真正跑過，每次部署的舊 hash
 // 資產都永久留著。
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CACHE = `kana-${VERSION}`;
 const ENTRY = '/japanese-kana-learning/';
 

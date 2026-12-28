@@ -45,7 +45,7 @@ Vocabulary and full sentences share the exact same voice persona across all modu
 
 #### 3. Writing Practice with Intentional Self-Evaluation
 
-- Complete **stroke order diagrams** for all 46 basic Hiragana (stroke count + per-stroke direction cues).
+- **Stroke-order diagrams** for 92 basic kana (46 Hiragana and 46 Katakana), drawn from KanjiVG SVGs (CC BY-SA 3.0), with stroke count and per-stroke direction cues.
 - Canvas handwriting area with toggleable **tracing mode** and **blind-recall mode**.
 - Crosshair guidelines to assist character proportion and balance.
 - **No algorithmic stroke grading**: Automated handwriting score algorithms produce high false-positive/false-negative rates on kana. Inaccurate feedback is more damaging than no score. Learners calibrate by comparing their input directly with standard reference glyphs.
@@ -106,7 +106,11 @@ The app is available in 繁體中文, 简体中文, English, 한국어, Español
 
 #### 12. Visual Themes
 
-Four color themes: 原版・和紙 (the original washi-paper look), 藍染 (indigo), 桜餅 (sakura pink; it also loads the rounded M PLUS Rounded 1c font from Google Fonts), and 夜学 (dark). Switch with the 風格 / Theme menu (palette icon) next to the language selector. The choice is saved in this browser only and is not part of backups. A link ending in `?theme=aizome`, `?theme=sakura`, or `?theme=yagaku` opens the app in that theme. Theme names are shown in their Chinese/Japanese form in every UI language.
+Four color themes: 原版・和紙 (the original washi-paper look), 藍染 (indigo), 桜餅 (sakura pink; it uses the locally bundled rounded M PLUS Rounded 1c font), and 夜学 (dark). Switch with the Theme menu (palette icon) next to the language selector. The menu label is localized for the current UI language (`header.themeLabel`), for example Theme in English, 風格 in Traditional Chinese, and テーマ in Japanese. The choice is saved in this browser only and is not part of backups. A link ending in `?theme=aizome`, `?theme=sakura`, or `?theme=yagaku` opens the app in that theme. Theme names are localized for the current UI language.
+
+#### 13. Foundation Original Curriculum (Public Beta)
+
+This branch ships a 24-lesson original Foundation curriculum as Public Beta, next to the existing JLPT N5–N3 practice. Lessons cover writing systems, mora timing, hiragana and katakana, special sounds, input, listening, and a capstone check. Each lesson has Can-Do goals, linked knowledge points, teaching sections, original examples, common-mistake contrasts, practice links, and a formative assessment. Open it from the Curriculum tab (`#curriculum` / `#curriculum/<lesson-id>`).
 
 ### Tab Modules
 
@@ -121,6 +125,7 @@ Four color themes: 原版・和紙 (the original washi-paper look), 藍染 (indi
 | Review Center | Weakness queue + scheduled SRS due items (mutually exclusive queues to avoid duplicate work). |
 | Special Sounds | Sokuon (っ/ッ) and chouon (long vowels): rules and example words with audio. |
 | JLPT Practice | 280 original N5/N4/N3 questions with level switcher and diagnostic error analysis. |
+| Curriculum | 24 original Foundation lessons (Public Beta), with teaching, examples, practice links, and assessment. |
 | Shadowing | 5-step shadowing system with built-in recording and dual-playback comparison. |
 | Chat Tutor | Chat-style guided lesson: teaches kana row by row, with a short quiz after each row. |
 
@@ -143,7 +148,7 @@ npm run preview
 
 #### Licensing & Attribution
 
-Source code and original educational content are released under the **MIT License**. See [LICENSE](./LICENSE). The MIT license does **not** cover the pre-generated audio files. [NOTICE](./NOTICE) states that scope.
+Source code, original educational content, original JLPT N5–N3 practice items, and the original 24-lesson Foundation curriculum are released under the **MIT License**. See [LICENSE](./LICENSE). The MIT license does **not** cover third-party assets redistributed with the app. [NOTICE](./NOTICE) states that scope.
 
 The 662 MP3 files were synthesized with **VOICEVOX** using **四国めたん**. They are not under the MIT license. Commercial and non-commercial use, and redistribution inside an application, are permitted only under the VOICEVOX terms and the 四国めたん terms. The required credit is **「VOICEVOX:四国めたん」**.
 
@@ -152,9 +157,9 @@ The 662 MP3 files were synthesized with **VOICEVOX** using **四国めたん**. 
 
 If you fork this repository and keep these audio files, you must keep that credit and comply with both sets of terms. The VOICEVOX terms also require you to pass those obligations on to anyone you permit to use the audio. If you switch to another voice character, update the credit and follow that character's own terms.
 
-See [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md) and [ASSET-LICENSE.md](./ASSET-LICENSE.md). UI icons are from Lucide (ISC License). Webfonts are loaded from Google Fonts under the SIL Open Font License 1.1 and are not bundled in this repository.
+See [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md) and [ASSET-LICENSE.md](./ASSET-LICENSE.md). UI icons are from Lucide (ISC License). The app self-hosts subsetted WOFF2 fonts (Shippori Mincho, Zen Kaku Gothic New, and M PLUS Rounded 1c) under the SIL Open Font License 1.1. Full license texts ship with the production build in `dist/assets/fonts/licenses/` (source copies live in `src/assets/fonts/licenses/`). Fonts are no longer loaded from Google Fonts. KanjiVG stroke-order SVGs and derived path data are licensed under CC BY-SA 3.0 (`(c) 2009-2026 Ulrich Apel / KanjiVG`).
 
-Kana characters and standard romanization are public linguistic conventions. Vocabulary, example sentences, explanations, translations, JLPT questions, shadowing passages, and stroke-order notes are original works created for this project. JLPT questions are marked `license: 'own'` and contain no past official exam questions or copyrighted textbook material.
+Kana characters and standard romanization are public linguistic conventions. Vocabulary, example sentences, explanations, translations, JLPT questions, shadowing passages, stroke-order notes, and the original Foundation curriculum text are original works created for this project. Stroke-order vector drawings come from KanjiVG and stay under CC BY-SA 3.0. JLPT questions are marked `license: 'own'` and contain no past official exam questions or copyrighted textbook material.
 
 ---
 
@@ -187,7 +192,7 @@ Kana characters and standard romanization are public linguistic conventions. Voc
 
 #### 3. 書寫練習：會認 ≠ 會寫
 
-- 46 個平假名的**筆順說明**（筆畫數 + 每一畫的書寫要點）
+- 92 個基本假名（平假名 46 + 片假名 46）的**筆順圖**，取自 KanjiVG SVG（CC BY-SA 3.0），並附筆畫數與每一畫的書寫要點
 - Canvas 手寫區，可切換**描紅模式**（關掉就是默寫）
 - 十字參考線輔助抓字形比例
 - **刻意不做自動評分**——手寫相似度判斷不可靠，錯誤的回饋比沒有回饋更傷。改由學習者對照參考後自我判斷
@@ -249,7 +254,11 @@ Kana characters and standard romanization are public linguistic conventions. Voc
 
 #### 12. 視覺主題
 
-提供 4 套配色：原版・和紙、藍染、桜餅、夜学（深色）。桜餅會另外從 Google Fonts 載入圓體字型 M PLUS Rounded 1c。在語言選單旁的「風格 / Theme」選單（調色盤圖示）切換。選擇只存在這個瀏覽器，不包含在備份裡。網址加上 `?theme=aizome`、`?theme=sakura` 或 `?theme=yagaku` 可以直接用該主題開啟。主題名稱在每種介面語言都顯示中文／日文原名。
+提供 4 套配色：原版・和紙、藍染、桜餅、夜学（深色）。桜餅改用本機打包的圓體字型 M PLUS Rounded 1c。在語言選單旁的主題選單（調色盤圖示）切換；選單標籤依介面語言顯示（`header.themeLabel`，例如繁中為「風格」、English 為 Theme、日本語為「テーマ」），不再寫死「風格 / Theme」。選擇只存在這個瀏覽器，不包含在備份裡。網址加上 `?theme=aizome`、`?theme=sakura` 或 `?theme=yagaku` 可以直接用該主題開啟。主題名稱會依目前介面語言顯示。
+
+#### 13. Foundation 原創課程（Public Beta）
+
+本分支以 Public Beta 釋出 24 課原創 Foundation 課程，並保留既有的 JLPT N5–N3 練習。內容涵蓋文字系統、音拍節奏、平假名與片假名、特殊音、輸入、聽辨與總結測驗。每課包含 Can-Do 目標、關聯知識點、教學段落、原創例詞例句、常見誤區對照、練習入口與形成性評量。從課程分頁開啟（`#curriculum` / `#curriculum/<lesson-id>`）。
 
 ### 功能分頁
 
@@ -264,6 +273,7 @@ Kana characters and standard romanization are public linguistic conventions. Voc
 | 複習中心 | 弱點假名 + SRS 到期複習（兩者互斥，同一個假名只出現在一處）|
 | 特殊音 | 促音（っ/ッ）與長音：規則說明 + 有發音的例字 |
 | JLPT 練習 | 280 題 N5／N4／N3 原創題 + 分級切換 + 弱點分析 |
+| 課程 | 24 課原創 Foundation 課程（Public Beta）：教學、例詞例句、練習入口與評量 |
 | 跟讀練習 | 五步驟 shadowing + 錄音對照 |
 | 對話教室 | 聊天式假名引導教學：逐行教假名，每行結束有小測驗 |
 
@@ -286,7 +296,7 @@ npm run preview
 
 #### 授權與聲明
 
-本專案的原始碼與原創教學內容以 **MIT License** 釋出，詳見 [LICENSE](./LICENSE)。MIT 授權**不包含**預先生成的音檔。授權範圍見 [NOTICE](./NOTICE)。
+本專案的原始碼、原創教學內容、原創 JLPT N5–N3 練習題，以及原創 24 課 Foundation 課程，均以 **MIT License** 釋出，詳見 [LICENSE](./LICENSE)。MIT 授權**不包含**隨應用程式一併散布的第三方資產。授權範圍見 [NOTICE](./NOTICE)。
 
 本倉庫的 662 個 MP3 由 **VOICEVOX** 以 **四国めたん** 的聲音生成，**不屬於 MIT 授權**。商用、非商用，以及隨應用程式一併散布，都必須遵守 VOICEVOX 使用規約與四国めたん音源利用規約。必須標示 **「VOICEVOX:四国めたん」**。
 
@@ -295,9 +305,9 @@ npm run preview
 
 若 fork 本專案並保留這些音檔，必須繼續標示上述署名，並遵守上述兩份規約。VOICEVOX 規約也要求：若你允許他人使用這些音檔，必須要求對方同樣遵守，並把這項義務再傳遞下去。若改用其他角色，請改成該角色要求的署名，並遵守該角色的規約。
 
-詳見 [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md) 與 [ASSET-LICENSE.md](./ASSET-LICENSE.md)。介面圖示來自 Lucide（ISC License）。網頁字型從 Google Fonts 載入，授權為 SIL Open Font License 1.1，字型檔沒有收錄在本倉庫。
+詳見 [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md) 與 [ASSET-LICENSE.md](./ASSET-LICENSE.md)。介面圖示來自 Lucide（ISC License）。網頁字型改為本機打包的 WOFF2（Shippori Mincho、Zen Kaku Gothic New、M PLUS Rounded 1c），授權為 SIL Open Font License 1.1。完整授權文本隨正式建置放在 `dist/assets/fonts/licenses/`（原始檔在 `src/assets/fonts/licenses/`），執行時不再向 Google Fonts 請求字型。KanjiVG 筆順 SVG 與衍生路徑資料採 CC BY-SA 3.0（`(c) 2009-2026 Ulrich Apel / KanjiVG`）。
 
-假名字形與標準羅馬字屬於公共語言規範。例詞、例句、解說、翻譯、JLPT 練習題、跟讀句與筆順說明，都是本專案原創內容。JLPT 題目標示 `license: 'own'`，未收錄官方歷屆試題或受著作權保護的教材。
+假名字形與標準羅馬字屬於公共語言規範。例詞、例句、解說、翻譯、JLPT 練習題、跟讀句、筆順說明與 Foundation 課程正文，都是本專案原創內容。筆順向量圖來自 KanjiVG，維持 CC BY-SA 3.0。JLPT 題目標示 `license: 'own'`，未收錄官方歷屆試題或受著作權保護的教材。
 
 ---
 
@@ -330,7 +340,7 @@ npm run preview
 
 #### 3. 书写练习：能认出不等于能写出
 
-- 46 个平假名的**笔顺说明**（笔画数与每笔书写要领）
+- 92 个基本假名（平假名 46 + 片假名 46）的**笔顺图**，取自 KanjiVG SVG（CC BY-SA 3.0），并附笔画数与每笔书写要领
 - Canvas 手写画布，支持切换**描红模式**与**盲写模式**
 - 十字米字参考线辅助把控字形结构
 - **刻意不加入机器自动评分**——笔迹相似度算法现阶段对初学笔画判定极不可靠，错误评判的误导性远大于无评分。练习者通过对照基准字形进行自我校准更有效。
@@ -392,7 +402,11 @@ npm run preview
 
 #### 12. 视觉主题
 
-提供 4 套配色：原版・和紙、藍染、桜餅、夜学（深色）。桜餅会另外从 Google Fonts 加载圆体字体 M PLUS Rounded 1c。在语言菜单旁的「風格 / Theme」菜单（调色盘图标）切换。选择只保存在当前浏览器，不包含在备份里。网址加上 `?theme=aizome`、`?theme=sakura` 或 `?theme=yagaku` 可以直接用该主题打开。主题名称在每种界面语言下都显示中文／日文原名。
+提供 4 套配色：原版・和紙、藍染、桜餅、夜学（深色）。桜餅改用本机打包的圆体字体 M PLUS Rounded 1c。在语言菜单旁的主题菜单（调色盘图标）切换；菜单标签按界面语言显示（`header.themeLabel`，例如简体中文为「风格」、English 为 Theme、日本語为「テーマ」），不再写死「風格 / Theme」。选择只保存在当前浏览器，不包含在备份里。网址加上 `?theme=aizome`、`?theme=sakura` 或 `?theme=yagaku` 可以直接用该主题打开。主题名称会按当前界面语言显示。
+
+#### 13. Foundation 原创课程（Public Beta）
+
+本分支以 Public Beta 发布 24 课原创 Foundation 课程，并保留已有的 JLPT N5–N3 练习。内容覆盖文字系统、音拍节奏、平假名与片假名、特殊音、输入、听辨与总结测验。每课包含 Can-Do 目标、关联知识点、教学段落、原创例词例句、常见误区对照、练习入口与形成性评估。从课程分页打开（`#curriculum` / `#curriculum/<lesson-id>`）。
 
 ### 功能模块
 
@@ -407,6 +421,7 @@ npm run preview
 | 复习中心 | 弱点假名优先消化 + SRS 到期队列（两模块互斥，同一假名不会重复堆叠） |
 | 特殊音 | 促音（っ/ッ）与长音：规则说明 + 带发音的例字 |
 | JLPT 练习 | 280 题 N5 / N4 / N3 原创题库，支持分级切换与考点弱点定位 |
+| 课程 | 24 课原创 Foundation 课程（Public Beta）：教学、例词例句、练习入口与评估 |
 | 跟读练习 | 五步影子跟读训练法 + 本地录音对比 |
 | 对话教室 | 聊天式假名引导教学：逐行讲解假名，每行结束有小测验 |
 
@@ -429,7 +444,7 @@ npm run preview
 
 #### 开源协议与授权
 
-本项目的源代码与原创教学内容以 **MIT License** 发布，详见 [LICENSE](./LICENSE)。MIT 协议**不包含**预先生成的音频文件。授权范围见 [NOTICE](./NOTICE)。
+本项目的源代码、原创教学内容、原创 JLPT N5–N3 练习题，以及原创 24 课 Foundation 课程，均以 **MIT License** 发布，详见 [LICENSE](./LICENSE)。MIT 协议**不包含**随应用程序一并分发的第三方素材。授权范围见 [NOTICE](./NOTICE)。
 
 本仓库的 662 个 MP3 由 **VOICEVOX** 以 **四国めたん** 的声音生成，**不属于 MIT 协议**。商用、非商用，以及随应用程序一并分发，都必须遵守 VOICEVOX 使用规约与四国めたん音源利用规约。必须标注 **「VOICEVOX:四国めたん」**。
 
@@ -438,9 +453,9 @@ npm run preview
 
 如 fork 本项目并保留这些音频，必须继续保留上述署名，并遵守上述两份规约。VOICEVOX 规约还要求：若你允许他人使用这些音频，必须要求对方同样遵守，并把这项义务继续传递下去。若改用其他角色，请改成该角色要求的署名，并遵守该角色的规约。
 
-详见 [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md) 与 [ASSET-LICENSE.md](./ASSET-LICENSE.md)。界面图标来自 Lucide（ISC License）。网页字体从 Google Fonts 加载，授权为 SIL Open Font License 1.1，字体文件未收录在本仓库。
+详见 [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md) 与 [ASSET-LICENSE.md](./ASSET-LICENSE.md)。界面图标来自 Lucide（ISC License）。网页字体改为本机打包的 WOFF2（Shippori Mincho、Zen Kaku Gothic New、M PLUS Rounded 1c），授权为 SIL Open Font License 1.1。完整授权文本随正式构建放在 `dist/assets/fonts/licenses/`（源文件在 `src/assets/fonts/licenses/`），运行时不再向 Google Fonts 请求字体。KanjiVG 笔顺 SVG 与衍生路径数据采用 CC BY-SA 3.0（`(c) 2009-2026 Ulrich Apel / KanjiVG`）。
 
-假名字符与标准罗马字属于公共语言规范。例词、例句、语法解析、翻译、JLPT 练习题、跟读句子与笔顺指引，均为本项目原创内容。JLPT 题目标明 `license: 'own'`，未收录官方历年真题或受版权保护的教材。
+假名字符与标准罗马字属于公共语言规范。例词、例句、语法解析、翻译、JLPT 练习题、跟读句子、笔顺指引与 Foundation 课程正文，均为本项目原创内容。笔顺矢量图来自 KanjiVG，维持 CC BY-SA 3.0。JLPT 题目标明 `license: 'own'`，未收录官方历年真题或受版权保护的教材。
 
 ---
 
@@ -472,7 +487,7 @@ npm run preview
 
 #### 3. 쓰기 연습: 채점하지 않고 스스로 비교
 
-- 기본 히라가나 46자의 **획순 안내**(획수 + 획마다 방향 설명).
+- 기본 가나 92자(히라가나 46 + 가타카나 46)의 **획순 도해**. KanjiVG SVG(CC BY-SA 3.0)에서 가져왔으며, 획수와 획마다 방향 설명을 붙입니다.
 - 캔버스 필기 영역. **따라쓰기 모드**와 **안 보고 쓰기 모드**를 전환할 수 있습니다.
 - 글자 균형을 잡도록 돕는 십자 보조선.
 - **획순 자동 채점은 넣지 않았습니다.** 가나에 대한 필기 채점 알고리즘은 오탐과 미탐이 많습니다. 틀린 피드백은 피드백이 없는 것보다 해롭습니다. 학습자가 표준 자형과 직접 비교해 판단합니다.
@@ -533,7 +548,11 @@ npm run preview
 
 #### 12. 화면 테마
 
-색상 테마 4종을 제공합니다: 原版・和紙(기본 한지 느낌), 藍染(쪽빛), 桜餅(벚꽃색), 夜学(다크). 桜餅 테마는 Google Fonts에서 둥근 글꼴 M PLUS Rounded 1c를 추가로 불러옵니다. 언어 선택 옆의 '風格 / Theme' 메뉴(팔레트 아이콘)에서 바꿀 수 있습니다. 선택은 이 브라우저에만 저장되며 백업에는 포함되지 않습니다. 주소 끝에 `?theme=aizome`, `?theme=sakura`, `?theme=yagaku`를 붙이면 해당 테마로 바로 열립니다. 테마 이름은 어느 화면 언어에서나 중국어·일본어 원래 이름으로 표시됩니다.
+색상 테마 4종을 제공합니다: 原版・和紙(기본 한지 느낌), 藍染(쪽빛), 桜餅(벚꽃색), 夜学(다크). 桜餅 테마는 로컬에 묶인 둥근 글꼴 M PLUS Rounded 1c를 사용합니다. 언어 선택 옆의 테마 메뉴(팔레트 아이콘)에서 바꿀 수 있습니다. 메뉴 이름은 현재 화면 언어에 맞게 표시됩니다(`header.themeLabel`. 예: 한국어는 테마, English는 Theme, 繁體中文은 風格). 선택은 이 브라우저에만 저장되며 백업에는 포함되지 않습니다. 주소 끝에 `?theme=aizome`, `?theme=sakura`, `?theme=yagaku`를 붙이면 해당 테마로 바로 열립니다. 테마 이름도 현재 화면 언어로 표시됩니다.
+
+#### 13. Foundation 오리지널 커리큘럼 (Public Beta)
+
+이 브랜치는 24과 오리지널 Foundation 커리큘럼을 Public Beta로 공개하며, 기존 JLPT N5–N3 연습도 그대로 둡니다. 문자 체계, 모라 리듬, 히라가나·가타카나, 특수음, 입력, 듣기, 종합 평가를 다룹니다. 각 과는 Can-Do 목표, 연결된 지식 포인트, 강의 단락, 오리지널 예문, 흔한 실수 대조, 연습 바로가기, 형성 평가를 포함합니다. 커리큘럼 탭에서 엽니다(`#curriculum` / `#curriculum/<lesson-id>`).
 
 ### 탭 구성
 
@@ -548,6 +567,7 @@ npm run preview
 | 복습 센터 | 약점 대기열과 SRS 복습 예정(두 대기열은 서로 겹치지 않아 중복 학습이 없습니다). |
 | 특수음 | 촉음(っ/ッ)과 장음: 규칙과 예시 단어, 음성 포함. |
 | JLPT 연습 | 자체 제작 N5/N4/N3 280문항. 급수 전환과 오답 분석. |
+| 커리큘럼 | 오리지널 Foundation 24과(Public Beta). 강의, 예문, 연습 바로가기, 평가. |
 | 섀도잉 | 5단계 섀도잉. 녹음과 두 속도 비교 내장. |
 | 채팅 수업 | 대화형 수업. 행 단위로 가나를 배우고 행마다 짧은 퀴즈. |
 
@@ -570,7 +590,7 @@ npm run preview
 
 #### 라이선스와 출처 표시
 
-소스 코드와 직접 작성한 학습 콘텐츠는 **MIT License**로 공개합니다. [LICENSE](./LICENSE)를 보세요. MIT 라이선스는 미리 생성한 음성 파일에는 **적용되지 않습니다**. 적용 범위는 [NOTICE](./NOTICE)에 적어 두었습니다.
+소스 코드, 직접 작성한 학습 콘텐츠, 오리지널 JLPT N5–N3 연습 문제, 오리지널 Foundation 24과 커리큘럼은 **MIT License**로 공개합니다. [LICENSE](./LICENSE)를 보세요. MIT 라이선스는 앱과 함께 배포하는 제3자 자산에는 **적용되지 않습니다**. 적용 범위는 [NOTICE](./NOTICE)에 적어 두었습니다.
 
 이 저장소의 MP3 662개는 **VOICEVOX**의 **四国めたん** 음성으로 만들었습니다. 이 파일은 MIT 라이선스가 아닙니다. 상업적·비상업적 이용과 애플리케이션에 넣어 배포하는 것은 VOICEVOX 이용 규약과 四国めたん 음원 이용 규약을 지킬 때만 허용됩니다. 필수 표기는 **「VOICEVOX:四国めたん」**입니다.
 
@@ -579,9 +599,9 @@ npm run preview
 
 이 저장소를 fork하고 음성 파일을 그대로 둔다면 위 표기를 유지하고 두 규약을 모두 지켜야 합니다. VOICEVOX 규약은 다른 사람에게 음원 이용을 허락할 때, 그 사람도 같은 조건을 지키고 그 의무를 다시 넘기도록 요구합니다. 다른 캐릭터로 바꾸면 그 캐릭터가 요구하는 표기로 바꾸고 해당 규약을 따르세요.
 
-자세한 내용은 [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md)와 [ASSET-LICENSE.md](./ASSET-LICENSE.md)를 보세요. UI 아이콘은 Lucide(ISC License)입니다. 웹 글꼴은 Google Fonts에서 불러오며 SIL Open Font License 1.1을 따르고, 글꼴 파일은 이 저장소에 들어 있지 않습니다.
+자세한 내용은 [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md)와 [ASSET-LICENSE.md](./ASSET-LICENSE.md)를 보세요. UI 아이콘은 Lucide(ISC License)입니다. 웹 글꼴은 로컬에 묶인 서브셋 WOFF2(Shippori Mincho, Zen Kaku Gothic New, M PLUS Rounded 1c)이며 SIL Open Font License 1.1을 따릅니다. 전체 라이선스 문서는 프로덕션 빌드의 `dist/assets/fonts/licenses/`에 들어가며, 원본은 `src/assets/fonts/licenses/`에 있습니다. 실행 중에 Google Fonts에서 글꼴을 불러오지 않습니다. KanjiVG 획순 SVG와 파생 경로 데이터는 CC BY-SA 3.0입니다(`(c) 2009-2026 Ulrich Apel / KanjiVG`).
 
-가나 글자와 표준 로마자는 공공의 언어 규범입니다. 예시 단어, 예문, 해설, 번역, JLPT 문제, 섀도잉 문장, 획순 안내는 이 프로젝트를 위해 직접 작성했습니다. JLPT 문제는 `license: 'own'`으로 표시되어 있으며, 공식 기출문제나 저작권이 있는 교재는 들어 있지 않습니다.
+가나 글자와 표준 로마자는 공공의 언어 규범입니다. 예시 단어, 예문, 해설, 번역, JLPT 문제, 섀도잉 문장, 획순 안내, Foundation 커리큘럼 본문은 이 프로젝트를 위해 직접 작성했습니다. 획순 벡터 그림은 KanjiVG에서 가져오며 CC BY-SA 3.0을 유지합니다. JLPT 문제는 `license: 'own'`으로 표시되어 있으며, 공식 기출문제나 저작권이 있는 교재는 들어 있지 않습니다.
 
 ---
 
@@ -613,7 +633,7 @@ La síntesis de voz del navegador no es consistente entre dispositivos ni sistem
 
 #### 3. Práctica de escritura con autoevaluación deliberada
 
-- **Guía de trazos** completa para los 46 hiragana básicos (número de trazos y dirección de cada uno).
+- **Diagramas del orden de trazos** para 92 kana básicos (46 hiragana y 46 katakana), tomados de SVG de KanjiVG (CC BY-SA 3.0), con el número de trazos y la dirección de cada uno.
 - Lienzo de escritura a mano con **modo calco** y **modo de memoria** intercambiables.
 - Líneas guía en cruz para ayudar con la proporción y el equilibrio del carácter.
 - **Sin corrección automática de trazos.** Los algoritmos que puntúan escritura a mano producen muchos falsos positivos y negativos con los kana. Una corrección equivocada hace más daño que ninguna. El estudiante se calibra comparando su trazo con el modelo de referencia.
@@ -674,7 +694,11 @@ La aplicación está disponible en 繁體中文, 简体中文, English, 한국�
 
 #### 12. Temas visuales
 
-Cuatro temas de color: 原版・和紙 (el aspecto original de papel washi), 藍染 (añil), 桜餅 (rosa sakura; además carga la fuente redondeada M PLUS Rounded 1c desde Google Fonts) y 夜学 (oscuro). Se cambian en el menú 風格 / Theme (icono de paleta), junto al selector de idioma. La elección se guarda solo en este navegador y no se incluye en las copias de seguridad. Un enlace que termina en `?theme=aizome`, `?theme=sakura` o `?theme=yagaku` abre la aplicación con ese tema. Los nombres de los temas se muestran en su forma china/japonesa en todos los idiomas de la interfaz.
+Cuatro temas de color: 原版・和紙 (el aspecto original de papel washi), 藍染 (añil), 桜餅 (rosa sakura; usa la fuente redondeada M PLUS Rounded 1c incluida en el paquete local) y 夜学 (oscuro). Se cambian en el menú de temas (icono de paleta), junto al selector de idioma. La etiqueta del menú se localiza según el idioma de la interfaz (`header.themeLabel`), por ejemplo Tema en español, Theme en English y 風格 en chino tradicional. La elección se guarda solo en este navegador y no se incluye en las copias de seguridad. Un enlace que termina en `?theme=aizome`, `?theme=sakura` o `?theme=yagaku` abre la aplicación con ese tema. Los nombres de los temas se localizan según el idioma de la interfaz.
+
+#### 13. Currículo original Foundation (Public Beta)
+
+Esta rama publica un currículo original Foundation de 24 lecciones como Public Beta, junto a la práctica JLPT N5–N3 ya existente. Las lecciones cubren los sistemas de escritura, el ritmo de mora, hiragana y katakana, sonidos especiales, entrada, escucha y una evaluación final. Cada lección incluye objetivos Can-Do, puntos de conocimiento vinculados, secciones de enseñanza, ejemplos originales, contrastes de errores frecuentes, enlaces de práctica y una evaluación formativa. Se abre desde la pestaña Currículo (`#curriculum` / `#curriculum/<lesson-id>`).
 
 ### Secciones
 
@@ -689,6 +713,7 @@ Cuatro temas de color: 原版・和紙 (el aspecto original de papel washi), 藍
 | Centro de repaso | Cola de puntos débiles y repasos SRS pendientes (colas separadas para no repetir trabajo). |
 | Sonidos especiales | Geminadas (っ/ッ) y vocales largas: reglas y palabras de ejemplo con audio. |
 | Práctica JLPT | 280 preguntas propias de N5/N4/N3 con selector de nivel y análisis de errores. |
+| Currículo | 24 lecciones originales Foundation (Public Beta), con enseñanza, ejemplos, enlaces de práctica y evaluación. |
 | Shadowing | Sistema de 5 pasos con grabación integrada y comparación a dos velocidades. |
 | Tutor de chat | Lección guiada en forma de chat: enseña los kana fila por fila, con un examen corto tras cada fila. |
 
@@ -711,7 +736,7 @@ npm run preview
 
 #### Licencia y atribución
 
-El código fuente y el contenido didáctico original se publican bajo la **licencia MIT**. Véase [LICENSE](./LICENSE). La licencia MIT **no** cubre los archivos de audio pregenerados. El alcance está en [NOTICE](./NOTICE).
+El código fuente, el contenido didáctico original, las preguntas originales de práctica JLPT N5–N3 y el currículo original Foundation de 24 lecciones se publican bajo la **licencia MIT**. Véase [LICENSE](./LICENSE). La licencia MIT **no** cubre los recursos de terceros redistribuidos con la aplicación. El alcance está en [NOTICE](./NOTICE).
 
 Los 662 MP3 de este repositorio se sintetizaron con **VOICEVOX** usando la voz **四国めたん**. No están bajo la licencia MIT. El uso comercial y no comercial, y la redistribución dentro de una aplicación, solo están permitidos si se cumplen los términos de VOICEVOX y los de 四国めたん. El crédito obligatorio es **「VOICEVOX:四国めたん」**.
 
@@ -720,9 +745,9 @@ Los 662 MP3 de este repositorio se sintetizaron con **VOICEVOX** usando la voz *
 
 Si haces un fork y conservas estos audios, debes mantener ese crédito y cumplir ambos conjuntos de términos. Los términos de VOICEVOX también exigen que, si permites a otra persona usar el audio, le obligues a cumplir esas mismas condiciones y a transmitir esa obligación. Si cambias a otro personaje, actualiza el crédito y sigue los términos de ese personaje.
 
-Véase [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md) y [ASSET-LICENSE.md](./ASSET-LICENSE.md). Los iconos de la interfaz son de Lucide (licencia ISC). Las fuentes web se cargan desde Google Fonts bajo la SIL Open Font License 1.1 y no están incluidas en este repositorio.
+Véase [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md) y [ASSET-LICENSE.md](./ASSET-LICENSE.md). Los iconos de la interfaz son de Lucide (licencia ISC). La aplicación aloja localmente fuentes WOFF2 subconjunto (Shippori Mincho, Zen Kaku Gothic New y M PLUS Rounded 1c) bajo la SIL Open Font License 1.1. Los textos completos de la licencia se incluyen en la compilación de producción en `dist/assets/fonts/licenses/` (las copias de origen están en `src/assets/fonts/licenses/`). Las fuentes ya no se cargan desde Google Fonts. Los SVG del orden de trazos de KanjiVG y los datos de ruta derivados se licencian bajo CC BY-SA 3.0 (`(c) 2009-2026 Ulrich Apel / KanjiVG`).
 
-Los kana y la romanización estándar son convenciones lingüísticas públicas. El vocabulario, las oraciones de ejemplo, las explicaciones, las traducciones, las preguntas JLPT, los textos de shadowing y las notas del orden de trazos son obras originales creadas para este proyecto. Las preguntas JLPT están marcadas `license: 'own'` y no incluyen preguntas oficiales de exámenes anteriores ni material de libros con derechos de autor.
+Los kana y la romanización estándar son convenciones lingüísticas públicas. El vocabulario, las oraciones de ejemplo, las explicaciones, las traducciones, las preguntas JLPT, los textos de shadowing, las notas del orden de trazos y el texto original del currículo Foundation son obras originales creadas para este proyecto. Los dibujos vectoriales del orden de trazos provienen de KanjiVG y permanecen bajo CC BY-SA 3.0. Las preguntas JLPT están marcadas `license: 'own'` y no incluyen preguntas oficiales de exámenes anteriores ni material de libros con derechos de autor.
 
 ---
 
@@ -754,7 +779,7 @@ A síntese de voz do navegador não é consistente entre dispositivos e sistemas
 
 #### 3. Prática de escrita com autoavaliação deliberada
 
-- **Guia da ordem dos traços** completo para os 46 hiragana básicos (número de traços e direção de cada um).
+- **Diagramas da ordem dos traços** para 92 kana básicos (46 hiragana e 46 katakana), tirados de SVGs do KanjiVG (CC BY-SA 3.0), com o número de traços e a direção de cada um.
 - Tela de escrita à mão com **modo decalque** e **modo de memória** alternáveis.
 - Linhas-guia em cruz para ajudar na proporção e no equilíbrio do caractere.
 - **Sem correção automática dos traços.** Os algoritmos que avaliam escrita à mão geram muitos falsos positivos e negativos com kana. Uma correção errada faz mais mal do que nenhuma. Você se calibra comparando seu traço com o modelo de referência.
@@ -815,7 +840,11 @@ O aplicativo está disponível em 繁體中文, 简体中文, English, 한국어
 
 #### 12. Temas visuais
 
-Quatro temas de cor: 原版・和紙 (o visual original de papel washi), 藍染 (anil), 桜餅 (rosa sakura; também carrega a fonte arredondada M PLUS Rounded 1c do Google Fonts) e 夜学 (escuro). Você troca o tema no menu 風格 / Theme (ícone de paleta), ao lado do seletor de idioma. A escolha é salva só neste navegador e não entra nos backups. Um link que termina em `?theme=aizome`, `?theme=sakura` ou `?theme=yagaku` abre o aplicativo com esse tema. Os nomes dos temas aparecem na forma chinesa/japonesa em todos os idiomas da interface.
+Quatro temas de cor: 原版・和紙 (o visual original de papel washi), 藍染 (anil), 桜餅 (rosa sakura; usa a fonte arredondada M PLUS Rounded 1c empacotada localmente) e 夜学 (escuro). Você troca o tema no menu de temas (ícone de paleta), ao lado do seletor de idioma. O rótulo do menu é localizado conforme o idioma da interface (`header.themeLabel`), por exemplo Tema em português, Theme em English e 風格 em chinês tradicional. A escolha é salva só neste navegador e não entra nos backups. Um link que termina em `?theme=aizome`, `?theme=sakura` ou `?theme=yagaku` abre o aplicativo com esse tema. Os nomes dos temas são localizados conforme o idioma da interface.
+
+#### 13. Currículo original Foundation (Public Beta)
+
+Este branch publica um currículo original Foundation de 24 aulas como Public Beta, ao lado da prática JLPT N5–N3 já existente. As aulas cobrem os sistemas de escrita, o ritmo de mora, hiragana e katakana, sons especiais, digitação, escuta e uma avaliação final. Cada aula inclui objetivos Can-Do, pontos de conhecimento vinculados, seções de ensino, exemplos originais, contrastes de erros comuns, atalhos de prática e uma avaliação formativa. Abre-se pela aba Currículo (`#curriculum` / `#curriculum/<lesson-id>`).
 
 ### Seções
 
@@ -830,6 +859,7 @@ Quatro temas de cor: 原版・和紙 (o visual original de papel washi), 藍染 
 | Central de revisão | Fila de pontos fracos e revisões SRS pendentes (filas separadas para não repetir trabalho). |
 | Sons especiais | Consoante dobrada (sokuon, っ/ッ) e vogal longa (choon): regras e palavras de exemplo com áudio. |
 | Prática JLPT | 280 perguntas próprias de N5/N4/N3 com seletor de nível e análise de erros. |
+| Currículo | 24 aulas originais Foundation (Public Beta), com ensino, exemplos, atalhos de prática e avaliação. |
 | Shadowing | Sistema de 5 etapas com gravação integrada e comparação em duas velocidades. |
 | Aulas em chat | Aula guiada em formato de chat: ensina os kana linha por linha, com um teste curto depois de cada linha. |
 
@@ -852,7 +882,7 @@ npm run preview
 
 #### Licença e atribuição
 
-O código-fonte e o conteúdo didático original são publicados sob a **licença MIT**. Veja [LICENSE](./LICENSE). A licença MIT **não** cobre os arquivos de áudio pré-gerados. O alcance está em [NOTICE](./NOTICE).
+O código-fonte, o conteúdo didático original, as questões originais de prática JLPT N5–N3 e o currículo original Foundation de 24 aulas são publicados sob a **licença MIT**. Veja [LICENSE](./LICENSE). A licença MIT **não** cobre os ativos de terceiros redistribuídos com o aplicativo. O alcance está em [NOTICE](./NOTICE).
 
 Os 662 MP3 deste repositório foram sintetizados com o **VOICEVOX** usando a voz **四国めたん**. Eles não estão sob a licença MIT. O uso comercial e não comercial, e a redistribuição dentro de um aplicativo, só são permitidos se os termos do VOICEVOX e os de 四国めたん forem cumpridos. O crédito obrigatório é **「VOICEVOX:四国めたん」**.
 
@@ -861,6 +891,6 @@ Os 662 MP3 deste repositório foram sintetizados com o **VOICEVOX** usando a voz
 
 Se você fizer um fork e mantiver esses áudios, precisa manter esse crédito e cumprir os dois conjuntos de termos. Os termos do VOICEVOX também exigem que, se você permitir que outra pessoa use o áudio, obrigue essa pessoa a cumprir as mesmas condições e a repassar essa obrigação. Se trocar para outro personagem, atualize o crédito e siga os termos desse personagem.
 
-Veja [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md) e [ASSET-LICENSE.md](./ASSET-LICENSE.md). Os ícones da interface são da Lucide (licença ISC). As fontes da web são carregadas do Google Fonts sob a SIL Open Font License 1.1 e não estão incluídas neste repositório.
+Veja [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md) e [ASSET-LICENSE.md](./ASSET-LICENSE.md). Os ícones da interface são da Lucide (licença ISC). O aplicativo hospeda localmente fontes WOFF2 subconjunto (Shippori Mincho, Zen Kaku Gothic New e M PLUS Rounded 1c) sob a SIL Open Font License 1.1. Os textos completos da licença acompanham o build de produção em `dist/assets/fonts/licenses/` (as cópias de origem ficam em `src/assets/fonts/licenses/`). As fontes não são mais carregadas do Google Fonts. Os SVGs da ordem dos traços do KanjiVG e os dados de caminho derivados são licenciados sob CC BY-SA 3.0 (`(c) 2009-2026 Ulrich Apel / KanjiVG`).
 
-Os kana e a romanização padrão são convenções linguísticas públicas. O vocabulário, as frases de exemplo, as explicações, as traduções, as questões JLPT, os textos de shadowing e as notas da ordem dos traços são obras originais criadas para este projeto. As questões JLPT estão marcadas `license: 'own'` e não incluem questões oficiais de provas anteriores nem material de livros protegidos por direitos autorais.
+Os kana e a romanização padrão são convenções linguísticas públicas. O vocabulário, as frases de exemplo, as explicações, as traduções, as questões JLPT, os textos de shadowing, as notas da ordem dos traços e o texto original do currículo Foundation são obras originais criadas para este projeto. Os desenhos vetoriais da ordem dos traços vêm do KanjiVG e permanecem sob CC BY-SA 3.0. As questões JLPT estão marcadas `license: 'own'` e não incluem questões oficiais de provas anteriores nem material de livros protegidos por direitos autorais.

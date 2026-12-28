@@ -1,0 +1,270 @@
+import type { KnowledgePoint } from '../types';
+
+export const VOWEL_POINTS: KnowledgePoint[] = [
+  {
+    id: 'kp-fnd-vowels-system',
+    schemaVersion: '1.0.0',
+    category: 'vowels',
+    level: 'FOUNDATION',
+    title: {
+      'zh-TW': '日語五基本母音體系與發音口腔形狀',
+      'zh-CN': '日语五基本元音体系与发音口腔形状',
+      en: 'Five Basic Vowels and Articulation Shapes',
+    },
+    canonicalFact: {
+      'zh-TW': '日語僅有 5 個純母音：/a/, /i/, /u/, /e/, /o/。所有假名的音節結構（除撥音外）均以這 5 個母音為核心或結尾。發音時口腔開合度普遍小於漢語與英語，唇形變化相對收斂。',
+      'zh-CN': '日语仅有 5 个纯元音：/a/, /i/, /u/, /e/, /o/。所有假名的音节结构（除拨音外）均以这 5 个元音为核心或结尾。发音时口腔开合度普遍小于汉语与英语，唇形变化相对收敛。',
+      en: 'Japanese has exactly 5 pure vowels: /a/, /i/, /u/, /e/, /o/. All moraic syllables (except moraic nasal N) center around these 5 vowels, featuring more compact jaw movement than English.',
+    },
+    prerequisites: ['kp-fnd-hiragana-origin'],
+    relatedKnowledgeIds: ['kp-fnd-vowel-a', 'kp-fnd-vowel-u', 'kp-fnd-mora-timing'],
+    unitIds: ['u0', 'u1'],
+    kanaIds: ['h_a', 'h_i', 'h_u', 'h_e', 'h_o'],
+    assessmentIds: ['q-fnd-vowel-count'],
+    commonMisconceptions: [
+      {
+        'zh-TW': '誤以為日語有像漢語拼音的大開口「a」或嘟唇圓嘴「u」；日語母音嘴型幅度小、發音乾脆等長。',
+        'zh-CN': '误以为日语有像汉语拼音的大开口「a」或嘟唇圆嘴「u」；日语元音口型幅度小、发音干脆等长。',
+        en: 'Over-enlarging lip openings or overly protruding lips as in other languages.',
+      },
+    ],
+    learningObjectives: [
+      {
+        'zh-TW': '能正確按照 a-i-u-e-o 順序準確發出 5 個純母音，並保持緊湊自然的唇形。',
+        'zh-CN': '能正确按照 a-i-u-e-o 顺序准确发出 5 个纯元音，并保持紧凑自然的唇形。',
+        en: 'Pronounce the 5 Japanese vowels accurately in standard sequence with controlled mouth opening.',
+      },
+    ],
+    provenanceIds: ['ref-ipa-japanese-vowels'],
+    reviewStatus: 'APPROVED',
+    publishStatus: 'PUBLIC_APPROVED',
+  },
+  {
+    id: 'kp-fnd-vowel-a',
+    schemaVersion: '1.0.0',
+    category: 'vowels',
+    level: 'FOUNDATION',
+    title: {
+      'zh-TW': '母音 /a/（あ・ア）的發音生理位置',
+      'zh-CN': '元音 /a/（あ・ア）的发音生理位置',
+      en: 'Vowel /a/ Articulation Mechanics',
+    },
+    canonicalFact: {
+      'zh-TW': '母音 /a/ 屬低央不圓唇元音 [ä]。舌身平放於口腔中央底部，下顎自然下垂微張，開口度約容納一指半，聲帶充分振動。',
+      'zh-CN': '元音 /a/ 属低央不圆唇元音 [ä]。舌身平放于口腔中央底部，下颚自然下垂微张，开口度约容纳一指半，声带充分振动。',
+      en: 'Vowel /a/ is an open central unrounded vowel [ä]. The tongue rests low, jaw drops naturally without excessive widening, producing a clean acoustic resonance.',
+    },
+    prerequisites: ['kp-fnd-vowels-system'],
+    relatedKnowledgeIds: ['kp-fnd-hiragana-a-row'],
+    unitIds: ['u1'],
+    kanaIds: ['h_a', 'k_a'],
+    assessmentIds: ['q-fnd-vowel-a-shape'],
+    commonMisconceptions: [
+      {
+        'zh-TW': '口型張得過大過深，導致發音聽感過於沈重。',
+        'zh-CN': '口型张得过大过深，导致发音听感过于沉重。',
+        en: 'Opening the mouth too wide or too far back in the throat.',
+      },
+    ],
+    learningObjectives: [
+      {
+        'zh-TW': '能以自然的開合度穩定發出乾淨明亮的「あ」音。',
+        'zh-CN': '能以自然的开合度稳定发出干净明亮的「あ」音。',
+        en: 'Pronounce "a" with natural jaw drop and unrounded lips.',
+      },
+    ],
+    provenanceIds: ['ref-ipa-japanese-vowels'],
+    reviewStatus: 'APPROVED',
+    publishStatus: 'PUBLIC_APPROVED',
+  },
+  {
+    id: 'kp-fnd-vowel-i',
+    schemaVersion: '1.0.0',
+    category: 'vowels',
+    level: 'FOUNDATION',
+    title: {
+      'zh-TW': '母音 /i/（い・イ）的舌面隆起與扁唇特徵',
+      'zh-CN': '元音 /i/（い・イ）的舌面隆起与扁唇特征',
+      en: 'Vowel /i/ Tongue Height and Spread Lips',
+    },
+    canonicalFact: {
+      'zh-TW': '母音 /i/ 屬前高不圓唇元音 [i]。舌面前部朝硬顎高高隆起，嘴角向兩側自然放鬆微拉，氣流通過狹窄通道發聲。',
+      'zh-CN': '元音 /i/ 属前高不圆唇元音 [i]。舌面前部朝硬腭高高隆起，嘴角向两侧自然放松微拉，气流通过狭窄通道发声。',
+      en: 'Vowel /i/ is a close front unrounded vowel [i], articulated by raising the front of the tongue toward the hard palate with relaxed, slightly spread lips.',
+    },
+    prerequisites: ['kp-fnd-vowels-system'],
+    relatedKnowledgeIds: ['kp-fnd-hiragana-a-row'],
+    unitIds: ['u1'],
+    kanaIds: ['h_i', 'k_i'],
+    assessmentIds: ['q-fnd-vowel-i-shape'],
+    commonMisconceptions: [
+      {
+        'zh-TW': '過度用力拉扯嘴角微笑肌，造成聲調緊繃僵硬。',
+        'zh-CN': '过度用力拉扯嘴角微笑肌，造成声调紧绷僵硬。',
+        en: 'Straining facial muscles by smiling excessively wide.',
+      },
+    ],
+    learningObjectives: [
+      {
+        'zh-TW': '掌握舌面與硬顎的相對距離，輕鬆清晰發出「い」音。',
+        'zh-CN': '掌握舌面与硬腭的相对距离，轻松清晰发出「い」音。',
+        en: 'Articulate "i" clearly with relaxed facial tension.',
+      },
+    ],
+    provenanceIds: ['ref-ipa-japanese-vowels'],
+    reviewStatus: 'APPROVED',
+    publishStatus: 'PUBLIC_APPROVED',
+  },
+  {
+    id: 'kp-fnd-vowel-u',
+    schemaVersion: '1.0.0',
+    category: 'vowels',
+    level: 'FOUNDATION',
+    title: {
+      'zh-TW': '母音 /u/（う・ウ）的扁唇非圓唇 [ɯᵝ] 本質',
+      'zh-CN': '元音 /u/（う・ウ）的扁唇非圆唇 [ɯᵝ] 本质',
+      en: 'Vowel /u/ Unrounded Compressed Lip Articulation [ɯᵝ]',
+    },
+    canonicalFact: {
+      'zh-TW': '標準日語的 /u/ 國際音標標記為閉後扁唇壓縮元音 [ɯᵝ]（Exolabial compression）。發音時雙唇放鬆貼近牙齒，不向前突出形成圓筒狀噘唇（Endolabial protrusion）。此特徵與中文「烏」[u] 或英語 boot [uː] 的強烈噘唇特徵不同；學習時應保持面部放鬆，避免過度噘嘴。',
+      'zh-CN': '标准日语的 /u/ 国际音标标记为闭后扁唇压缩元音 [ɯᵝ]（Exolabial compression）。发音时双唇放松贴近牙齿，不向前突出形成圆筒状噘唇（Endolabial protrusion）。此特征与中文「烏」[u] 或英语 boot [uː] 的强烈噘唇特征不同；学习时应保持面部放松，避免过度噘嘴。',
+      en: 'Standard Japanese /u/ is phonetically a close back compressed vowel [ɯᵝ] with exolabial compression, contrasting with protruded rounded vowels in other languages.',
+    },
+    prerequisites: ['kp-fnd-vowels-system'],
+    relatedKnowledgeIds: ['kp-fnd-hiragana-a-row'],
+    unitIds: ['u1'],
+    kanaIds: ['h_u', 'k_u'],
+    assessmentIds: ['q-fnd-vowel-u-compressed'],
+    commonMisconceptions: [
+      {
+        'zh-TW': '將「う」發成撅嘴向前突出的圓唇音「嗚」；此為外國學習者最顯著的外語腔調來源之一。',
+        'zh-CN': '将「う」发成撅嘴向前突出的圆唇音「嗚」；此为外国学习者最显著的外语腔调来源之一。',
+        en: 'Protruding lips forward into a rounded "oo" shape, which sounds foreign in standard Japanese.',
+      },
+    ],
+    learningObjectives: [
+      {
+        'zh-TW': '能在雙唇不向前撅起的狀態下，發出純正道地的扁唇日語「う」音。',
+        'zh-CN': '能在双唇不向前撅起的状态下，发出纯正道地的扁唇日语「う」音。',
+        en: 'Produce the compressed unrounded [ɯᵝ] vowel without lip protrusion.',
+      },
+    ],
+    provenanceIds: ['ref-phonetics-tokyo-dialect'],
+    reviewStatus: 'APPROVED',
+    publishStatus: 'PUBLIC_APPROVED',
+  },
+  {
+    id: 'kp-fnd-vowel-e',
+    schemaVersion: '1.0.0',
+    category: 'vowels',
+    level: 'FOUNDATION',
+    title: {
+      'zh-TW': '母音 /e/（え・エ）的中前位置與開口度',
+      'zh-CN': '元音 /e/（え・エ）的中前位置与开口度',
+      en: 'Vowel /e/ Mid-Front Position and Aperture',
+    },
+    canonicalFact: {
+      'zh-TW': '母音 /e/ 屬半開/半閉前不圓唇元音 [e̞]。舌位高度介於「い」與「あ」之間，下顎開口度約一指寬，聲音清爽乾脆。',
+      'zh-CN': '元音 /e/ 属半开/半闭前不圆唇元音 [e̞]。舌位高度介于「い」与「あ」之间，下颚开口度约一指宽，声音清爽干脆。',
+      en: 'Vowel /e/ is a mid front unrounded vowel [e̞], resting vertically midway between /i/ and /a/ with an aperture of roughly one finger width.',
+    },
+    prerequisites: ['kp-fnd-vowels-system'],
+    relatedKnowledgeIds: ['kp-fnd-hiragana-a-row'],
+    unitIds: ['u1'],
+    kanaIds: ['h_e', 'k_e'],
+    assessmentIds: ['q-fnd-vowel-e-position'],
+    commonMisconceptions: [
+      {
+        'zh-TW': '容易發成雙母音「ei」；日語單字中的「え」是純粹且長度穩定的單母音。',
+        'zh-CN': '容易发成双元音「ei」；日语单字中的「え」是纯粹且长度稳定的单元音。',
+        en: 'Gliding into a diphthong like English "ay"; Japanese /e/ is a pure, stable monophthong.',
+      },
+    ],
+    learningObjectives: [
+      {
+        'zh-TW': '能維持舌位不滑動，發出純淨單母音「え」。',
+        'zh-CN': '能维持舌位不滑动，发出纯净单元音「え」。',
+        en: 'Maintain a stable tongue posture to deliver a crisp monophthongal /e/.',
+      },
+    ],
+    provenanceIds: ['ref-ipa-japanese-vowels'],
+    reviewStatus: 'APPROVED',
+    publishStatus: 'PUBLIC_APPROVED',
+  },
+  {
+    id: 'kp-fnd-vowel-o',
+    schemaVersion: '1.0.0',
+    category: 'vowels',
+    level: 'FOUNDATION',
+    title: {
+      'zh-TW': '母音 /o/（お・オ）的後中微圓唇構造',
+      'zh-CN': '元音 /o/（お・オ）的后中微圆唇构造',
+      en: 'Vowel /o/ Mid-Back Weakly Rounded Articulation',
+    },
+    canonicalFact: {
+      'zh-TW': '母音 /o/ 屬中後圓唇元音 [o̞]。舌後部向軟顎微隆起，雙唇呈小圓形微閉，圓唇程度顯著輕於英漢語，避免滑向「ou」雙母音。',
+      'zh-CN': '元音 /o/ 属中后圆唇元音 [o̞]。舌后部向软腭微隆起，双唇呈小圆形微闭，圆唇程度显著轻于英汉语，避免滑向「ou」双元音。',
+      en: 'Vowel /o/ is a mid back rounded vowel [o̞], produced by lightly rounding lips without moving toward a diphthongal glide [oʊ].',
+    },
+    prerequisites: ['kp-fnd-vowels-system'],
+    relatedKnowledgeIds: ['kp-fnd-hiragana-a-row'],
+    unitIds: ['u1'],
+    kanaIds: ['h_o', 'k_o'],
+    assessmentIds: ['q-fnd-vowel-o-pure'],
+    commonMisconceptions: [
+      {
+        'zh-TW': '尾音帶有「u」的滑動趨勢（變成 ou/歐）；日語「お」全程保持單一唇形。',
+        'zh-CN': '尾音带有「u」的滑动趋势（变成 ou/欧）；日语「お」全程保持单一唇形。',
+        en: 'Trailing into a diphthongal off-glide like English "oh" [oʊ].',
+      },
+    ],
+    learningObjectives: [
+      {
+        'zh-TW': '能保持唇形穩定不收口，發出純單母音「お」。',
+        'zh-CN': '能保持唇形稳定不收口，发出纯单元音「お」。',
+        en: 'Deliver a pure single-target vowel /o/ without closing glide.',
+      },
+    ],
+    provenanceIds: ['ref-ipa-japanese-vowels'],
+    reviewStatus: 'APPROVED',
+    publishStatus: 'PUBLIC_APPROVED',
+  },
+  {
+    id: 'kp-fnd-vowel-devoicing',
+    schemaVersion: '1.0.0',
+    category: 'vowels',
+    level: 'FOUNDATION',
+    title: {
+      'zh-TW': '母音無聲化規律（母音の無声化）',
+      'zh-CN': '元音清化规律（日语：母音の無声化）',
+      en: 'Vowel Devoicing Rules (Museika)',
+    },
+    canonicalFact: {
+      'zh-TW': '在標準東京日語中，當高母音 /i/ 與 /u/ 處於兩個無聲子音（k, s, t, h, p）之間或語句末尾時，常見母音無聲化「傾向」（受重音位置、語速與說話語境影響，並非絕對強制規則，亦不代表各拍物理時長完全相等）（如 です des[u]、すき s[u]ki、した s[i]ta）。',
+      'zh-CN': '在标准东京日语中，当高元音 /i/ 与 /u/ 处于两个无声辅音（k, s, t, h, p）之间或语句末尾时，常见元音清化「倾向」（受重音位置、语速与说话语境影响，并非绝对强制规则，亦不代表各拍物理时长完全相等）（如 です des[u]、すき s[u]ki、した s[i]ta）。',
+      en: 'In Tokyo Japanese, close vowels /i/ and /u/ between voiceless consonants or pause-finally show a common devoicing tendency (affected by pitch accent and speaking context, not an obligatory rule and not implying physically identical mora durations), e.g. です, すき, した.',
+    },
+    prerequisites: ['kp-fnd-vowel-i', 'kp-fnd-vowel-u'],
+    relatedKnowledgeIds: ['kp-fnd-consonant-voicing'],
+    unitIds: ['u3', 'u4'],
+    kanaIds: ['h_su', 'h_shi', 'h_tsu', 'h_chi'],
+    assessmentIds: ['q-fnd-devoicing-conditions'],
+    commonMisconceptions: [
+      {
+        'zh-TW': '誤以為無聲化等於吞音（省略該拍）；無聲化母音仍然佔有一整拍的音長時間（Mora），不可直接忽視。',
+        'zh-CN': '误以为清化等于吞音（省略该拍）；清化元音仍然占有一整拍的音长时间（Mora），不可直接忽视。',
+        en: 'Thinking devoicing means omitting the syllable; the devoiced mora still occupies a full rhythmic beat.',
+      },
+    ],
+    learningObjectives: [
+      {
+        'zh-TW': '能指出常見單字中的無聲化現象（如「です」與「好き」），並以自然的氣流發音。',
+        'zh-CN': '能指出常见单字中的清化现象（如「です」与「好き」），并以自然的气流发音。',
+        en: 'Identify and articulate devoiced vowels naturally in everyday phrases like "desu" and "suki".',
+      },
+    ],
+    provenanceIds: ['ref-nhk-accent-dictionary'],
+    reviewStatus: 'APPROVED',
+    publishStatus: 'PUBLIC_APPROVED',
+  },
+];

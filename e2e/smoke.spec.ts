@@ -183,6 +183,28 @@ test.describe('Japanese kana learning smoke', () => {
     await expect(options.nth(2)).toBeDisabled();
     await expect(options.nth(3)).toBeDisabled();
   });
+
+  test('curriculum catalog shows 24 Foundation lessons', async ({ page }) => {
+    await gotoHome(page);
+    await openDesktopTab(page, 'Curriculum');
+    await expect(page.getByTestId('curriculum-catalog-view')).toBeVisible();
+    await expect(page.getByTestId('enter-lesson-btn-lesson-f01-writing-systems')).toBeVisible();
+    await expect(page.locator('[data-testid^="lesson-card-"]')).toHaveCount(24);
+    await expect(page.locator('[data-testid^="enter-lesson-btn-"]')).toHaveCount(24);
+  });
+
+  test('opening Lesson F01 from the catalog works', async ({ page }) => {
+    await gotoHome(page);
+    await openDesktopTab(page, 'Curriculum');
+    await page.getByTestId('enter-lesson-btn-lesson-f01-writing-systems').click();
+    await expect(page.getByTestId('curriculum-lesson-view')).toBeVisible();
+    await expect(
+      page.getByRole('heading', {
+        name: 'Lesson 1: Japanese Writing Systems: Roles of Kanji, Hiragana & Katakana',
+      }),
+    ).toBeVisible();
+    await expect(page.getByTestId('beta-badge')).toBeVisible();
+  });
 });
 
 test.describe('mobile layout', () => {

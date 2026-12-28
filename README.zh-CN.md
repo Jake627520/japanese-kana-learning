@@ -33,7 +33,7 @@
 
 ### 3. 书写练习：能认出不等于能写出
 
-- 46 个平假名的**笔顺说明**（笔画数与每笔书写要领）
+- 92 个基本假名（平假名 46 + 片假名 46）的**笔顺图**，取自 KanjiVG SVG（CC BY-SA 3.0），并附笔画数与每笔书写要领
 - Canvas 手写画布，支持切换**描红模式**与**盲写模式**
 - 十字米字参考线辅助把控字形结构
 - **刻意不加入机器自动评分**——笔迹相似度算法现阶段对初学笔画判定极不可靠，错误评判的误导性远大于无评分。练习者通过对照基准字形进行自我校准更有效。
@@ -95,7 +95,11 @@
 
 ### 12. 视觉主题
 
-提供 4 套配色：原版・和紙、藍染、桜餅、夜学（深色）。桜餅会另外从 Google Fonts 加载圆体字体 M PLUS Rounded 1c。在语言菜单旁的「風格 / Theme」菜单（调色盘图标）切换。选择只保存在当前浏览器，不包含在备份里。网址加上 `?theme=aizome`、`?theme=sakura` 或 `?theme=yagaku` 可以直接用该主题打开。主题名称在每种界面语言下都显示中文／日文原名。
+提供 4 套配色：原版・和紙、藍染、桜餅、夜学（深色）。桜餅改用本机打包的圆体字体 M PLUS Rounded 1c。在语言菜单旁的主题菜单（调色盘图标）切换；菜单标签按界面语言显示（`header.themeLabel`，例如简体中文为「风格」、English 为 Theme、日本語为「テーマ」），不再写死「風格 / Theme」。选择只保存在当前浏览器，不包含在备份里。网址加上 `?theme=aizome`、`?theme=sakura` 或 `?theme=yagaku` 可以直接用该主题打开。主题名称会按当前界面语言显示。
+
+### 13. Foundation 原创课程（Public Beta）
+
+本分支以 Public Beta 发布 24 课原创 Foundation 课程，并保留已有的 JLPT N5–N3 练习。内容覆盖文字系统、音拍节奏、平假名与片假名、特殊音、输入、听辨与总结测验。每课包含 Can-Do 目标、关联知识点、教学段落、原创例词例句、常见误区对照、练习入口与形成性评估。从课程分页打开（`#curriculum` / `#curriculum/<lesson-id>`）。
 
 ---
 
@@ -112,6 +116,7 @@
 | 复习中心 | 弱点假名优先消化 + SRS 到期队列（两模块互斥，同一假名不会重复堆叠） |
 | 特殊音 | 促音（っ/ッ）与长音：规则说明 + 带发音的例字 |
 | JLPT 练习 | 280 题 N5 / N4 / N3 原创题库，支持分级切换与考点弱点定位 |
+| 课程 | 24 课原创 Foundation 课程（Public Beta）：教学、例词例句、练习入口与评估 |
 | 跟读练习 | 五步影子跟读训练法 + 本地录音对比 |
 | 对话教室 | 聊天式假名引导教学：逐行讲解假名，每行结束有小测验 |
 
@@ -164,7 +169,7 @@ npm run validate:data   # 假名与教学数据一致性校验
 
 ### 源代码与原创内容
 
-本项目的源代码与原创教学内容以 **MIT License** 发布，详见 [LICENSE](./LICENSE)。MIT 协议**不包含**预先生成的音频文件。授权范围见 [NOTICE](./NOTICE)。[LICENSE](./LICENSE) 本身保持 MIT 原文，以便被识别为 MIT。
+本项目的源代码、原创教学内容、原创 JLPT N5–N3 练习题，以及原创 24 课 Foundation 课程，均以 **MIT License** 发布，详见 [LICENSE](./LICENSE)。MIT 协议**不包含**随应用程序一并分发的第三方素材。授权范围见 [NOTICE](./NOTICE)。
 
 ### 音频素材
 
@@ -177,12 +182,12 @@ npm run validate:data   # 假名与教学数据一致性校验
 
 ### 第三方素材
 
-详见 [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md) 与 [ASSET-LICENSE.md](./ASSET-LICENSE.md)。界面图标来自 Lucide（ISC License）。网页字体从 Google Fonts 加载，授权为 SIL Open Font License 1.1，字体文件未收录在本仓库。
+详见 [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md) 与 [ASSET-LICENSE.md](./ASSET-LICENSE.md)。界面图标来自 Lucide（ISC License）。网页字体改为本机打包的 WOFF2（Shippori Mincho、Zen Kaku Gothic New、M PLUS Rounded 1c），授权为 SIL Open Font License 1.1。完整授权文本随正式构建放在 `dist/assets/fonts/licenses/`（源文件在 `src/assets/fonts/licenses/`），运行时不再向 Google Fonts 请求字体。KanjiVG 笔顺 SVG 与衍生路径数据采用 CC BY-SA 3.0（`(c) 2009-2026 Ulrich Apel / KanjiVG`）。
 
 ### 教学内容说明
 
 1. 假名字符与标准罗马字属于公共语言规范。
-2. 例词、例句、语法解析、翻译文本、JLPT 练习题、跟读句子、笔顺指引**均为本项目原创内容**。
+2. 例词、例句、语法解析、翻译文本、JLPT 练习题、跟读句子、笔顺指引与 Foundation 课程正文**均为本项目原创内容**。笔顺矢量图来自 KanjiVG，维持 CC BY-SA 3.0。
 3. JLPT 题目均声明 `license: 'own'` 与 `origin: 'own'`，**未收录任何历年官方真题或第三方辅导教材内容**。
 4. 本项目没有收录第三方受版权保护的收费课程或出版物素材。
 5. 未来若引入第三方开源或授权教材，将单独声明来源与授权。

@@ -1,0 +1,521 @@
+import { CurriculumLesson } from '../types';
+
+export const LESSON_F14_KATAKANA_LOANWORDS_EXTENDED: CurriculumLesson = {
+  id: 'lesson-f14-katakana-loanwords-extended',
+  displayCode: 'F14',
+  curriculumOrder: 14,
+  legacyIds: ['f14-katakana-loanwords-extended', 'f14'],
+  courseId: 'course-academy-foundations',
+  slug: 'katakana-loanwords-extended',
+  title: {
+    'zh-TW': '第 14 課：片假名外來語：長音符號與現代特殊發音',
+    'zh-CN': '第 14 课：片假名外来语：长音符号与现代特殊发音',
+    en: 'Lesson 14: Katakana Loanwords: Long Vowels & Modern Extended Syllables',
+    ja: '第14課：外来語表記：長音記号と現代特殊音・拡張モーラ',
+  },
+  subtitle: {
+    'zh-TW': '掌握外來語音形開音節調整、長音符「ー」發音、非僅英文多元借詞與生活實用詞彙',
+    'zh-CN': '掌握外来语音形开音节调整、长音符「ー」发音、非仅英文多元借词与生活实用词汇',
+    en: 'Master open-syllable adaptation, the chōonpu mark (ー), multilingual loanword origins, and everyday practical vocabulary',
+    ja: '外来語の開音節化規則・長音符「ー」の拍感覚と多言語借用語の体系的理解',
+  },
+  level: 'FOUNDATION',
+  estimatedMinutes: 20,
+  canDoObjectives: [
+    {
+      'zh-TW': '能認讀高頻片假名生活詞彙（如 カメラ、テレビ、ホテル、バス、コーヒー、パン），理解外來語進入日語後的開音節母音補充規律。',
+      'zh-CN': '能认读高频片假名生活词汇（如 カメラ、テレビ、ホテル、バス、コーヒー、パン），理解外来语进入日语后的开音节元音补充规律。',
+      en: 'Recognize high-frequency Katakana loanwords and understand Japanese open-syllable vowel epenthesis rules.',
+    },
+    {
+      'zh-TW': '能正確使用並發出片假名長音符號「ー」，掌握其占據完整 1 拍時長的等時律動。',
+      'zh-CN': '能正确使用并发出片假名长音符号「ー」，掌握其占据完整 1 拍时长的等时律动。',
+      en: 'Properly read and write the Katakana long vowel mark (ー), maintaining its full 1-mora isochronous beat.',
+    },
+    {
+      'zh-TW': '能理解片假名不僅用於外來語（亦用於擬聲詞、專有名詞、動植物日文名稱〔標準和名〕與視覺強調），且外來語來源遍及葡萄牙語、德語、荷蘭語與法語。',
+      'zh-CN': '能理解片假名不仅用于外来语（亦用于拟声词、专有名词、动植物日文名称〔标准和名〕与视觉强调），且外来语来源遍及葡萄牙语、德语、荷兰语与法语。',
+      en: 'Understand that Katakana serves diverse roles (onomatopoeia, emphasis, standard Japanese flora/fauna names) and derives from diverse world languages.',
+    },
+  ],
+  knowledgePointIds: [
+    'kp-fnd-katakana-loanwords',
+    'kp-fnd-chouon-katakana-rules',
+  ],
+  kanaIds: [
+    'k_ka', 'k_me', 'k_ra',
+    'k_te', 'k_re', 'kd_bi',
+    'kd_ba', 'k_su',
+    'k_ko', 'k_hi',
+    'kp_pa', 'k_n',
+  ],
+  teachingSections: [
+    {
+      id: 'sec-f14-open-syllable-adaptation',
+      title: {
+        'zh-TW': '1. 外來語音形調整：母音開音節化與長音符「ー」',
+        'zh-CN': '1. 外来语音形调整：元音开音节化与长音符「ー」',
+        en: '1. Phonological Adaptation: Open Syllables and Chōonpu (ー)',
+      },
+      pedagogicalRole: 'ORTHOGRAPHY',
+      tier: 'CORE',
+      content: {
+        'zh-TW': '當外國詞彙進入日語時，必須遵守日語「音拍（Mora）」結構進行語音轉換：\n\n【規律一：輔音尾的母音補充（開音節化）】\n日語除撥音「ん」外，基本音節皆為「子音＋母音」的開音節。當外語單字以子音結尾或出現子音連綴時，日語會自然補上母音（通常補 /u/ 或 /o/）：\n• bus (英語) → バス (ba-su，補 u 段音)\n• test (英語) → テスト (te-su-to，s 補 u，t 補 o)\n• hotel (英語) → ホテル (ho-te-ru，末尾 l 轉化為 ru)\n\n【規律二：片假名長音符「ー」】\n不同於平假名常使用「あ、い、う、え、お」等母音假名來表示長音，片假名外來語在現代正寫法中原則上使用長音符「ー（長音符，ちょうおんぷ）」表示（少數詞彙如「バレエ」等有慣用母音拼寫例外）：\n• 橫排時為水平橫線：コーヒー (ko-o-hi-i，全詞 4 拍)\n• 豎排時為垂直直線：丨（隨排版方向旋轉 90 度）\n• 每個「ー」原則上嚴格占據完整的「1 拍時長」！',
+        'zh-CN': '当外国词汇进入日语时，必须遵守日语「音拍（Mora）」结构进行语音转换：\n\n【规律一：辅音尾的元音补充（开音节化）】\n日语除拨音「ん」外，基本音节皆为「辅音＋元音」的开音节。当外语单字以辅音结尾或出现辅音连缀时，日语会自然补上元音（通常补 /u/ 或 /o/）：\n• bus (英语) → バス (ba-su，补 u 段音)\n• test (英语) → テスト (te-su-to，s 补 u，t 补 o)\n• hotel (英语) → ホテル (ho-te-ru，末尾 l 转化为 ru)\n\n【规律二：片假名长音符「ー」】\n不同于平假名常使用「あ、い、う、え、お」等元音假名来表示长音，片假名外来语在现代正写法中原则上使用长音符「ー（长音符，ちょうおんぷ）」表示（少数词汇如「バレエ」等有惯用元音拼写例外）：\n• 横排时为水平横线：コーヒー (ko-o-hi-i，全词 4 拍)\n• 竖排时为垂直直线：丨（随排版方向旋转 90 度）\n• 每个「ー」原则上严格占据完整的「1 拍时长」！',
+        en: 'Loanwords conform to Japanese mora structure through vowel epenthesis (typically /u/ or /o/). In principle, Katakana loanwords denote long vowels with the chōonpu mark (ー)—horizontal in horizontal text and vertical in vertical layout—counting as 1 full mora (with occasional conventional exceptions such as バレエ).',
+      },
+    },
+    {
+      id: 'sec-f14-diverse-katakana-roles',
+      title: {
+        'zh-TW': '2. 片假名的多元用途與世界借詞源流',
+        'zh-CN': '2. 片假名的多元用途与世界借词源流',
+        en: '2. Multifaceted Uses of Katakana and Multilingual Origins',
+      },
+      pedagogicalRole: 'CONCEPT',
+      tier: 'CORE',
+      content: {
+        'zh-TW': '初學者常以為「片假名＝英語單字」，這是極其狹隘的認知：\n\n【片假名四大常見用途】\n1. 外來語（借詞）：西洋語言引入的現代概念與事物。\n2. 擬聲擬態詞：ワンワン (狗叫)、ドキドキ (心跳加快)、ピカピカ (閃閃發光)。\n3. 動植物的日文名稱（標準和名）與礦物：サクラ（櫻花的日文標準和名表記）、イヌ（犬的日文標準和名表記）、ダイヤモンド（金剛石）。注意國際拉丁學名另以羅馬字書寫。\n4. 視覺強調與設計感：相當於西文的斜體（Italic）或粗體，常用於廣告宣傳標語（如 カサ、ヤバイ）。\n\n【外來語不等於英語！】\n歷史上許多日常日語借詞早在英語傳入前就已定型：\n• パン (pan)：源自葡萄牙語 pão（麵包），16 世紀傳入。\n• アルバイト (arubaito)：源自德語 Arbeit（工作/勞動），日語專指兼職打工。\n• アンケート (ankeeto)：源自法語 enquête（問卷調查）。\n• コップ (koppu)：源自荷蘭語 kop（玻璃杯/杯子）。',
+        'zh-CN': '初学者常以为「片假名＝英语单字」，这是极其狭隘的认知：\n\n【片假名四大常见用途】\n1. 外来语（借词）：西洋语言引入的现代概念与事物。\n2. 拟声拟态词：ワンワン (狗叫)、ドキドキ (心跳加快)、ピカピカ (闪闪发光)。\n3. 动植物的日文名称（标准和名）与矿物：サクラ（樱花的日文标准和名表记）、イヌ（犬的日文标准和名表记）、ダイヤモンド（金刚石）。注意国际拉丁学名另以罗马字书写。\n4. 视觉强调与设计感：相当于西文的斜体（Italic）或粗体，常用于广告宣传标语（如 カサ、ヤバイ）。\n\n【外来语不等于英语！】\n历史上许多日常日语借词早在英语传入前就已定型：\n• パン (pan)：源自葡萄牙语 pão（面包），16 世纪传入。\n• アルバイト (arubaito)：源自德语 Arbeit（工作/劳动），日语专指兼职打工。\n• アンケート (ankeeto)：源自法语 enquête（问卷调查）。\n• コップ (koppu)：源自荷兰语 kop（玻璃杯/杯子）。',
+        en: 'Katakana serves not only English loanwords, but also onomatopoeia, standard Japanese names of plants and animals (Wamei; distinct from Latin binomial nomenclature), and stylistic emphasis. Many loanwords originate from Portuguese, German, Dutch, and French.',
+      },
+    },
+    {
+      id: 'sec-f14-modern-extended-digraphs',
+      title: {
+        'zh-TW': '3. 現代特殊音譯拡張假名入門（選讀進階）',
+        'zh-CN': '3. 现代特殊音译拡张假名入门（选读进阶）',
+        en: '3. Modern Extended Katakana Digraphs (Extended Reading)',
+      },
+      pedagogicalRole: 'ARTICULATION',
+      tier: 'EXTENDED',
+      content: {
+        'zh-TW': '為了更精確還原現代外語發音，現代日語在外來語表記中引入了結合小假名的大量「拡張音（Extended Morae）」：\n\n【常見現代拡張假名】\n• ティ (ti)：如 パーティー (party)、ミルクティー (milk tea)。\n• ディ (di)：如 ディズニー (Disney)、ビルディング (building)。\n• ファ、フィ、フェ、フォ (fa, fi, fe, fo)：如 ファッション (fashion)、カフェ (café)。\n• ウィ、ウェ、ウォ (wi, we, wo)：如 ウィンドウ (window)、ウェブ (web)。\n\n這些現代拡張假名在現代日語中已被母語者自然接受，其發音方式將在後續進階音韻單元詳細介紹。初學者在現階段只要能辨認出它們為單一拍節的外來語複合字即可。',
+        'zh-CN': '为了更精确还原现代外语发音，现代日语在外来语表记中引入了结合小假名的大量「拡张音（Extended Morae）」：\n\n【常见现代拡张假名】\n• ティ (ti)：如 パーティー (party)、ミルクティー (milk tea)。\n• ディ (di)：如 ディズニー (Disney)、ビルディング (building)。\n• ファ、フィ、フェ、フォ (fa, fi, fe, fo)：如 ファッション (fashion)、カフェ (café)。\n• ウィ、ウェ、ウォ (wi, we, wo)：如 ウィンドウ (window)、ウェブ (web)。\n\n这些现代拡张假名在现代日语中已被母语者自然接受，其发音方式将在后续进阶音韵单元详细介绍。初学者在现阶段只要能辨认出它们为单一拍节的外来语复合字即可。',
+        en: 'Modern Japanese introduced novel digraph combinations with small vowels (Ti, Di, Fa, Fi, We) to closer emulate foreign pronunciations. Each digraph functions as a single unified mora.',
+      },
+    },
+  ],
+  originalExamples: [
+    {
+      id: 'ex-f14-01',
+      japanese: 'カメラ',
+      reading: 'カメラ',
+      romaji: 'kamera',
+      meaning: {
+        'zh-TW': '相機',
+        'zh-CN': '相机',
+        en: 'camera',
+      },
+      usageNote: {
+        'zh-TW': 'カ (ka) + メ (me) + ラ (ra)，全由基礎清音構成。',
+        'zh-CN': 'カ (ka) + メ (me) + ラ (ra)，全由基础清音构成。',
+        en: 'Loanword for camera.',
+      },
+      sentence: 'あたらしいカメラでしゃしんをとります。',
+      sentenceReading: 'あたらしいカメラでしゃしんをとります。',
+      sentenceRomaji: 'Atarashii kamera de shashin o torimasu.',
+      sentenceMeaning: {
+        'zh-TW': '用新相機拍照。',
+        'zh-CN': '用新相机拍照。',
+        en: 'Taking photos with a new camera.',
+      },
+      exampleType: 'VOCABULARY',
+      isOriginal: true,
+    },
+    {
+      id: 'ex-f14-02',
+      japanese: 'テレビ',
+      reading: 'テレビ',
+      romaji: 'terebi',
+      meaning: {
+        'zh-TW': '電視',
+        'zh-CN': '电视',
+        en: 'television',
+      },
+      usageNote: {
+        'zh-TW': '源自 television 的簡稱，テ (te) + レ (re) + ビ (bi)。',
+        'zh-CN': '源自 television 的简称，テ (te) + レ (re) + ビ (bi)。',
+        en: 'Abbreviated loanword for television.',
+      },
+      sentence: 'よるテレビをみます。',
+      sentenceReading: 'よるテレビをみます。',
+      sentenceRomaji: 'Yoru terebi o mimasu.',
+      sentenceMeaning: {
+        'zh-TW': '晚上看電視。',
+        'zh-CN': '晚上看电视。',
+        en: 'Watching TV at night.',
+      },
+      exampleType: 'VOCABULARY',
+      isOriginal: true,
+    },
+    {
+      id: 'ex-f14-03',
+      japanese: 'バス',
+      reading: 'バス',
+      romaji: 'basu',
+      meaning: {
+        'zh-TW': '公車 / 巴士',
+        'zh-CN': '公车 / 巴士',
+        en: 'bus',
+      },
+      usageNote: {
+        'zh-TW': 'バ (ba) + ス (su)，英語 bus 輔音尾補 u 的典型開音節化詞彙。',
+        'zh-CN': 'バ (ba) + ス (su)，英语 bus 辅音尾补 u 的典型开音节化词汇。',
+        en: 'Loanword for bus demonstrating vowel epenthesis.',
+      },
+      sentence: 'バスでえきへいきます。',
+      sentenceReading: 'バスでえきへいきます。',
+      sentenceRomaji: 'Basu de eki e ikimasu.',
+      sentenceMeaning: {
+        'zh-TW': '搭公車去車站。',
+        'zh-CN': '搭公车去车站。',
+        en: 'Go to the station by bus.',
+      },
+      exampleType: 'VOCABULARY',
+      isOriginal: true,
+    },
+    {
+      id: 'ex-f14-04',
+      japanese: 'コーヒー',
+      reading: 'コーヒー',
+      romaji: 'koohii',
+      meaning: {
+        'zh-TW': '咖啡',
+        'zh-CN': '咖啡',
+        en: 'coffee',
+      },
+      usageNote: {
+        'zh-TW': 'コ(1) + ー(2) + ヒ(3) + ー(4)，全詞包含兩個長音符，整齊佔據 4 拍。',
+        'zh-CN': 'コ(1) + ー(2) + ヒ(3) + ー(4)，全词包含两个长音符，整齐占据 4 拍。',
+        en: 'Coffee with two chōonpu marks totaling 4 morae.',
+      },
+      sentence: 'あさあたたかいコーヒーをのみます。',
+      sentenceReading: 'あさあたたかいコーヒーをのみます。',
+      sentenceRomaji: 'Asa atatakai koohii o nomimasu.',
+      sentenceMeaning: {
+        'zh-TW': '早上喝溫熱的咖啡。',
+        'zh-CN': '早上喝温热的咖啡。',
+        en: 'Drink warm coffee in the morning.',
+      },
+      exampleType: 'VOCABULARY',
+      isOriginal: true,
+    },
+    {
+      id: 'ex-f14-05',
+      japanese: 'パン',
+      reading: 'パン',
+      romaji: 'pan',
+      meaning: {
+        'zh-TW': '麵包',
+        'zh-CN': '面包',
+        en: 'bread',
+      },
+      usageNote: {
+        'zh-TW': '源自葡萄牙語 pão，非源自英語，為日語歷史極悠久之外來語。',
+        'zh-CN': '源自葡萄牙语 pão，非源自英语，为日语历史极悠久之外来语。',
+        en: 'Loanword for bread originating from Portuguese pão.',
+      },
+      sentence: 'あさごはんにパンをたべます。',
+      sentenceReading: 'あさごはんにパンをたべます。',
+      sentenceRomaji: 'Asagohan ni pan o tabemasu.',
+      sentenceMeaning: {
+        'zh-TW': '早餐吃麵包。',
+        'zh-CN': '早餐吃面包。',
+        en: 'Eat bread for breakfast.',
+      },
+      exampleType: 'VOCABULARY',
+      isOriginal: true,
+    },
+    {
+      id: 'ex-f14-06',
+      japanese: 'アルバイト',
+      reading: 'アルバイト',
+      romaji: 'arubaito',
+      meaning: {
+        'zh-TW': '兼職 / 打工',
+        'zh-CN': '兼职 / 打工',
+        en: 'part-time job',
+      },
+      usageNote: {
+        'zh-TW': '源自德語 Arbeit（工作），日常生活中常簡稱為「バイト」。',
+        'zh-CN': '源自德语 Arbeit（工作），日常生活中常简称为「バイト」。',
+        en: 'Part-time job from German Arbeit.',
+      },
+      sentence: 'だいがくせいがアルバイトをします。',
+      sentenceReading: 'だいがくせいがアルバイトをします。',
+      sentenceRomaji: 'Daigakusei ga arubaito o shimasu.',
+      sentenceMeaning: {
+        'zh-TW': '大學生在打工。',
+        'zh-CN': '大学生在打工。',
+        en: 'College students do part-time work.',
+      },
+      exampleType: 'VOCABULARY',
+      isOriginal: true,
+    },
+  ],
+  commonMistakes: [
+    {
+      id: 'err-f14-01',
+      incorrect: {
+        'zh-TW': '誤以為所有片假名外來語均源自英語，用英文發音直接套讀',
+        'zh-CN': '误以为所有片假名外来语均源自英语，用英文发音直接套读',
+        en: 'Assuming all Katakana loanwords come from English and reading them with English pronunciation.',
+      },
+      correct: {
+        'zh-TW': '外來語涵蓋葡語、德語、法語、荷語等多元來源，且均已融入日語音拍體系',
+        'zh-CN': '外来语涵盖葡语、德语、法语、荷语等多元来源，且均已融入日语音拍体系',
+        en: 'Japanese loanwords come from Portuguese, German, French, Dutch, and more, and all follow Japanese moraic phonology.',
+      },
+      explanation: {
+        'zh-TW': '例如「パン（麵包）」源自葡萄牙語 pão，在英語中是 bread。若直接用英語套讀會造成根本性誤解。',
+        'zh-CN': '例如「パン（面包）」源自葡萄牙语 pão，在英语中是 bread。若直接用英语套读会造成根本性误解。',
+        en: 'Many loanwords predate English influence, coming from Portuguese, German, or Dutch.',
+      },
+      remedyTip: {
+        'zh-TW': '將外來語當作「日語自體詞彙」學習，專注於假名拼音與拍數，而非回溯英語拼字。',
+        'zh-CN': '将外来语当作「日语自体词汇」学习，专注于假名拼音与拍数，而非回溯英语拼字。',
+        en: 'Treat loanwords as native Japanese mora sequences rather than attempting to speak English.',
+      },
+    },
+    {
+      id: 'err-f14-02',
+      incorrect: {
+        'zh-TW': '將「コーヒー」寫成非標準的片假名母音併排形式（如寫成 コオヒイ）',
+        'zh-CN': '将「コーヒー」写成非标准的片假名元音并排形式（如写成 コオヒイ）',
+        en: 'Writing "コーヒー" with doubled Katakana vowels (e.g., "コオヒイ") instead of the long-vowel mark.',
+      },
+      correct: {
+        'zh-TW': '「コーヒー」為本課標準拼寫；外來語長音原則上使用長音符「ー」表記（另有少數慣用例外）',
+        'zh-CN': '「コーヒー」为本课标准拼写；外来语长音原则上使用长音符「ー」表记（另有少数惯用例外）',
+        en: '"コーヒー" is the standard spelling here; Katakana long vowels generally use the chōonpu mark "ー" (with a few conventional exceptions).',
+      },
+      explanation: {
+        'zh-TW': '平假名長音依各段母音規則拼寫（如 おばあさん、おとうさん），片假名外來語在現代正寫法中原則以長音符「ー」表示（如 コーヒー）；「コオヒイ」屬於本詞使用片假名母音字的錯誤寫法，並非平假名混入。',
+        'zh-CN': '平假名长音依各段元音规则拼写（如 おばあさん、おとうさん），片假名外来语在现代正写法中原则以长音符「ー」表示（如 コーヒー）；「コオヒイ」属于本词使用片假名元音字的错误写法，并非平假名混入。',
+        en: 'Hiragana typically uses matching vowel letters; Katakana loanwords follow the chōonpu mark (ー) in principle for words like コーヒー (with occasional conventional exceptions). "コオヒイ" uses katakana vowel letters non-standardly for this word, not hiragana.',
+      },
+      remedyTip: {
+        'zh-TW': '外來語常見長音原則上使用長音符「ー」（橫排為橫線、直排為直線），少數慣用詞則另記憶其標準寫法。',
+        'zh-CN': '外来语常见长音原则上使用长音符「ー」（横排为横线、直排为直线），少数惯用词则另记忆其标准写法。',
+        en: 'Use chōonpu (ー) in principle for loanword long vowels (rotating vertically in vertical text), noting occasional lexical exceptions.',
+      },
+    },
+  ],
+  practiceActivities: ['grid', 'review', 'jlpt'],
+  assessmentItems: [
+    {
+      id: 'q-f14-01',
+      question: {
+        'zh-TW': '關於片假名長音符號「ー」在音韻拍數（Mora）上的特性，下列敘述何者正確？',
+        'zh-CN': '关于片假名长音符号「ー」在音韵拍数（Mora）上的特性，下列叙述何者正确？',
+        en: 'Which description correctly explains the moraic value of the Katakana long vowel mark (ー)?',
+      },
+      type: 'SINGLE_CHOICE',
+      relatedKnowledgePointId: 'kp-fnd-katakana-loanwords',
+      options: [
+        {
+          id: 'opt-q-f14-01-a',
+          text: '長音符號「ー」獨立占據完整的 1 拍時長，將前一母音均勻延長',
+          isCorrect: true,
+          explanation: {
+            'zh-TW': '正確。在日語韻律學中，長音符號「ー」是獨立特殊拍，嚴格占據 1 拍的等時長度。',
+            'zh-CN': '正确。在日语韵律学中，长音符号「ー」是独立特殊拍，严格占据 1 拍的等时长度。',
+            en: 'Correct. The chōonpu constitutes an independent mora that sustains the preceding vowel for 1 full beat.',
+          },
+        },
+        {
+          id: 'opt-q-f14-01-b',
+          text: '長音符號「ー」只是裝飾性符號，發音時完全不占拍數',
+          isCorrect: false,
+          explanation: {
+            'zh-TW': '嚴重誤解錯誤。長音符具備實質音韻時長，絕非不占拍數的裝飾標點。',
+            'zh-CN': '严重误解错误。长音符具备实质音韵时长，绝非不占拍数的装饰标点。',
+            en: 'Incorrect misconception. The mark possesses genuine phonological duration.',
+          },
+        },
+        {
+          id: 'opt-q-f14-01-c',
+          text: '長音符號「ー」表示必須將舌頭捲起發出英語 /r/ 音',
+          isCorrect: false,
+          explanation: {
+            'zh-TW': '語音混淆錯誤。「ー」是母音的平穩延長，日語無捲舌 /r/ 發音要求。',
+            'zh-CN': '语音混淆错误。「ー」是元音的平稳延长，日语无卷舌 /r/ 发音要求。',
+            en: 'Incorrect phonetic confusion. The dash indicates vowel lengthening, not retroflexion.',
+          },
+        },
+        {
+          id: 'opt-q-f14-01-d',
+          text: '長音符號「ー」只能出現在句尾，單字中間絕對不可出現',
+          isCorrect: false,
+          explanation: {
+            'zh-TW': '位置認知錯誤。如「コーヒー」、「ケーキ」長音符均大量出現在詞中。',
+            'zh-CN': '位置认知错误。如「コーヒー」、「ケーキ」长音符均大量出现在词中。',
+            en: 'Incorrect positional rule. Long vowels frequently appear word-internally.',
+          },
+        },
+      ],
+    },
+    {
+      id: 'q-f14-02',
+      question: {
+        'zh-TW': '日常外來語單詞「パン（麵包）」在歷史語源上主要是由下列哪一個語言傳入日語的？',
+        'zh-CN': '日常外来语单词「パン（面包）」在历史语源上主要是由下列哪一个语言传入日语的？',
+        en: 'From which language was the Japanese loanword "パン" (bread) originally introduced?',
+      },
+      type: 'SINGLE_CHOICE',
+      relatedKnowledgePointId: 'kp-fnd-katakana-loanwords',
+      options: [
+        {
+          id: 'opt-q-f14-02-a',
+          text: '葡萄牙語（源自 pão）',
+          isCorrect: true,
+          explanation: {
+            'zh-TW': '正確。「パン」是 16 世紀由葡萄牙傳教士傳入日本的悠久借詞，源自葡萄牙語 pão。',
+            'zh-CN': '正确。「パン」是 16 世纪由葡萄牙传教士传入日本的悠久借词，源自葡萄牙语 pão。',
+            en: 'Correct. "Pan" was borrowed from Portuguese pão in the 16th century.',
+          },
+        },
+        {
+          id: 'opt-q-f14-02-b',
+          text: '現代美式英語（源自 pan 平底鍋）',
+          isCorrect: false,
+          explanation: {
+            'zh-TW': '常識顛倒錯誤。英語麵包為 bread，日語「パン」指麵包而非平底鍋。',
+            'zh-CN': '常识颠倒错误。英语面包为 bread，日语「パン」指面包而非平底锅。',
+            en: 'Incorrect false friend. English bread is not pan.',
+          },
+        },
+        {
+          id: 'opt-q-f14-02-c',
+          text: '俄語（源自 хлеб）',
+          isCorrect: false,
+          explanation: {
+            'zh-TW': '語源錯誤。「パン」非源自俄語，不可主觀牽強附會。',
+            'zh-CN': '语源错误。「パン」非源自俄语，不可主观牵强附会。',
+            en: 'Incorrect etymology. Pan does not come from Russian.',
+          },
+        },
+        {
+          id: 'opt-q-f14-02-d',
+          text: '阿拉伯語',
+          isCorrect: false,
+          explanation: {
+            'zh-TW': '杜撰錯誤。阿拉伯語並非該詞語源，此選項毫無歷史依據。',
+            'zh-CN': '杜撰错误。阿拉伯语并非该词语源，此选项毫无历史依据。',
+            en: 'Incorrect fabricated option with no historical basis.',
+          },
+        },
+      ],
+    },
+    {
+      id: 'q-f14-03',
+      question: {
+        'zh-TW': '外來語「コーヒー（咖啡）」的正確拍數（Mora）計算應為下列何者？',
+        'zh-CN': '外来语「コーヒー（咖啡）」的正确拍数（Mora）计算应为下列何者？',
+        en: 'What is the correct mora count for the loanword "コーヒー" (coffee)?',
+      },
+      type: 'SINGLE_CHOICE',
+      relatedKnowledgePointId: 'kp-fnd-katakana-loanwords',
+      options: [
+        {
+          id: 'opt-q-f14-03-a',
+          text: '4 拍（コ 1拍 + ー 1拍 + ヒ 1拍 + ー 1拍）',
+          isCorrect: true,
+          explanation: {
+            'zh-TW': '正確。全詞包含兩個假名與兩個長音符，四者各占 1 拍，全詞為整齊的 4 拍。',
+            'zh-CN': '正确。全词包含两个假名与两个长音符，四者各占 1 拍，全词为整齐的 4 拍。',
+            en: 'Correct. Ko (1) + ー (1) + Hi (1) + ー (1) = exactly 4 morae.',
+          },
+        },
+        {
+          id: 'opt-q-f14-03-b',
+          text: '2 拍（因為只有兩個字母「コ」與「ヒ」發聲）',
+          isCorrect: false,
+          explanation: {
+            'zh-TW': '嚴重拍數壓縮錯誤。將長音符忽略會導致全詞拍數減半，意思表達嚴重失真。',
+            'zh-CN': '严重拍数压缩错误。将长音符忽略会导致全词拍数减半，意思表达严重失真。',
+            en: 'Incorrect mora clipping error. Neglecting long vowel marks distorts the rhythm.',
+          },
+        },
+        {
+          id: 'opt-q-f14-03-c',
+          text: '1 拍（因為英語 coffee 只有一個重音）',
+          isCorrect: false,
+          explanation: {
+            'zh-TW': '概念混淆錯誤。英語重音節奏與日語等時音拍完全不同，日語以拍為基本計量單位。',
+            'zh-CN': '概念混淆错误。英语重音节奏与日语等时音拍完全不同，日语以拍为基本计量单位。',
+            en: 'Incorrect stress vs mora confusion.',
+          },
+        },
+        {
+          id: 'opt-q-f14-03-d',
+          text: '6 拍（任意拖長）',
+          isCorrect: false,
+          explanation: {
+            'zh-TW': '拍數計算荒謬錯誤。單詞中僅有兩個長音符，絕非 6 拍。',
+            'zh-CN': '拍数计算荒谬错误。单词中仅有两个长音符，绝非 6 拍。',
+            en: 'Incorrect calculation error. There are only two long marks, not four.',
+          },
+        },
+      ],
+    },
+    {
+      id: 'q-f14-04',
+      question: {
+        'zh-TW': '關於現代日語中片假名的實際應用範圍，下列敘述何者最全面客觀？',
+        'zh-CN': '关于现代日语中片假名的实际应用范围，下列叙述何者最全面客观？',
+        en: 'Which statement most comprehensively describes the practical application of Katakana in modern Japanese?',
+      },
+      type: 'SINGLE_CHOICE',
+      relatedKnowledgePointId: 'kp-fnd-katakana-loanwords',
+      options: [
+        {
+          id: 'opt-q-f14-04-a',
+          text: '除了標記外來語外，還廣泛應用於擬聲擬態詞、動植物日文名稱（標準和名）、視覺強調及特定人名地名',
+          isCorrect: true,
+          explanation: {
+            'zh-TW': '正確。片假名具有多元現代功能，包括外來語、擬聲詞（ドキドキ）、動植物標準和名（如 サクラ）與廣告視覺強調等（拉丁學名另以羅馬字書寫）。',
+            'zh-CN': '正确。片假名具有多元现代功能，包括外来语、拟声词（ドキドキ）、动植物标准和名（如 サクラ）与广告视觉强调等（拉丁学名另以罗马字书写）。',
+            en: 'Correct. Katakana is widely used for loanwords, onomatopoeia, standard Japanese names of plants and animals (Wamei), and visual emphasis.',
+          },
+        },
+        {
+          id: 'opt-q-f14-04-b',
+          text: '片假名只在非正式的私人日記中使用，公文與報紙嚴禁刊登',
+          isCorrect: false,
+          explanation: {
+            'zh-TW': '使用場合顛倒錯誤。戰前日本官方公文與法令曾全篇使用片假名，現代新聞與科技公文亦廣泛刊登片假名術語。',
+            'zh-CN': '使用场合颠倒错误。战前日本官方公文与法令曾全篇使用片假名，现代新闻与科技公文亦广泛刊登片假名术语。',
+            en: 'Inverted usage domain. Historically Katakana was used in official edicts and remains standard in technical media.',
+          },
+        },
+        {
+          id: 'opt-q-f14-04-c',
+          text: '片假名只在小學生一年級教科書中出現，成年人完全不使用',
+          isCorrect: false,
+          explanation: {
+            'zh-TW': '認知嚴重顛倒錯誤。片假名是現代成年人商務、科技與日常生活必備字體。',
+            'zh-CN': '认知严重颠倒错误。片假名是现代成年人商务、科技与日常生活必备字体。',
+            en: 'Incorrect reversed assumption. Adults use Katakana daily.',
+          },
+        },
+        {
+          id: 'opt-q-f14-04-d',
+          text: '片假名已經在電腦時代被羅馬字徹底淘汰替代',
+          isCorrect: false,
+          explanation: {
+            'zh-TW': '事實錯誤。片假名在數位輸入法與現代網頁出版物中依然佔據不可取代的核心地位。',
+            'zh-CN': '事实错误。片假名在数位输入法与现代网页出版物中依然占据不可取代的核心地位。',
+            en: 'Incorrect fact. Katakana remains indispensable in modern typography.',
+          },
+        },
+      ],
+    },
+  ],
+  origin: 'REFERENCE_BASED',
+  license: 'VERIFIED',
+  reviewStatus: 'PENDING_REVIEW',
+  publishStatus: 'PENDING_REVIEW',
+  provenanceIds: ['ext-fnd-katakana-loanwords-001'],
+};
